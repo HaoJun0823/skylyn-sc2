@@ -1,0 +1,25 @@
+{
+  "status": "BLOCKED",
+  "accepted_frames": 5,
+  "unique_allocated": 1,
+  "parallel_claim_frames": 0,
+  "parallel_sdk_return_frames": 0,
+  "blocked_requests": 4,
+  "sdk_no_calls": 1,
+  "native_acceptance": "UNCONFIRMED",
+  "scope": "explicit cross-Team quota/tenure and endpoint evidence; not native acceptance",
+  "transfers": 1,
+  "epoch2_sdk_returns": 0,
+  "grants": 1,
+  "teams": 2,
+  "enrolled": 1,
+  "parallel_team_frames": 0,
+  "cross_team_alternative_moves": 0,
+  "cross_team_transfers": 1,
+  "cross_team_epoch2_sdk_returns": 0,
+  "final_quotas": {
+    "70": 0,
+    "80": 2
+  },
+  "reason": "no cross-Team quota transfer with epoch-2 returned call"
+}

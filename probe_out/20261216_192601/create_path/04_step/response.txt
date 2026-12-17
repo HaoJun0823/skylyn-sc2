@@ -1,0 +1,3 @@
+id: 5
+error: "Not in a game"
+status: launched

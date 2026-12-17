@@ -1,0 +1,12 @@
+{
+  "found": [],
+  "searched": [
+    "C:\\Users\\haojun0823\\Documents\\StarCraft II\\Logs",
+    "C:\\Users\\haojun0823\\AppData\\Local\\Blizzard Entertainment\\StarCraft II\\Logs",
+    "D:\\Battle.net\\StarCraft II\\Logs",
+    "C:\\Users\\haojun0823\\Documents\\StarCraft II",
+    "C:\\Users\\haojun0823\\AppData\\Local\\Blizzard Entertainment\\StarCraft II"
+  ],
+  "copied": [],
+  "note": "未在候选路径找到近期客户端日志文件（国服客户端可能不写标准日志）"
+}

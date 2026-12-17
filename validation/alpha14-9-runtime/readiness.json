@@ -1,0 +1,18 @@
+{
+  "schema": "skylyn-native-readiness/1",
+  "status": "BLOCKED",
+  "toolchain_channel": null,
+  "tool_versions": {
+    "cargo": null,
+    "rustc": null
+  },
+  "rust_sc2": [],
+  "lock_file": "host-probe/Cargo.lock",
+  "errors": [
+    "rust-toolchain.toml missing",
+    "host-probe/Cargo.lock missing",
+    "cargo executable unavailable",
+    "rustc executable unavailable"
+  ],
+  "scope": "metadata/readiness only; no dependency resolution, compilation, SDK validation, or SC2 runtime"
+}

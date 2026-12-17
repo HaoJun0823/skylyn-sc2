@@ -1,0 +1,7 @@
+{
+  "python_syntax": "PASS",
+  "historical_python_tests_exit": 0,
+  "rust": "NOT_RUN",
+  "sc2": "NOT_RUN",
+  "rust_attach": "NOT_IMPLEMENTED"
+}

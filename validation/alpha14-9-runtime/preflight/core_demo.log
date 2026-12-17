@@ -1,0 +1,2 @@
+command: [null, "run", "--offline", "--locked"]
+BLOCKED: executable not found

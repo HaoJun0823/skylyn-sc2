@@ -1,0 +1,37 @@
+{
+  "stage": "step",
+  "seq": 4,
+  "time": "2026-12-16T19:26:39",
+  "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192615\\create_data\\04_step",
+  "client_before": {
+    "time": "2026-12-16T19:26:39",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "request_hex": "62020801880605",
+  "request_size": 7,
+  "sent": true,
+  "response_hex": "62020800880605980603",
+  "response_size": 10,
+  "status": 3,
+  "status_name": "in_game",
+  "step": {
+    "ok": true
+  },
+  "client_after": {
+    "time": "2026-12-16T19:26:40",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "client_change": null
+}

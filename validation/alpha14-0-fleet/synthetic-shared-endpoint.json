@@ -1,0 +1,5 @@
+{
+  "status": "FAIL",
+  "reason": "shared endpoint conflict",
+  "accepted_frames": 1
+}

@@ -1,0 +1,93 @@
+name: Core contract prototype
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools -p 'test_*.py' -v
+      - run: python tools/validate.py --scope core --out runs/ci-core
+      - name: Replay Rust-emitted portfolio allocation fixture
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p runs/ci-portfolio
+          cargo test --offline --test military_session portfolio_trace_export -- --nocapture 2>&1 | tee runs/ci-portfolio/rust.log
+          python tools/portfolio_evidence.py runs/ci-portfolio/rust.log --require-parallel | tee runs/ci-portfolio/audit.json
+      - name: Replay Rust-emitted epoch handoff fixture
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p runs/ci-handoff
+          cargo test --offline --test military_session handoff_trace_export -- --nocapture 2>&1 | tee runs/ci-handoff/rust.log
+          python tools/handoff_evidence.py runs/ci-handoff/rust.log --require-transfer | tee runs/ci-handoff/audit.json
+      - name: Replay Rust-emitted fleet coordination fixture
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p runs/ci-fleet
+          cargo test --offline --test military_session fleet_trace_export -- --nocapture 2>&1 | tee runs/ci-fleet/rust.log
+          python tools/fleet_evidence.py runs/ci-fleet/rust.log --require-coordination | tee runs/ci-fleet/audit.json
+      - name: Replay Rust-emitted adaptive fleet fixture
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p runs/ci-adaptive
+          cargo test --offline --test military_session adaptive_trace_export -- --nocapture 2>&1 | tee runs/ci-adaptive/rust.log
+          python tools/adaptive_evidence.py runs/ci-adaptive/rust.log --require-rebalance | tee runs/ci-adaptive/audit.json
+      - name: Replay Rust-emitted read-only advisory fixture
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p runs/ci-advisory
+          cargo test --offline --test military_session advisory_trace_export -- --nocapture 2>&1 | tee runs/ci-advisory/rust.log
+          python tools/advisory_evidence.py runs/ci-advisory/rust.log --require-adoption | tee runs/ci-advisory/audit.json
+      - name: Replay Rust-emitted feedback lifecycle fixture
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p runs/ci-feedback
+          cargo test --offline --test military_session feedback_trace_export -- --nocapture 2>&1 | tee runs/ci-feedback/rust.log
+          python tools/feedback_evidence.py runs/ci-feedback/rust.log --require-feedback | tee runs/ci-feedback/audit.json
+      - name: Replay Rust-emitted strategy evaluation fixture
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p runs/ci-evaluation
+          cargo test --offline --test military_session evaluation_trace_export -- --nocapture 2>&1 | tee runs/ci-evaluation/rust.log
+          python tools/evaluation_evidence.py runs/ci-evaluation/rust.log --require-contrast --require-lifecycle | tee runs/ci-evaluation/audit.json
+      - name: Cross-check synthetic Rust native Fleet envelope serializer
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p runs/ci-native-fleet-envelope
+          cargo test --offline native_envelope_fixture_export -- --nocapture 2>&1 | tee runs/ci-native-fleet-envelope/rust.log
+          python tools/native_gate_fixture.py runs/ci-native-fleet-envelope/rust.log | tee runs/ci-native-fleet-envelope/audit.json
+      - name: Cross-check synthetic Rust approval serializer
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p runs/ci-approval-envelope
+          cargo test --offline approval_fixture_export -- --nocapture 2>&1 | tee runs/ci-approval-envelope/rust.log
+          python tools/approval_fixture_check.py runs/ci-approval-envelope/rust.log | tee runs/ci-approval-envelope/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-validation
+          path: |
+            runs/ci-core/
+            runs/ci-portfolio/
+            runs/ci-handoff/
+            runs/ci-fleet/
+            runs/ci-adaptive/
+            runs/ci-advisory/
+            runs/ci-feedback/
+            runs/ci-evaluation/
+            runs/ci-native-fleet-envelope/
+            runs/ci-approval-envelope/
+          if-no-files-found: warn

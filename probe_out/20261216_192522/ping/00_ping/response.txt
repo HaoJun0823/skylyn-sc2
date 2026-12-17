@@ -1,0 +1,8 @@
+ping {
+  game_version: "5.0.15.98370"
+  data_version: "84197ED58A0329FA79CC9426E07E5FB3"
+  data_build: 98370
+  base_build: 98370
+}
+id: 1
+status: launched

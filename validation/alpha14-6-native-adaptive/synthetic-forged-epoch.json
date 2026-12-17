@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "reason": "scoped native attempts do not match Core call witnesses",
+  "accepted_frames": 5,
+  "callbacks": 5
+}

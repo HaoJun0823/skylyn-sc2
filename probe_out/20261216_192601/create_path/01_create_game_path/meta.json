@@ -1,0 +1,39 @@
+{
+  "stage": "create_game_path",
+  "seq": 1,
+  "time": "2026-12-16T19:26:07",
+  "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192601\\create_path\\01_create_game_path",
+  "client_before": {
+    "time": "2026-12-16T19:26:07",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "request_hex": "0A310A1F0A1D43616D706169676E5C737761726D5C7A6368617230312E5343324D61701A04080110031A060802100218033000880602",
+  "request_size": 54,
+  "sent": true,
+  "response_hex": "0A00880602980602",
+  "response_size": 8,
+  "status": 2,
+  "status_name": "init_game",
+  "create_game": {
+    "error": 1,
+    "error_name": "MissingMap",
+    "error_details": ""
+  },
+  "client_after": {
+    "time": "2026-12-16T19:26:07",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "client_change": null
+}

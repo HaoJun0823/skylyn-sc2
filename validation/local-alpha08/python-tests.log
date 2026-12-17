@@ -1,0 +1,13 @@
+test_changed_source_invalidates_pass (test_validate.ValidationTests.test_changed_source_invalidates_pass) ... ok
+test_existing_report_directory_is_not_overwritten (test_validate.ValidationTests.test_existing_report_directory_is_not_overwritten) ... ok
+test_lock_is_copied_and_source_recorded (test_validate.ValidationTests.test_lock_is_copied_and_source_recorded) ... ok
+test_missing_tools_are_blocked_not_pass (test_validate.ValidationTests.test_missing_tools_are_blocked_not_pass) ... ok
+test_nonzero_exit_is_fail (test_validate.ValidationTests.test_nonzero_exit_is_fail) ... ok
+test_real_child_process_log_and_exit_code (test_validate.ValidationTests.test_real_child_process_log_and_exit_code) ... ok
+test_timeout_is_blocked (test_validate.ValidationTests.test_timeout_is_blocked) ... ok
+test_zero_exit_is_only_check_pass (test_validate.ValidationTests.test_zero_exit_is_only_check_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.078s
+
+OK

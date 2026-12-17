@@ -1,0 +1,21 @@
+{
+  "schema": "skylyn-sc2-experiment/1",
+  "created_utc": "2026-12-17T02:26:08.361928+00:00",
+  "map": "YourInstalledMap",
+  "mode": "military-raid-recovery",
+  "wine_sc2": false,
+  "objective": [
+    80.0,
+    80.0
+  ],
+  "preflight": "validation/report.json",
+  "runtime": {
+    "status": "NOT_RUN"
+  },
+  "audit": null,
+  "conformance": "NOT_EVALUATED",
+  "preflight_status": "BLOCKED",
+  "overall": "BLOCKED",
+  "reason": "preflight did not pass; SC2 not launched",
+  "exit_code": 2
+}

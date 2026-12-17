@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "accepted_frames": 3,
+  "unique_allocated": 2,
+  "parallel_claim_frames": 1,
+  "parallel_sdk_return_frames": 1,
+  "blocked_requests": 5,
+  "sdk_no_calls": 0,
+  "native_acceptance": "UNCONFIRMED",
+  "scope": "allocation evidence only, not complete trajectory or native validation"
+}

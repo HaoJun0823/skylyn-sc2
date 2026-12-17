@@ -1,0 +1,31 @@
+{
+  "status": "BLOCKED",
+  "accepted_frames": 5,
+  "unique_allocated": 1,
+  "parallel_claim_frames": 0,
+  "parallel_sdk_return_frames": 0,
+  "blocked_requests": 4,
+  "sdk_no_calls": 0,
+  "native_acceptance": "UNCONFIRMED",
+  "scope": "advice rederivation and matching grant evidence only; not causal strategy/native proof",
+  "transfers": 1,
+  "epoch2_sdk_returns": 1,
+  "grants": 1,
+  "teams": 2,
+  "enrolled": 1,
+  "parallel_team_frames": 0,
+  "cross_team_alternative_moves": 0,
+  "cross_team_transfers": 1,
+  "cross_team_epoch2_sdk_returns": 1,
+  "final_quotas": {
+    "70": 0,
+    "80": 2
+  },
+  "hint_frames": 1,
+  "return_review_frames": 0,
+  "truncated_contact_frames": 0,
+  "matching_external_grants": 0,
+  "matching_consumed_grants": 0,
+  "matching_epoch2_returned_grants": 0,
+  "reason": "no exact prior-frame hint matched to explicit consumed grant and epoch-2 returned call"
+}

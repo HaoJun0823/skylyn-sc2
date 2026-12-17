@@ -1,0 +1,17 @@
+# Request.id=2
+create_game {
+  local_map {
+    map_path: "Campaign\\swarm\\zchar01.SC2Map"
+  }
+  player_setup {
+    type: Participant
+    race: Protoss
+  }
+  player_setup {
+    type: Computer
+    race: Zerg
+    difficulty: Medium
+  }
+  realtime: false
+}
+id: 2

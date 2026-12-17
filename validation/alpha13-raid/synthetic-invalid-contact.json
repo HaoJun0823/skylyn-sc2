@@ -1,0 +1,47 @@
+{
+  "schema": "skylyn-sc2-trace-audit/5",
+  "trace_schema": 5,
+  "status": "FAIL",
+  "reason": "trace contradiction or invalid record",
+  "mode": "military-raid",
+  "complete": false,
+  "last_accepted_frame": 7,
+  "records": 8,
+  "counts": {
+    "reservations": 2,
+    "max_concurrent_attempts": 2,
+    "spending_calls": 2,
+    "calls": 11,
+    "sdk_returned": 11,
+    "kind:train_zealot": 2,
+    "parallel_attempt_calls": 1,
+    "lost_gateways_observed": 0,
+    "combat_progress_actors": 2,
+    "parallel_pairs_with_combat_progress": 1,
+    "raid_members": 2,
+    "raid_advance_progress_actors": 2,
+    "raid_return_progress_actors": 0,
+    "steps": 7,
+    "reconciliations": 2,
+    "attempt_reconciliations": 2,
+    "parallel_attempt_reconciliations": 2,
+    "independent_parallel_reconciliations": 1,
+    "settled_parallel_pairs": 1,
+    "kind:combat": 9,
+    "combat_effects": 7,
+    "gateway_loss_holds_remaining": 0
+  },
+  "remaining_holds": 0,
+  "raid_objective": [
+    25,
+    10
+  ],
+  "error": {
+    "line": 9,
+    "reason": "raid contact lacks matching observed attack evidence"
+  },
+  "native_acceptance": "NOT_EVALUATED",
+  "causal_attribution": "NOT_EVALUATED",
+  "conformance": "NOT_EVALUATED",
+  "log_sha256": "4c7ebf39c2c58f636111a1b18ff88b1e3aca78d731405711e8c8db8358b732c6"
+}

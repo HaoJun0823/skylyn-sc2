@@ -1,0 +1,5 @@
+step {
+  simulation_loop: 0
+}
+id: 8
+status: in_game

@@ -1,0 +1,38 @@
+{
+  "scope": "synthetic matched observations only; no Rust/SC2 run or causal efficacy claim",
+  "matched_candidate_frames": 5,
+  "matched_task_decisions": true,
+  "frame": 11,
+  "actor": 40,
+  "unapproved": {
+    "hint_frames": 3,
+    "matching_external_grants": 0,
+    "target_phase": "waiting",
+    "quotas": [
+      [
+        70,
+        1
+      ],
+      [
+        80,
+        1
+      ]
+    ]
+  },
+  "approved": {
+    "hint_frames": 1,
+    "matching_external_grants": 1,
+    "target_phase": "advancing",
+    "quotas": [
+      [
+        70,
+        0
+      ],
+      [
+        80,
+        2
+      ]
+    ],
+    "matched_epoch2_returned_grants": 1
+  }
+}

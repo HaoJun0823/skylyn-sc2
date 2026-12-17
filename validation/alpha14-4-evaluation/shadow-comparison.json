@@ -1,0 +1,185 @@
+{
+  "kind": "synthetic same realized observation stream, not separate executed policies",
+  "cases": [
+    {
+      "case": "oscillating",
+      "samples": 6,
+      "continuous_pairs": 5,
+      "gap_pairs": 0,
+      "views": {
+        "raw": {
+          "published_samples": 4,
+          "adjacent_switches": 2,
+          "adjacent_entries": 1,
+          "adjacent_withdrawals": 0
+        },
+        "filtered": {
+          "published_samples": 4,
+          "adjacent_switches": 2,
+          "adjacent_entries": 1,
+          "adjacent_withdrawals": 0
+        },
+        "stable": {
+          "published_samples": 3,
+          "adjacent_switches": 0,
+          "adjacent_entries": 1,
+          "adjacent_withdrawals": 0
+        }
+      },
+      "raw_filtered_differences": 0,
+      "filtered_stable_differences": 2,
+      "confirmation": {
+        "completed": 1,
+        "interrupted": 1,
+        "gap_censored": 0,
+        "total_frame_delay": 1,
+        "max_frame_delay": 1,
+        "pending_since": null
+      }
+    },
+    {
+      "case": "sustained",
+      "samples": 6,
+      "continuous_pairs": 5,
+      "gap_pairs": 0,
+      "views": {
+        "raw": {
+          "published_samples": 4,
+          "adjacent_switches": 1,
+          "adjacent_entries": 1,
+          "adjacent_withdrawals": 0
+        },
+        "filtered": {
+          "published_samples": 4,
+          "adjacent_switches": 1,
+          "adjacent_entries": 1,
+          "adjacent_withdrawals": 0
+        },
+        "stable": {
+          "published_samples": 3,
+          "adjacent_switches": 1,
+          "adjacent_entries": 1,
+          "adjacent_withdrawals": 0
+        }
+      },
+      "raw_filtered_differences": 0,
+      "filtered_stable_differences": 2,
+      "confirmation": {
+        "completed": 2,
+        "interrupted": 0,
+        "gap_censored": 0,
+        "total_frame_delay": 2,
+        "max_frame_delay": 1,
+        "pending_since": null
+      }
+    },
+    {
+      "case": "rising-contact",
+      "samples": 7,
+      "continuous_pairs": 6,
+      "gap_pairs": 0,
+      "views": {
+        "raw": {
+          "published_samples": 5,
+          "adjacent_switches": 0,
+          "adjacent_entries": 1,
+          "adjacent_withdrawals": 0
+        },
+        "filtered": {
+          "published_samples": 4,
+          "adjacent_switches": 0,
+          "adjacent_entries": 2,
+          "adjacent_withdrawals": 1
+        },
+        "stable": {
+          "published_samples": 2,
+          "adjacent_switches": 0,
+          "adjacent_entries": 2,
+          "adjacent_withdrawals": 1
+        }
+      },
+      "raw_filtered_differences": 1,
+      "filtered_stable_differences": 2,
+      "confirmation": {
+        "completed": 2,
+        "interrupted": 0,
+        "gap_censored": 0,
+        "total_frame_delay": 2,
+        "max_frame_delay": 1,
+        "pending_since": null
+      }
+    },
+    {
+      "case": "failed-grant-cooldown",
+      "samples": 9,
+      "continuous_pairs": 8,
+      "gap_pairs": 0,
+      "views": {
+        "raw": {
+          "published_samples": 6,
+          "adjacent_switches": 0,
+          "adjacent_entries": 2,
+          "adjacent_withdrawals": 1
+        },
+        "filtered": {
+          "published_samples": 4,
+          "adjacent_switches": 0,
+          "adjacent_entries": 2,
+          "adjacent_withdrawals": 1
+        },
+        "stable": {
+          "published_samples": 2,
+          "adjacent_switches": 0,
+          "adjacent_entries": 2,
+          "adjacent_withdrawals": 1
+        }
+      },
+      "raw_filtered_differences": 2,
+      "filtered_stable_differences": 2,
+      "confirmation": {
+        "completed": 2,
+        "interrupted": 0,
+        "gap_censored": 0,
+        "total_frame_delay": 2,
+        "max_frame_delay": 1,
+        "pending_since": null
+      }
+    },
+    {
+      "case": "gap-censored",
+      "samples": 5,
+      "continuous_pairs": 3,
+      "gap_pairs": 1,
+      "views": {
+        "raw": {
+          "published_samples": 3,
+          "adjacent_switches": 0,
+          "adjacent_entries": 1,
+          "adjacent_withdrawals": 0
+        },
+        "filtered": {
+          "published_samples": 3,
+          "adjacent_switches": 0,
+          "adjacent_entries": 1,
+          "adjacent_withdrawals": 0
+        },
+        "stable": {
+          "published_samples": 1,
+          "adjacent_switches": 0,
+          "adjacent_entries": 1,
+          "adjacent_withdrawals": 0
+        }
+      },
+      "raw_filtered_differences": 0,
+      "filtered_stable_differences": 2,
+      "confirmation": {
+        "completed": 1,
+        "interrupted": 0,
+        "gap_censored": 1,
+        "total_frame_delay": 3,
+        "max_frame_delay": 3,
+        "pending_since": null
+      }
+    }
+  ]
+}

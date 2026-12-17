@@ -1,0 +1,39 @@
+{
+  "stage": "ping",
+  "seq": 0,
+  "time": "2026-12-16T19:25:37",
+  "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192522\\ping\\00_ping",
+  "client_before": {
+    "time": "2026-12-16T19:25:37",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "request_hex": "9A0100880601",
+  "request_size": 6,
+  "sent": true,
+  "response_hex": "9A01380A0C352E302E31352E39383337301220383431393745443538413033323946413739434339343236453037453546423318C2800620C28006880601980601",
+  "response_size": 65,
+  "status": 1,
+  "status_name": "launched",
+  "ping": {
+    "game_version": "5.0.15.98370",
+    "data_version": "84197ED58A0329FA79CC9426E07E5FB3",
+    "base_build": 98370
+  },
+  "client_after": {
+    "time": "2026-12-16T19:25:37",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "client_change": null
+}

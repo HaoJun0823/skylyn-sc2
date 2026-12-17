@@ -1,0 +1,4 @@
+create_game {
+}
+id: 2
+status: init_game

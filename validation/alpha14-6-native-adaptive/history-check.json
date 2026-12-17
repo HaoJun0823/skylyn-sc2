@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "prior_archive": "skylyn-sc2-alpha14-5-native-fleet-integration-preview.zip",
+  "no_missing_files": true,
+  "unchanged_history_files": 499,
+  "new_rust_test_definitions": 8,
+  "modified_existing_files": [
+    ".github/workflows/core.yml",
+    "Cargo.toml",
+    "README.md",
+    "docs/CONFORMANCE.md",
+    "docs/ROADMAP.md",
+    "docs/TRACE.md",
+    "host-probe/Cargo.toml",
+    "host-probe/src/bin/protoss-military.rs",
+    "src/feedback.rs",
+    "src/lib.rs",
+    "src/native_fleet.rs",
+    "src/session.rs",
+    "tests/military_session.rs",
+    "tools/fleet_experiment.py",
+    "tools/native_fleet_evidence.py"
+  ]
+}

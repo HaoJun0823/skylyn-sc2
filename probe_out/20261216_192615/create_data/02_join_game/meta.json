@@ -1,0 +1,40 @@
+{
+  "stage": "join_game",
+  "seq": 2,
+  "time": "2026-12-16T19:26:22",
+  "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192615\\create_data\\02_join_game",
+  "client_before": {
+    "time": "2026-12-16T19:26:22",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "request_hex": "121408031A0208013A0C6E61746976652D70726F6265880603",
+  "request_size": 25,
+  "sent": true,
+  "response_hex": "12020801880603980603",
+  "response_size": 10,
+  "status": 3,
+  "status_name": "in_game",
+  "join_game": {
+    "player_id": 1,
+    "error": 1,
+    "error_name": "MissingParticipation",
+    "error_details": ""
+  },
+  "client_after": {
+    "time": "2026-12-16T19:26:37",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "client_change": null
+}

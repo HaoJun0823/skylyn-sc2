@@ -1,0 +1,5 @@
+core_tests: BLOCKED
+core_demo: BLOCKED
+native_compile: BLOCKED
+Overall: BLOCKED (selected checks only)
+Report: validation/alpha14-3-feedback/toolchain/report.json

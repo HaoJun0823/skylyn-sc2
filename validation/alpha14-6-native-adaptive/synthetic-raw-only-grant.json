@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "reason": "unexpected authorization or quota change without external approval",
+  "accepted_frames": 3,
+  "callbacks": 3
+}

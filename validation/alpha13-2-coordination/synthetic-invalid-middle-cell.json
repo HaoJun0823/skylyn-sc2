@@ -1,0 +1,51 @@
+{
+  "schema": "skylyn-sc2-trace-audit/7",
+  "trace_schema": 7,
+  "status": "FAIL",
+  "reason": "trace contradiction or invalid record",
+  "mode": "military-raid-coordination",
+  "complete": false,
+  "last_accepted_frame": 3,
+  "records": 4,
+  "counts": {
+    "reservations": 2,
+    "max_concurrent_attempts": 2,
+    "spending_calls": 2,
+    "calls": 4,
+    "sdk_returned": 4,
+    "kind:train_zealot": 2,
+    "parallel_attempt_calls": 1,
+    "lost_gateways_observed": 0,
+    "combat_progress_actors": 0,
+    "parallel_pairs_with_combat_progress": 0,
+    "raid_members": 2,
+    "raid_advance_progress_actors": 0,
+    "raid_return_progress_actors": 0,
+    "graph_progress_actors": 0,
+    "graph_coordination_progress_actors": 0,
+    "navigation_observed_effects": 0,
+    "navigation_recovered": 0,
+    "navigation_recovered_actors": 0,
+    "steps": 3,
+    "reconciliations": 2,
+    "attempt_reconciliations": 2,
+    "parallel_attempt_reconciliations": 2,
+    "independent_parallel_reconciliations": 1,
+    "settled_parallel_pairs": 1,
+    "kind:combat": 2,
+    "gateway_loss_holds_remaining": 0
+  },
+  "remaining_holds": 0,
+  "raid_objective": [
+    25,
+    10
+  ],
+  "error": {
+    "line": 5,
+    "reason": "graph Move lacks complete cell edge"
+  },
+  "native_acceptance": "NOT_EVALUATED",
+  "causal_attribution": "NOT_EVALUATED",
+  "conformance": "NOT_EVALUATED",
+  "log_sha256": "5e4c1c12871bc08d52c6170574332ac426f75bf78f27c394746caba3f78acd58"
+}

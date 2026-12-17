@@ -1,0 +1,28 @@
+[package]
+name = "skylyn-sc2-host-probe"
+version = "0.1.0-alpha.14.9"
+edition = "2021"
+publish = false
+default-run = "skylyn-sc2-host-probe"
+
+[workspace]
+
+[dependencies]
+skylyn-sc2 = { path = ".." }
+# skylyn-alpha11: local vendor with CN Battle.net Attach support.
+rust-sc2 = { path = "../vendor/rust-sc2" }
+# skylyn-alpha11: native protocol dependencies (used by attach-verify / pvp runner).
+sc2-proto = { path = "../vendor/sc2-proto" }
+protobuf = "^2.17.0"
+tungstenite = { version = "^0.17.0", default-features = false }
+
+# skylyn-alpha11: route the git dependency to our patched local copy.
+[patch."https://github.com/UltraMachine/rust-sc2"]
+rust-sc2 = { path = "../vendor/rust-sc2" }
+
+# sc2-proto 0.2.3 with Rust 1.99 compatibility fix (rustfmt::skip removed).
+[patch.crates-io]
+sc2-proto = { path = "../vendor/sc2-proto" }
+
+[features]
+wine_sc2 = ["rust-sc2/wine_sc2"]

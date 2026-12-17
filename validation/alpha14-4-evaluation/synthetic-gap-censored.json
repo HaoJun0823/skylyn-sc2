@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "accepted_frames": 5,
+  "unique_allocated": 1,
+  "parallel_claim_frames": 0,
+  "parallel_sdk_return_frames": 0,
+  "blocked_requests": 5,
+  "sdk_no_calls": 0,
+  "native_acceptance": "UNCONFIRMED",
+  "scope": "same realized accepted reports; descriptive shadow policy comparison and ledger measures, not causal efficacy",
+  "transfers": 0,
+  "epoch2_sdk_returns": 0,
+  "grants": 0,
+  "teams": 2,
+  "enrolled": 1,
+  "parallel_team_frames": 0,
+  "cross_team_alternative_moves": 0,
+  "cross_team_transfers": 0,
+  "cross_team_epoch2_sdk_returns": 0,
+  "final_quotas": {
+    "70": 1,
+    "80": 1
+  },
+  "hint_frames": 3,
+  "return_review_frames": 0,
+  "truncated_contact_frames": 0,
+  "raw_matching_external_grants": 0,
+  "raw_matching_consumed_grants": 0,
+  "raw_matching_epoch2_returned_grants": 0,
+  "stable_hint_frames": 1,
+  "raw_adjacent_switches": 0,
+  "stable_adjacent_switches": 0,
+  "raw_hint_not_published_frames": 2,
+  "hold_incumbent_frames": 0,
+  "rising_contact_frames": 0,
+  "cooldown_frames": 0,
+  "stable_return_review_frames": 0,
+  "stable_matching_grants": 0,
+  "stable_matching_consumed": 0,
+  "stable_matching_returned": 0,
+  "stable_matching_terminal_effects": 0,
+  "evaluation": {
+    "frame": 17,
+    "samples": 5,
+    "raw": {
+      "published_samples": 3,
+      "adjacent_switches": 0,
+      "adjacent_entries": 1,
+      "adjacent_withdrawals": 0
+    },
+    "filtered": {
+      "published_samples": 3,
+      "adjacent_switches": 0,
+      "adjacent_entries": 1,
+      "adjacent_withdrawals": 0
+    },
+    "stable": {
+      "published_samples": 1,
+      "adjacent_switches": 0,
+      "adjacent_entries": 1,
+      "adjacent_withdrawals": 0
+    },
+    "continuous_pairs": 3,
+    "gap_pairs": 1,
+    "raw_filtered_differences": 0,
+    "filtered_stable_differences": 2,
+    "transfers": 0,
+    "confirmation": {
+      "completed": 1,
+      "interrupted": 0,
+      "gap_censored": 1,
+      "total_frame_delay": 3,
+      "max_frame_delay": 3,
+      "pending_since": null
+    },
+    "teams": [
+      {
+        "team": 70,
+        "initial_quota": 1,
+        "current_quota": 1,
+        "removed_slot_samples": 0,
+        "added_slot_samples": 0,
+        "waiting_shortage_samples": 0
+      },
+      {
+        "team": 80,
+        "initial_quota": 1,
+        "current_quota": 1,
+        "removed_slot_samples": 0,
+        "added_slot_samples": 0,
+        "waiting_shortage_samples": 5
+      }
+    ],
+    "lifecycles": []
+  }
+}

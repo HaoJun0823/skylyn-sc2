@@ -1,0 +1,29 @@
+{
+  "schema": "skylyn-sc2-native-fleet-experiment/1",
+  "created_utc": "2026-12-17T04:44:02.947961+00:00",
+  "mode": "adaptive_external_approval",
+  "map": "PRECHECK_ONLY_NOT_A_REAL_MAP",
+  "objectives": [
+    [
+      20.0,
+      1.0
+    ],
+    [
+      20.0,
+      2.0
+    ]
+  ],
+  "expected_sdk_revision": "0000000000000000000000000000000000000000",
+  "wine_sc2": false,
+  "runtime": {
+    "status": "NOT_RUN"
+  },
+  "audit": null,
+  "conformance": "NOT_EVALUATED",
+  "run_id": "9d55109e364b482b8e03bfd61950ba1d",
+  "approval_wait_ms": 10000,
+  "preflight_status": "BLOCKED",
+  "overall": "BLOCKED",
+  "reason": "preflight did not pass; SC2 not launched",
+  "exit_code": 2
+}

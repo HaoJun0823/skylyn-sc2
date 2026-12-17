@@ -1,0 +1,5 @@
+{
+  "status": "FAIL",
+  "reason": "post-commit quota conservation mismatch",
+  "accepted_frames": 4
+}

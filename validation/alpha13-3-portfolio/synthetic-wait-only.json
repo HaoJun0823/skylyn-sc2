@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "accepted_frames": 1,
+  "unique_allocated": 0,
+  "parallel_claim_frames": 0,
+  "parallel_sdk_return_frames": 0,
+  "blocked_requests": 3,
+  "sdk_no_calls": 0,
+  "native_acceptance": "UNCONFIRMED",
+  "scope": "allocation evidence only, not complete trajectory or native validation",
+  "reason": "no frame with task-scoped returned calls for two tasks"
+}

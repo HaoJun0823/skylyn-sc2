@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0-alpha.14.0",
+  "python": {
+    "status": "PASS",
+    "count": 229,
+    "new": 26
+  },
+  "rust_test_definitions_added": 11,
+  "rust_test_execution": "BLOCKED",
+  "rust_to_python_bridge": "NOT_RUN",
+  "native_compile": "BLOCKED",
+  "native_fleet": "NOT_IMPLEMENTED",
+  "sc2": "NOT_RUN",
+  "frozen_spec_files_verified": 8,
+  "synthetic": {
+    "parallel-coordination": "PASS",
+    "wait-only": "BLOCKED",
+    "parallel-no-opportunity": "BLOCKED",
+    "shared-endpoint": "FAIL",
+    "wrong-team": "FAIL",
+    "duplicate-enrollment": "FAIL"
+  }
+}

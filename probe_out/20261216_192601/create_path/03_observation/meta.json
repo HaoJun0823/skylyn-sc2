@@ -1,0 +1,34 @@
+{
+  "stage": "observation",
+  "seq": 3,
+  "time": "2026-12-16T19:26:08",
+  "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192601\\create_path\\03_observation",
+  "client_before": {
+    "time": "2026-12-16T19:26:08",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "request_hex": "5200880604",
+  "request_size": 5,
+  "sent": true,
+  "response_hex": "88060492060D4E6F7420696E20612067616D65980601",
+  "response_size": 22,
+  "status": 1,
+  "status_name": "launched",
+  "client_after": {
+    "time": "2026-12-16T19:26:09",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "client_change": null
+}

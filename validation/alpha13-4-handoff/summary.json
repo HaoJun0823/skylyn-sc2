@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0-alpha.13.4",
+  "python": {
+    "status": "PASS",
+    "count": 203,
+    "new": 31
+  },
+  "rust_test_definitions_added": 10,
+  "rust_test_execution": "BLOCKED",
+  "rust_to_python_bridge": "NOT_RUN",
+  "native_compile": "BLOCKED",
+  "native_handoff": "NOT_IMPLEMENTED",
+  "sc2": "NOT_RUN",
+  "frozen_spec_files_verified": 8,
+  "synthetic": {
+    "transfer": "PASS",
+    "quiet-only": "BLOCKED",
+    "old-epoch": "FAIL",
+    "unsettled-source": "FAIL",
+    "busy-actor": "FAIL",
+    "expired": "BLOCKED"
+  }
+}

@@ -1,0 +1,32 @@
+name: Native adapter compile check
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools -p 'test_*.py' -v
+      - name: Require exact Rust toolchain and locked rust-sc2 commit
+        run: python tools/native_readiness.py --require-ready --out runs/ci-native-readiness.json
+      - name: Verify runtime timing stream continuity
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p runs/ci-runtime-timing
+          cat > runs/ci-runtime-timing/contiguous.log <<'EOF'
+          SKYLYN_RUNTIME_TIMING {"schema":1,"iteration":20,"frame":100,"callback_elapsed_us":110,"callback_interval_us":null,"frame_delta":null}
+          SKYLYN_RUNTIME_TIMING {"schema":1,"iteration":21,"frame":102,"callback_elapsed_us":125,"callback_interval_us":16667,"frame_delta":2}
+          EOF
+          python tools/runtime_timing.py runs/ci-runtime-timing/contiguous.log --min-samples 2 --out runs/ci-runtime-timing/audit.json
+      - run: python tools/validate.py --scope native --out runs/ci-native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-validation
+          path: runs/ci-native/
+          if-no-files-found: warn

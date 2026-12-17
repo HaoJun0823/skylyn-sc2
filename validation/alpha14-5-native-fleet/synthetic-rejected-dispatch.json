@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "reason": "rejected observation dispatched or advanced accepted sequence",
+  "accepted_frames": 1,
+  "callbacks": 1
+}

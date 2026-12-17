@@ -1,0 +1,250 @@
+warning: unused import: `budget as b`
+ --> tests\combat_session.rs:1:18
+  |
+1 | use skylyn_sc2::{budget as b, construction as c, economy as e, production as p, session as s, military as m, combat as f};
+  |                  ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `skylyn-sc2` (test "combat_session") generated 1 warning (run `cargo fix --test "combat_session" -p skylyn-sc2` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src\lib.rs (target\debug\deps\skylyn_sc2-fff9312e8deff3fc.exe)
+
+running 14 tests
+test budget::tests::invalid_supply_does_not_create_hold ... ok
+test budget::tests::same_frame_evidence_does_not_release_hold ... ok
+test budget::tests::all_resource_dimensions_are_exclusive ... ok
+test combat::tests::actor_outside_scope_cannot_attack_even_if_range_reported ... ok
+test combat::tests::same_frame_admission_is_single_and_sdk_return_is_not_effect ... ok
+test combat::tests::revoked_actor_cannot_admit_previous_intent ... ok
+test economy::tests::delayed_local_intent_is_rejected_at_admission ... ok
+test economy::tests::revoked_member_cannot_admit_old_intent ... ok
+test combat::tests::stale_intent_is_rejected ... ok
+test economy::tests::l4_rechecks_target_and_prevents_same_frame_duplicate ... ok
+test combat::tests::forged_move_outside_scope_rejected ... ok
+test combat::tests::l4_rechecks_target_visibility_and_range ... ok
+test trace::tests::trace_control_records_are_versioned_json ... ok
+test combat::tests::unsafe_associated_attack_can_fall_back_to_hold_when_move_unavailable ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\deps\skylyn_sc2-f06cbdfe3ba71842.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\combat_session.rs (target\debug\deps\combat_session-6e59ddceb2c1098b.exe)
+
+running 27 tests
+test explicit_defense_grant_is_separate_and_ids_are_checked ... ok
+test initial_defense_waits_while_economy_continues ... ok
+test base_loss_pauses_defense_and_keeps_history ... ok
+test sdk_no_call_pauses_and_preserves_attempt ... ok
+test combat_grant_cap_is_not_replenished_by_revocation ... ok
+test base_loss_samples_residual_order_in_the_same_observation ... ok
+test deadline_is_not_claimed_as_defense_success ... ok
+test disappearing_target_interrupts_associated_attack_without_claiming_kill ... ok
+test foreign_order_is_not_overwritten ... ok
+test approach_is_a_bounded_point_not_a_distant_attack_order ... ok
+test authorized_member_is_assigned_but_ungranted_owned_unit_is_not ... ok
+test cancellation_releases_claim_but_does_not_cancel_native_order ... ok
+test no_combat_observation_cannot_bypass_enabled_defense ... ok
+test cancellation_records_foreign_order_without_overwriting_it ... ok
+test nearby_but_different_move_order_is_not_treated_as_our_order ... ok
+test exhausted_combat_cap_pauses_even_while_production_is_active ... ok
+test no_progress_timeout_pauses_only_the_member_and_releases_claim ... ok
+test missing_tag_is_not_proof_of_native_order_termination ... ok
+test out_of_range_attack_is_replaced_by_local_approach ... ok
+test contradictory_combat_observation_rejected_before_any_native_call ... ok
+test rally_arrival_is_observed_then_hold_not_repeated ... ok
+test hidden_air_and_out_of_scope_targets_are_not_attacked ... ok
+test visible_ground_target_in_range_is_attacked_and_damage_is_observed ... ok
+test residual_observations_after_revocation_do_not_revive_task_or_credit_damage ... ok
+test revoke_does_not_issue_stop_or_regrant ... ok
+test two_actors_choose_distinct_rally_sites_without_team_actor ... ok
+test unknown_ability_and_unavailable_ability_are_distinct ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\construction_session.rs (target\debug\deps\construction_session-bfd487163b1b10a8.exe)
+
+running 46 tests
+test mining_cancellation_is_not_reversed_by_builder_return ... ok
+test builder_lost_before_start_pauses_without_replacement ... ok
+test completion_requires_ready_same_tag_power_and_supply ... ok
+test deadline_keeps_unconfirmed_spend_and_late_evidence_does_not_complete ... ok
+test one_bank_cannot_fund_two_spending_tasks ... ok
+test builder_loss_after_start_does_not_cancel_warping_structure ... ok
+test existing_pylon_at_site_is_not_new_evidence ... ok
+test changed_rule_cost_cannot_exceed_l1_budget ... ok
+test probe_first_is_an_explicit_alternative_l1_policy ... ok
+test observed_start_and_idle_builder_return_to_mining_before_completion ... ok
+test l3_selects_nearest_eligible_site_of_selected_worker ... ok
+test missing_placement_query_differs_from_rejected_candidates ... ok
+test pending_spend_is_not_freed_by_next_frame_or_cancellation ... ok
+test out_of_scope_or_hidden_sites_are_rejected ... ok
+test ledger_audit_distinguishes_two_same_frame_reservations_and_later_release ... ok
+test future_mining_grant_does_not_expand_fixed_builder_authority ... ok
+test supply_bad_frame_does_not_consume_queued_decision ... ok
+test revocation_before_start_blocks_late_task_revival_and_regrant ... ok
+test stale_mixed_and_missing_construction_observations_dispatch_nothing ... ok
+test queued_supply_decision_rechecks_new_observation_before_creation ... ok
+test last_active_miner_is_not_taken ... ok
+test supply_first_pylon_lost_between_decision_and_acceptance_blocks_new_task ... ok
+test start_does_not_interrupt_busy_builder ... ok
+test sufficient_bank_can_admit_both_spending_tasks_same_frame ... ok
+test pylon_priority_saves_minerals_while_mining_continues ... ok
+test supply_builder_revoked_before_acceptance_does_not_regrant_or_take_last_miner ... ok
+test separate_construction_grant_is_required ... ok
+test supply_builder_loss_after_admission_preserves_attempt_and_hold ... ok
+test sdk_no_call_releases_hold_but_not_same_frame_handoff ... ok
+test supply_failed_sdk_call_pauses_and_does_not_reopen_slot ... ok
+test supply_grant_and_low_water_do_not_create_task_without_l1 ... ok
+test supply_grant_rejects_existing_task_id_and_expanded_scope ... ok
+test supply_expired_request_cannot_create_task ... ok
+test supply_l1_request_creates_one_new_persistent_task_and_keeps_initial_evidence ... ok
+test supply_policy_requires_valid_cap_current_power_and_no_pending_pylon ... ok
+test supply_missing_placement_waits_then_deadline_pauses_without_retry ... ok
+test supply_request_stale_or_duplicate_is_not_queued_twice ... ok
+test supply_revocation_clears_pending_request_without_native_command ... ok
+test supply_revocation_after_admission_keeps_hold_and_late_evidence ... ok
+test trace_witness_is_captured_at_admission_not_end_of_step ... ok
+test supply_waiting_reserves_priority_not_money_and_does_not_stop_miners ... ok
+test unknown_and_unavailable_build_ability_are_distinct ... ok
+test worker_returning_cargo_or_busy_is_not_taken ... ok
+test workforce_mode_uses_same_pylon_and_probe_spending_ledger ... ok
+test wrong_site_and_wrong_tag_cannot_satisfy_acceptance ... ok
+test zero_free_supply_without_l1_request_blocks_probe_and_does_not_build ... ok
+
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\contracts.rs (target\debug\deps\contracts-51f04e30f3cc8dbb.exe)
+
+running 11 tests
+test c_l02_single_active_task ... ok
+test c_a05_regrant_does_not_revive_old_work ... ok
+test c_a02_revoke_after_proposal_before_submission ... ok
+test c_a03_in_flight_effect_is_not_new_authority ... ok
+test c_r03_lost_actor_pauses_and_releases ... ok
+test c_l03_guard_is_authorized_and_passive ... ok
+test c_f01_acceptance_without_effect_is_not_completion ... ok
+test c_k05_unknown_current_capability_is_not_guessed ... ok
+test c_l01_individual_movement_and_routes ... ok
+test c_s02_stale_and_cancelled_intents ... ok
+test c_t01_replay_and_distinct_identity ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\economy_session.rs (target\debug\deps\economy_session-71607cb0538edc74.exe)
+
+running 22 tests
+test fixed_base_loss_pauses_both_tasks_without_replacement ... ok
+test hidden_depleted_unknown_and_outside_patches_are_not_candidates ... ok
+test cancellation_releases_claims_but_does_not_claim_to_stop_native_orders ... ok
+test incomplete_scope_and_conflicting_claims_are_rejected ... ok
+test inconsistent_worker_identity_sets_are_rejected ... ok
+test definite_no_sdk_call_releases_only_its_own_hold ... ok
+test existing_native_orders_are_not_overwritten ... ok
+test depleted_local_target_is_replaced_within_same_task ... ok
+test foreign_idle_nexus_cannot_reconcile_fixed_producer_hold ... ok
+test retries_are_bounded_and_pause_without_new_strategy ... ok
+test local_target_survives_matching_order_and_idle_recovery ... ok
+test missing_and_false_ability_evidence_are_distinct ... ok
+test mining_continues_when_production_cannot_afford_probe ... ok
+test new_probe_world_evidence_does_not_grant_control ... ok
+test observed_orders_and_reported_income_are_not_ai_attribution ... ok
+test ledger_events_are_per_step_and_not_native_receipts ... ok
+test revoke_one_worker_does_not_cancel_other_members_or_production ... ok
+test score_regression_invalidates_delta_not_the_task ... ok
+test sdk_not_called_is_reported_not_counted_as_effect ... ok
+test lost_worker_reappearing_is_not_implicitly_reauthorized ... ok
+test stale_and_mixed_frame_observations_never_dispatch ... ok
+test production_and_mining_are_independent_persistent_tasks ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\military_session.rs (target\debug\deps\military_session-e3688d77b5f00c55.exe)
+
+running 26 tests
+test failed_pylon_dependency_pauses_downstream_without_alternative ... ok
+test gateway_waits_for_current_power_and_pylon_completion ... ok
+test wrong_frame_or_cross_type_tag_collision_dispatches_nothing ... ok
+test ambiguous_new_tags_pause_and_keep_hold ... ok
+test cancelled_attempt_keeps_hold_and_records_late_tag_without_grant ... ok
+test revoked_future_tag_is_not_regranted ... ok
+test future_gateway_grant_is_required ... ok
+test changed_unit_rule_cost_is_not_silently_authorized ... ok
+test insufficient_supply_blocks_training_without_attempt ... ok
+test early_tag_before_order_is_not_retroactively_counted ... ok
+test no_matching_order_means_no_acquisition_or_repeat ... ok
+test disappearance_does_not_decrement_acquisition_or_regrant ... ok
+test dependency_chain_and_two_distinct_acquisitions ... ok
+test native_accepted_site_outside_selected_power_is_not_admitted ... ok
+test loss_of_gateway_preserves_partial_progress_and_no_replacement ... ok
+test no_zealot_grant_policy_still_allows_world_acquisition ... ok
+test gateway_uses_shared_budget_and_worker_claim ... ok
+test previously_seen_zealot_cannot_count_when_reappearing ... ok
+test second_attempt_hold_survives_first_attempt_evidence ... ok
+test revoking_gateway_mid_attempt_preserves_count_and_stops_commands ... ok
+test unpowered_gateway_does_not_complete_or_grant ... ok
+test team_grant_cap_is_independent_of_acquisition_count ... ok
+test supply_waits_for_gateway_then_shares_budget_with_zealot_commitment ... ok
+test unknown_ability_differs_from_currently_unavailable ... ok
+test power_loss_between_attempts_blocks_next_admission ... ok
+test native_no_call_releases_hold_and_pauses ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\production.rs (target\debug\deps\production-58a44b483ffc7777.exe)
+
+running 11 tests
+test after_deadline_evidence_is_retained_but_not_completed ... ok
+test external_world_goal_can_complete_without_ai_attempt ... ok
+test late_effect_after_revocation_does_not_revive_task ... ok
+test fixed_producer_cannot_be_replaced ... ok
+test cancellation_blocks_late_proposal ... ok
+test sdk_return_is_not_native_acceptance_or_completion ... ok
+test resource_shortage_and_unknown_ability_are_distinct ... ok
+test revoke_between_proposal_and_admission ... ok
+test rule_cost_change_is_not_silently_authorized ... ok
+test stale_proposal_and_duplicate_attempt_are_rejected ... ok
+test observed_order_is_not_observed_effect ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\workforce_session.rs (target\debug\deps\workforce_session-fbc612df7fdb0ae2.exe)
+
+running 23 tests
+test cancel_after_partial_progress_preserves_history_and_records_late_tag ... ok
+test cumulative_grant_cap_is_not_refilled_by_revocation ... ok
+test cancellation_of_mining_does_not_revoke_independent_production ... ok
+test authorized_new_worker_does_not_overwrite_existing_native_order ... ok
+test ambiguous_candidates_pause_without_grants_or_release ... ok
+test cumulative_supply_cap_is_independent_of_current_free_supply ... ok
+test insufficient_bank_waits_without_losing_partial_progress ... ok
+test disappearing_candidate_is_not_accepted_on_reappearance ... ok
+test invalid_batch_policy_does_not_install_grant_or_mutate_task ... ok
+test invalid_or_stale_observation_cannot_change_progress ... ok
+test cumulative_budget_cap_pauses_unfinished_commitment ... ok
+test new_worker_outside_base_scope_is_not_assigned ... ok
+test new_tag_before_or_on_first_matching_order_is_not_a_candidate ... ok
+test no_call_pauses_and_releases_hold_without_retry ... ok
+test opt_in_rejects_wrong_grant_and_cannot_be_changed_after_step ... ok
+test previous_hold_reconciles_before_next_reservation ... ok
+test persistent_counted_task_reuses_producer_and_assigns_new_actor ... ok
+test producer_loss_keeps_first_acquisition_and_unresolved_hold ... ok
+test retired_tag_cannot_be_granted_by_future_policy ... ok
+test revoke_producer_does_not_grant_late_unit_or_cancel_native_order ... ok
+test zero_future_grant_is_valid_and_never_controls_new_probe ... ok
+test loss_does_not_erase_acquired_count_or_create_replacement_goal ... ok
+test previously_seen_worker_cannot_be_counted_as_new_acquisition ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests skylyn_sc2
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

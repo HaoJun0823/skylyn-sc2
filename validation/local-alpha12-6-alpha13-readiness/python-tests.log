@@ -1,0 +1,53 @@
+test_changed_lock_blocks_after_runtime (test_experiment.ExperimentTests.test_changed_lock_blocks_after_runtime) ... ok
+test_mode_mismatch_blocks (test_experiment.ExperimentTests.test_mode_mismatch_blocks) ... ok
+test_parallel_military_mode_blocks_when_parallel_sdk_call_fails (test_experiment.ExperimentTests.test_parallel_military_mode_blocks_when_parallel_sdk_call_fails) ... ok
+test_parallel_military_mode_blocks_without_concurrent_attempts (test_experiment.ExperimentTests.test_parallel_military_mode_blocks_without_concurrent_attempts) ... ok
+test_parallel_military_mode_runs_its_native_host (test_experiment.ExperimentTests.test_parallel_military_mode_runs_its_native_host) ... ok
+test_pass_is_scoped_and_locked (test_experiment.ExperimentTests.test_pass_is_scoped_and_locked) ... ok
+test_process_failure_not_hidden_by_good_trace (test_experiment.ExperimentTests.test_process_failure_not_hidden_by_good_trace) ... ok
+test_real_missing_tool_gate_never_launches (test_experiment.ExperimentTests.test_real_missing_tool_gate_never_launches) ... ok
+test_ambiguous (test_prepare_cn_sdk.PatchTests.test_ambiguous) ... ok
+test_missing (test_prepare_cn_sdk.PatchTests.test_missing) ... ok
+test_single (test_prepare_cn_sdk.PatchTests.test_single) ... ok
+test_actor_duplicate (test_trace_audit.TraceTests.test_actor_duplicate) ... ok
+test_attempt_call_must_follow_its_reservation_cursor (test_trace_audit.TraceTests.test_attempt_call_must_follow_its_reservation_cursor) ... ok
+test_bad_closing_ledger (test_trace_audit.TraceTests.test_bad_closing_ledger) ... ok
+test_false_call_requires_release (test_trace_audit.TraceTests.test_false_call_requires_release) ... ok
+test_hold_continuity (test_trace_audit.TraceTests.test_hold_continuity) ... ok
+test_legacy_v1_trace_remains_readable (test_trace_audit.TraceTests.test_legacy_v1_trace_remains_readable) ... ok
+test_log_hash_includes_trailing_bytes_after_error (test_trace_audit.TraceTests.test_log_hash_includes_trailing_bytes_after_error) ... ok
+test_malformed_json_duplicate_keys_and_nan (test_trace_audit.TraceTests.test_malformed_json_duplicate_keys_and_nan) ... ok
+test_military_zealot_trace_requires_attempt_identity (test_trace_audit.TraceTests.test_military_zealot_trace_requires_attempt_identity) ... ok
+test_missing_hold_witness (test_trace_audit.TraceTests.test_missing_hold_witness) ... ok
+test_no_call_release_after_sdk_return (test_trace_audit.TraceTests.test_no_call_release_after_sdk_return) ... ok
+test_old_holds_may_exceed_new_bank_without_new_spend (test_trace_audit.TraceTests.test_old_holds_may_exceed_new_bank_without_new_spend) ... ok
+test_orphan_reservation (test_trace_audit.TraceTests.test_orphan_reservation) ... ok
+test_overcommit_each_resource (test_trace_audit.TraceTests.test_overcommit_each_resource) ... ok
+test_parallel_attempt_holds_are_audited_independently (test_trace_audit.TraceTests.test_parallel_attempt_holds_are_audited_independently) ... ok
+test_parallel_mode_rejects_more_than_two_concurrent_attempts (test_trace_audit.TraceTests.test_parallel_mode_rejects_more_than_two_concurrent_attempts) ... ok
+test_pre_admission_reservation_rollback (test_trace_audit.TraceTests.test_pre_admission_reservation_rollback) ... ok
+test_reconciled_gateway_can_be_reused_in_same_step (test_trace_audit.TraceTests.test_reconciled_gateway_can_be_reused_in_same_step) ... ok
+test_rejected_frame_has_no_commands_and_counts (test_trace_audit.TraceTests.test_rejected_frame_has_no_commands_and_counts) ... ok
+test_sequence_gap (test_trace_audit.TraceTests.test_sequence_gap) ... ok
+test_stale_call_and_native_acceptance_claim (test_trace_audit.TraceTests.test_stale_call_and_native_acceptance_claim) ... ok
+test_stale_evidence (test_trace_audit.TraceTests.test_stale_evidence) ... ok
+test_truncation_no_commands_and_no_trace (test_trace_audit.TraceTests.test_truncation_no_commands_and_no_trace) ... ok
+test_two_spending_tasks_share_bank (test_trace_audit.TraceTests.test_two_spending_tasks_share_bank) ... ok
+test_unauthorized_retired_or_wrong_claim (test_trace_audit.TraceTests.test_unauthorized_retired_or_wrong_claim) ... ok
+test_unknown_bank_no_spend (test_trace_audit.TraceTests.test_unknown_bank_no_spend) ... ok
+test_unresolved_attempt_keeps_gateway_exclusive_across_steps (test_trace_audit.TraceTests.test_unresolved_attempt_keeps_gateway_exclusive_across_steps) ... ok
+test_valid_no_call_release_and_reuse_bank (test_trace_audit.TraceTests.test_valid_no_call_release_and_reuse_bank) ... ok
+test_valid_reconcile_and_new_reservation (test_trace_audit.TraceTests.test_valid_reconcile_and_new_reservation) ... ok
+test_changed_source_invalidates_pass (test_validate.ValidationTests.test_changed_source_invalidates_pass) ... ok
+test_existing_report_directory_is_not_overwritten (test_validate.ValidationTests.test_existing_report_directory_is_not_overwritten) ... ok
+test_lock_is_copied_and_source_recorded (test_validate.ValidationTests.test_lock_is_copied_and_source_recorded) ... ok
+test_missing_tools_are_blocked_not_pass (test_validate.ValidationTests.test_missing_tools_are_blocked_not_pass) ... ok
+test_nonzero_exit_is_fail (test_validate.ValidationTests.test_nonzero_exit_is_fail) ... ok
+test_real_child_process_log_and_exit_code (test_validate.ValidationTests.test_real_child_process_log_and_exit_code) ... ok
+test_timeout_is_blocked (test_validate.ValidationTests.test_timeout_is_blocked) ... ok
+test_zero_exit_is_only_check_pass (test_validate.ValidationTests.test_zero_exit_is_only_check_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.115s
+
+OK

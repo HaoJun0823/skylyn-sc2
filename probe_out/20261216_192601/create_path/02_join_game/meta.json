@@ -1,0 +1,40 @@
+{
+  "stage": "join_game",
+  "seq": 2,
+  "time": "2026-12-16T19:26:08",
+  "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192601\\create_path\\02_join_game",
+  "client_before": {
+    "time": "2026-12-16T19:26:08",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "request_hex": "121408031A0208013A0C6E61746976652D70726F6265880603",
+  "request_size": 25,
+  "sent": true,
+  "response_hex": "126A10061A66E697A0E6B395E9AA8CE8AF81E4BAA7E59381E68E88E69D83E38082E7BBA7E7BBADE4B88BE4B880E6ADA5E5898DE8AFB7E58588E9809AE8BF87E6B8B8E6888FE68896E7BC96E8BE91E599A8E799BBE5BD95E69AB4E99BAAE6B8B8E6888FE69C8DE58AA1E38082880603980601",
+  "response_size": 114,
+  "status": 1,
+  "status_name": "launched",
+  "join_game": {
+    "player_id": 0,
+    "error": 6,
+    "error_name": "LaunchError",
+    "error_details": "无法验证产品授权。继续下一步前请先通过游戏或编辑器登录暴雪游戏服务。"
+  },
+  "client_after": {
+    "time": "2026-12-16T19:26:08",
+    "sc2_pids": [
+      62376
+    ],
+    "port_listening": true,
+    "port_pids": [
+      62376
+    ]
+  },
+  "client_change": null
+}

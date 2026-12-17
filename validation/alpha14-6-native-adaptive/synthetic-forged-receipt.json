@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "reason": "approval outcome inconsistent with request match",
+  "accepted_frames": 4,
+  "callbacks": 4
+}

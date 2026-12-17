@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "reason": "evaluation counters/latency/quotas mismatch",
+  "accepted_frames": 1,
+  "callbacks": 2
+}

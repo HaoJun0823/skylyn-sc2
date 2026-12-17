@@ -1,0 +1,32 @@
+{
+  "version": "0.1.0-alpha.14.2",
+  "python": {
+    "status": "PASS",
+    "count": 300,
+    "new": 39
+  },
+  "rust_test_definitions_added": 9,
+  "rust_test_execution": "BLOCKED",
+  "rust_to_python_bridge": "NOT_RUN",
+  "native_compile": "BLOCKED",
+  "native_fleet": "NOT_IMPLEMENTED",
+  "sc2": "NOT_RUN",
+  "frozen_spec_files_verified": 8,
+  "synthetic": {
+    "matched-approval": "PASS",
+    "unapproved-control": "BLOCKED",
+    "hint-only": "PASS",
+    "approval-pending": "BLOCKED",
+    "unmatched-grant": "BLOCKED",
+    "matched-no-call": "BLOCKED",
+    "home-contact": "BLOCKED",
+    "truncated-contact": "BLOCKED",
+    "rank-contact": "PASS",
+    "wrong-rank": "FAIL",
+    "forged-epoch": "FAIL",
+    "missing-hint": "FAIL",
+    "return-review": "PASS"
+  },
+  "matched_control": "SYNTHETIC_ONLY",
+  "advice_mutates_authority": false
+}

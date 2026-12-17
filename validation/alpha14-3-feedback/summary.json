@@ -1,0 +1,43 @@
+{
+  "version": "0.1.0-alpha.14.3",
+  "scope": "Core source preview",
+  "python_tests": {
+    "status": "PASS",
+    "count": 333,
+    "new": 33
+  },
+  "rust_test_definitions_new": 11,
+  "rust_test_execution": "BLOCKED",
+  "core_demo": "BLOCKED",
+  "native_compile": "BLOCKED",
+  "native_fleet_adapter": "NOT_IMPLEMENTED",
+  "sc2": "NOT_RUN",
+  "cross_language_ci": "NOT_RUN",
+  "frozen_spec_hashes": {
+    "status": "PASS",
+    "count": 8
+  },
+  "synthetic_cli_cases": {
+    "matched-terminal": "PASS",
+    "matched-return-only": "BLOCKED",
+    "unapproved-control": "BLOCKED",
+    "raw-only-approval": "BLOCKED",
+    "cancelled": "BLOCKED",
+    "cooldown-alternate": "PASS",
+    "rising": "PASS",
+    "sustained-switch": "PASS",
+    "oscillation": "PASS",
+    "first-sample": "BLOCKED",
+    "forged-effect": "FAIL",
+    "premature-publication": "FAIL",
+    "forged-delta": "FAIL",
+    "progress-only": "BLOCKED"
+  },
+  "conformance": {
+    "C0": "DRAFT",
+    "C1": "UNTESTED",
+    "C2": "BLOCKED",
+    "E1": "UNTESTED",
+    "E2": "UNTESTED"
+  }
+}

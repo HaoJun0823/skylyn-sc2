@@ -1,0 +1,9 @@
+# Request.id=3
+join_game {
+  race: Protoss
+  options {
+    raw: true
+  }
+  player_name: "native-probe"
+}
+id: 3

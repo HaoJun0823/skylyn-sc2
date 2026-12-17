@@ -1,0 +1,23 @@
+{
+  "schema": "skylyn-sc2-trace-audit/1",
+  "status": "PASS",
+  "reason": "recorded internal checks only",
+  "mode": "supply-defense",
+  "complete": true,
+  "last_accepted_frame": 1,
+  "records": 1,
+  "counts": {
+    "reservations": 1,
+    "spending_calls": 1,
+    "calls": 1,
+    "sdk_returned": 1,
+    "kind:build_pylon": 1,
+    "steps": 1
+  },
+  "remaining_holds": 1,
+  "error": null,
+  "native_acceptance": "NOT_EVALUATED",
+  "causal_attribution": "NOT_EVALUATED",
+  "conformance": "NOT_EVALUATED",
+  "log_sha256": "dd1d5f48bf7d49275994b17f9b81580a2ddaf22a9c89af491e57dc4b4629be02"
+}

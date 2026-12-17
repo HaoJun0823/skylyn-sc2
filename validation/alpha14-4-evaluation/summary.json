@@ -1,0 +1,46 @@
+{
+  "version": "0.1.0-alpha.14.4",
+  "scope": "Core source preview",
+  "python_tests": {
+    "status": "PASS",
+    "count": 370,
+    "new": 37
+  },
+  "rust_test_definitions_new": 7,
+  "rust_test_execution": "BLOCKED",
+  "core_demo": "BLOCKED",
+  "native_compile": "BLOCKED",
+  "native_fleet_adapter": "NOT_IMPLEMENTED",
+  "sc2": "NOT_RUN",
+  "cross_language_ci": "NOT_RUN",
+  "frozen_spec_hashes": {
+    "status": "PASS",
+    "count": 8
+  },
+  "synthetic_cli_cases": {
+    "matched-lifecycle": "PASS",
+    "return-only": "BLOCKED",
+    "no-call": "BLOCKED",
+    "moved-closer-only": "BLOCKED",
+    "no-approval": "BLOCKED",
+    "raw-only-approval": "BLOCKED",
+    "cancelled": "BLOCKED",
+    "no-contrast": "BLOCKED",
+    "gap-censored": "PASS",
+    "oscillating": "PASS",
+    "sustained": "PASS",
+    "rising-contact": "PASS",
+    "failed-grant-cooldown": "PASS",
+    "forged-metric": "FAIL",
+    "forged-slot-samples": "FAIL",
+    "forged-delay": "FAIL",
+    "forged-terminal": "FAIL"
+  },
+  "conformance": {
+    "C0": "DRAFT",
+    "C1": "UNTESTED",
+    "C2": "BLOCKED",
+    "E1": "UNTESTED",
+    "E2": "UNTESTED"
+  }
+}

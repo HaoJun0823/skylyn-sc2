@@ -1,0 +1,46 @@
+{
+  "baseline": "uploaded skylyn.zip",
+  "all_match": true,
+  "files": {
+    "MANIFESTO.md": {
+      "expected_sha256": "9f14571a3c294f051133d5a41a906043485f22a102a1cc86c368906bee0e6f63",
+      "actual_sha256": "9f14571a3c294f051133d5a41a906043485f22a102a1cc86c368906bee0e6f63",
+      "match": true
+    },
+    "ARCHITECTURE.md": {
+      "expected_sha256": "17ab1a9fdcc5ba8a4ab89180f4ede3d5901c527ffd5876fe7ff868303542ef10",
+      "actual_sha256": "17ab1a9fdcc5ba8a4ab89180f4ede3d5901c527ffd5876fe7ff868303542ef10",
+      "match": true
+    },
+    "CONTRACTS.md": {
+      "expected_sha256": "578ecaf1c524c2832f98a93948e6fedf3800184d40f4f5a62dc08a8b86779e3d",
+      "actual_sha256": "578ecaf1c524c2832f98a93948e6fedf3800184d40f4f5a62dc08a8b86779e3d",
+      "match": true
+    },
+    "INVARIANTS.md": {
+      "expected_sha256": "10d717bec813826748f619cc89126a95e6729150e742a8b5cfe336f276ecc6af",
+      "actual_sha256": "10d717bec813826748f619cc89126a95e6729150e742a8b5cfe336f276ecc6af",
+      "match": true
+    },
+    "CONFORMANCE.md": {
+      "expected_sha256": "3f2c383e932b026a8b81edb2af216161a25d5413f0e7547421402976223502eb",
+      "actual_sha256": "3f2c383e932b026a8b81edb2af216161a25d5413f0e7547421402976223502eb",
+      "match": true
+    },
+    "RESEARCH.md": {
+      "expected_sha256": "84daa4623af123debe123810a3cd54371d8464f1e5e9bd86bcd876041e3ec507",
+      "actual_sha256": "84daa4623af123debe123810a3cd54371d8464f1e5e9bd86bcd876041e3ec507",
+      "match": true
+    },
+    "docs/PROJECTS.md": {
+      "expected_sha256": "9d5031be3dc608b012d34b424cd3130d83e0b7016afc367e5140c4dffd79e836",
+      "actual_sha256": "9d5031be3dc608b012d34b424cd3130d83e0b7016afc367e5140c4dffd79e836",
+      "match": true
+    },
+    "docs/DECISIONS.md": {
+      "expected_sha256": "db06b87527fe19f55852ae62139e3b77c646b0d716cb3b29a39998c88b0bb363",
+      "actual_sha256": "db06b87527fe19f55852ae62139e3b77c646b0d716cb3b29a39998c88b0bb363",
+      "match": true
+    }
+  }
+}

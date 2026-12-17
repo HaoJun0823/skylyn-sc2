@@ -1,0 +1,107 @@
+﻿SkyLyn-SC2 Alpha 14.9 — 使用说明
+============================================================
+
+【本次部署了什么】
+从 skylyn-sc2-alpha14-9-native-reproducibility-gate-preview.zip
+部署了 Alpha 14.9 全部源码并重新编译。注意：这个 zip 是官方
+「可复现性门禁」源码预览版，官方自己标注 native 编译和实机都没跑过，
+读它的 README 会看到 readiness=BLOCKED。我们在此基础上：
+  1) 保留了之前在国服验证通过的 Attach 兼容层（vendor/rust-sc2 +
+     vendor/sc2-proto + Cargo patch），没有用官方那个浮动 git 依赖；
+  2) 新增 protoss-pvp 入口——神族我方 vs 神族电脑，对手种族是
+     Protoss，难度可选（官方所有现成探针的对手都是 Random/Terran，
+     没有神族对手，这个是专门为你这次测试做的）。
+
+bat 菜单特意全用英文，是为了彻底避开中文 Windows 下 cmd 代码页
+(GBK/UTF-8) 来回切换导致的乱码。中文说明放这里看。
+
+------------------------------------------------------------
+【神族开局打神族电脑——测试步骤】(菜单 [1])
+------------------------------------------------------------
+
+第 1 步：用战网启动带 API 监听的国服客户端。
+  在战网客户端 → 游戏设置 → 启动选项里填入：
+    -listen 127.0.0.1 -port 5000 -launch -uid s2_cn
+  然后正常启动游戏，等它完全进入主界面、授权加载完成。
+  （之前独立 Python 原生实验已证明：这样启动的国服客户端能通过
+    SC2API 开局，Ping / AvailableMaps / CreateGame / JoinGame 都正常，
+   「无法验证产品授权」是启动方式问题，不是国服不支持 API。）
+
+第 2 步：回到「快速查看效果.bat」，选 [1]。
+  - Attach port 填 5000（要和启动参数里的 -port 一致）。
+  - 难度填 medium（默认）或 easy / hard / veryhard 等。
+  bat 会自动设置：
+    SC2_ATTACH_PORT=5000     连外部客户端，不自己起进程
+    SC2_ATTACH_MAP_DATA=1    用 map_data 二进制传地图（国服可用）
+    SC2_ATTACH_GAP=6         CreateGame 后等 6 秒再 JoinGame
+    SC2PATH=D:/Battle.net/StarCraft II
+  地图是 LadderTest/AutomatonLE（标准 1v1 天梯图，已放在
+  SC2PATH/Maps/LadderTest/ 下）。
+
+第 3 步：看输出 + 找日志。
+  开头会打印 self=Protoss opponent=Protoss(<难度>)。
+  之后是神族开局的完整 L1-L4 授权链路日志：采集 → 造水晶(Pylon)
+  → 造兵营(Gateway) → 出 2 个狂热者(Zealot) → 基地防守交战。
+  每行 admitted=... 是一次被授权的真实单位指令；
+  native_acceptance=UNCONFIRMED 是框架保守标注，不代表指令没生效。
+  打到分出胜负会打印 game_result=...。
+
+  日志会自动落盘（边看边存）：本项目所有实机测试的输出都通过
+  tools\tee_log.py 同步写到 runs\ 目录，文件名带时间戳：
+    runs\pvp-YYYYMMDD-HHMMSS.log       神族 vs 神族电脑（菜单 [1]）
+    runs\probe-*-YYYYMMDD-HHMMSS.log   其它神族探针（菜单 [4]）
+    runs\attach-verify-*.log           协议验收（菜单 [5]）
+  runs\LAST_LOG.txt 永远指向最近一次运行的那个日志文件，直接打开
+  它就能拿到路径；菜单 [6] 会直接打开 runs 文件夹。
+  这样即使 cmd 窗口被关掉，日志也已经存好了。
+
+注意：这个 bot 用 Attach 模式，只连接你手动启动的客户端，
+  结束时只发 LeaveGame，不会杀掉你的战网客户端。要关游戏自己关。
+
+------------------------------------------------------------
+【菜单说明】
+------------------------------------------------------------
+  [1] 神族 vs 神族电脑（Attach）——本次主测试
+  [2] 纯 Rust Demo —— 无需 SC2，毫秒级，看两个 Actor 逐帧汇聚
+  [3] 运行全部 Rust 测试（无 SC2）
+  [4] 其它神族探针：采集 / 建造 / 防御 / 军事（单个能力验证）
+  [5] Attach 协议验收：Ping/CreateGame/JoinGame/Observation/Step
+  [8] 重新编译（release）—— 换环境或改了源码后用
+  [9] 打开本说明
+
+------------------------------------------------------------
+【编译与环境】
+------------------------------------------------------------
+  Rust / Cargo：1.99.1
+  根 crate：cargo test 全部通过（157 项）
+  host-probe：cargo build --release --bins 全部通过，生成
+    protoss-pvp.exe 等 8 个可执行文件，位于 host-probe/target/release/。
+
+  依赖修复：sc2-proto 0.2.3 用了 #![rustfmt::skip]，Rust 1.99 把它当
+  不稳定特性拒绝（E0658）。我们把 sc2-proto 和 rust-sc2 复制到项目内
+  vendor/ 并打补丁，再用 Cargo patch 指向本地副本，不污染全局缓存。
+
+------------------------------------------------------------
+【关于 Alpha 14.9 的定位（重要）】
+------------------------------------------------------------
+这是「源码预览 + 可复现性门禁」版本，官方强调：
+  - 没有精确的 rust-toolchain.toml 和 host-probe/Cargo.lock；
+  - native 编译、SC2 实机都没官方验证过。
+我们的编译和测试都是在本机环境实地跑出来的，不是照抄官方结论；
+但「神族 vs 神族电脑」这一局的实机效果，需要你按上面的步骤亲自跑——
+未经实机运行，不要把它当成已通过的测试。
+
+------------------------------------------------------------
+【地图】
+------------------------------------------------------------
+当前地图：LadderTest/AutomatonLE（相对 SC2PATH/Maps/，不含后缀）。
+换地图：改 bat 顶部的 MAP 变量，并把对应 .SC2Map 放到
+  SC2PATH/Maps/ 下即可（子目录要写进 MAP，如 LadderTest/xxx）。
+项目内 tools/maps/ 也留了一份 AutomatonLE 和 AcidPlantLE 备份。
+
+------------------------------------------------------------
+【部署备份】
+------------------------------------------------------------
+解压覆盖前被替换的自定义文件（旧 Cargo.toml、旧 bat、旧 INFO）
+备份在 probe_out/alpha14-9-deploy-backup/。部署脚本是
+tools/deploy_alpha14_9.py（幂等，可重跑）。

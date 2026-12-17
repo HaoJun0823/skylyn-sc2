@@ -1,0 +1,50 @@
+{
+  "schema": "skylyn-sc2-trace-audit/6",
+  "trace_schema": 6,
+  "status": "FAIL",
+  "reason": "trace contradiction or invalid record",
+  "mode": "military-raid-recovery",
+  "complete": false,
+  "last_accepted_frame": 4,
+  "records": 5,
+  "counts": {
+    "reservations": 2,
+    "max_concurrent_attempts": 2,
+    "spending_calls": 2,
+    "calls": 5,
+    "sdk_returned": 5,
+    "kind:train_zealot": 2,
+    "parallel_attempt_calls": 1,
+    "lost_gateways_observed": 0,
+    "combat_progress_actors": 1,
+    "parallel_pairs_with_combat_progress": 0,
+    "raid_members": 2,
+    "raid_advance_progress_actors": 1,
+    "raid_return_progress_actors": 0,
+    "navigation_observed_effects": 0,
+    "navigation_recovered": 0,
+    "navigation_recovered_actors": 0,
+    "steps": 4,
+    "reconciliations": 2,
+    "attempt_reconciliations": 2,
+    "parallel_attempt_reconciliations": 2,
+    "independent_parallel_reconciliations": 1,
+    "settled_parallel_pairs": 1,
+    "kind:combat": 3,
+    "combat_effects": 1,
+    "gateway_loss_holds_remaining": 0
+  },
+  "remaining_holds": 0,
+  "raid_objective": [
+    25,
+    10
+  ],
+  "error": {
+    "line": 6,
+    "reason": "stalled recovery lacks expired associated move"
+  },
+  "native_acceptance": "NOT_EVALUATED",
+  "causal_attribution": "NOT_EVALUATED",
+  "conformance": "NOT_EVALUATED",
+  "log_sha256": "a8168a365c5d3011408dc3f54ca4c6104b7ddf94d7e6b3781b5c07903a957beb"
+}

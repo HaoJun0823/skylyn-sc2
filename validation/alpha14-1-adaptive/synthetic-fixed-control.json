@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "accepted_frames": 5,
+  "unique_allocated": 1,
+  "parallel_claim_frames": 0,
+  "parallel_sdk_return_frames": 0,
+  "blocked_requests": 5,
+  "sdk_no_calls": 0,
+  "native_acceptance": "UNCONFIRMED",
+  "scope": "Team partitions, tenure and endpoint evidence only; not native collision or causal proof",
+  "transfers": 0,
+  "epoch2_sdk_returns": 0,
+  "grants": 0,
+  "teams": 2,
+  "enrolled": 1,
+  "parallel_team_frames": 0,
+  "cross_team_alternative_moves": 0
+}

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "prior_archive": "skylyn-sc2-alpha14-4-strategic-evaluation-preview.zip",
+  "no_missing_files": true,
+  "unchanged_history_files": 467,
+  "new_rust_test_definitions": 4
+}

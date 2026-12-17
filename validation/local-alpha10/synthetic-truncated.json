@@ -1,0 +1,23 @@
+{
+  "schema": "skylyn-sc2-trace-audit/1",
+  "status": "BLOCKED",
+  "reason": "missing start/end; no complete trace",
+  "mode": "supply-defense",
+  "complete": false,
+  "last_accepted_frame": 1,
+  "records": 1,
+  "counts": {
+    "reservations": 1,
+    "spending_calls": 1,
+    "calls": 1,
+    "sdk_returned": 1,
+    "kind:build_pylon": 1,
+    "steps": 1
+  },
+  "remaining_holds": 1,
+  "error": null,
+  "native_acceptance": "NOT_EVALUATED",
+  "causal_attribution": "NOT_EVALUATED",
+  "conformance": "NOT_EVALUATED",
+  "log_sha256": "e16ed44501cae544a962d127518377eb1c5c266d6045162f9a79aaa26f5e0c86"
+}

@@ -1,0 +1,5 @@
+core_tests: BLOCKED
+core_demo: BLOCKED
+native_compile: BLOCKED
+Overall: BLOCKED (selected checks only)
+Report: validation/alpha13-3-portfolio/toolchain/report.json

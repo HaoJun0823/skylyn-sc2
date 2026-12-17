@@ -1,0 +1,41 @@
+{
+  "version": "0.1.0-alpha.14.5",
+  "scope": "native adapter source preview, no native execution",
+  "python_tests": {
+    "status": "PASS",
+    "count": 419,
+    "new": 49
+  },
+  "rust_test_definitions_new": 4,
+  "rust_test_execution": "BLOCKED",
+  "core_demo": "BLOCKED",
+  "native_compile": "BLOCKED",
+  "native_fleet_adapter": "SOURCE_ONLY_UNCOMPILED",
+  "native_game": "NOT_RUN",
+  "native_pilot_preflight": "BLOCKED",
+  "sdk_revision": "NOT_VERIFIED",
+  "cross_language_ci": "NOT_RUN",
+  "synthetic_cli_cases": {
+    "paired-dual-team": "PASS",
+    "returned-without-progress": "BLOCKED",
+    "truncated-no-end": "BLOCKED",
+    "forged-epoch": "FAIL",
+    "forged-team": "FAIL",
+    "rejected-dispatch": "FAIL",
+    "omitted-native-attempt": "FAIL",
+    "forged-return": "FAIL",
+    "forged-core-metric": "FAIL",
+    "uncorrelated-action-errors": "PASS"
+  },
+  "frozen_spec_hashes": {
+    "status": "PASS",
+    "count": 8
+  },
+  "conformance": {
+    "C0": "DRAFT",
+    "C1": "UNTESTED",
+    "C2": "BLOCKED",
+    "E1": "UNTESTED",
+    "E2": "UNTESTED"
+  }
+}

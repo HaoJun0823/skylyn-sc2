@@ -1,0 +1,4 @@
+SYNTHETIC FIXTURE - NOT SC2 RUNTIME
+SKYLYN_TRACE {"v": 1, "type": "start", "frame": 0, "mode": "supply-defense"}
+SKYLYN_TRACE {"v": 1, "type": "step", "seq": 1, "frame": 1, "bank": [100, 0, 3], "before": [], "events": [{"kind": "reserve", "task": 3, "hold": {"frame": 1, "cost": [100, 0, 0]}}], "calls": [{"kind": "build_pylon", "actor": 1, "task": 3, "frame": 1, "sdk_returned": true, "granted": true, "retired": false, "claim": 3, "hold": {"frame": 1, "cost": [100, 0, 0]}, "cursor": 1, "native_acceptance": "UNCONFIRMED"}], "after": [{"task": 3, "hold": {"frame": 1, "cost": [100, 0, 0]}}]}
+SKYLYN_TRACE {"v": 1, "type": "end", "count": 1}

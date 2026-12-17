@@ -1,0 +1,5 @@
+join_game {
+  player_id: 1
+}
+id: 4
+status: in_game

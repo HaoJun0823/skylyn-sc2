@@ -1,0 +1,2 @@
+command: [null, "check", "--locked", "--manifest-path", "host-probe/Cargo.toml", "--bins"]
+BLOCKED: executable not found

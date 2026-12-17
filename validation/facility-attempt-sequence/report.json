@@ -1,0 +1,166 @@
+{
+  "schema": "skylyn-sc2-validation/1",
+  "created_utc": "2026-12-17T00:42:51.631426+00:00",
+  "scope": "all",
+  "environment": {
+    "platform": "linux",
+    "machine": "x86_64",
+    "python": "3.12.16"
+  },
+  "source_sha256": {
+    ".github/workflows/core.yml": "1ac666d559798e6a1c5bcb434b3e930fdb8e8dbd681e1f5d7c8f40391fc08b26",
+    ".github/workflows/native-check.yml": "ceac7b55d2fd44670d81fa983c9c5f8c41b69ccd5bbf1bd269fc07896f1d2335",
+    ".gitignore": "5c144eb7a5b1ed0dff2379f4c2110662491bc96db94463610a640d78c53126f4",
+    "Cargo.toml": "a06ce06db3be9a3e6ae5e954737da8e5250f75041ea68b6bc2e6434ebae834a3",
+    "README.md": "edc9af0d170f425adf63326e9df67404376771ab9214d0bdfeaf030f4d593918",
+    "docs/ALPHA12_6_EXPANSION.md": "4d98aa6f3ccdda5aa5cacf7edeb074962a75deb209d0e880bc38162801c475c7",
+    "docs/ALPHA12_6_NATIVE_EXPANSION.md": "a275d6d01dbabbe3e10385493c38d4be52f8328e3c8a8932873b34f9f0967bd0",
+    "docs/ALPHA12_6_PARALLEL_FOUNDATION.md": "f7ece6d75eaf2018e34bc9b07ef2b5f9acadf7a27c8f05ed4dab235742f9b766",
+    "docs/ALPHA12_6_PARALLEL_LEDGER.md": "677edbb887de597ca48386a762fefda3bdb71d76e8efc0162c030ede48ddbf63",
+    "docs/ALPHA12_6_PREVIEW.md": "2fd5ec783a3763158fe6793c6494b0fdf565dff4d64f278bbfa233bc8b0f2f54",
+    "docs/ALPHA12_6_SESSION_ADMISSION.md": "41c0a4d5c7636d91b7fa8cb1e924f5603ef65995eaea11168eea011f8460cac2",
+    "docs/ALPHA12_POOL.md": "24a47628ebcdef78fa6c4dedde015508473f314e10b1f89a9bd1e5a5a7eb5a58",
+    "docs/CN_HOST.md": "1619a86335500bca582e08f33511d80980ec9c6bd48790001d236b56557d1533",
+    "docs/CN_RUST_INTEGRATION.md": "8eaf37b15aae43994909bd9e86b1f235dbaf2366cafa9ebc4c66e858b50657eb",
+    "docs/COMBAT.md": "da1dc10d27f9bcd02e42789125b8129549b8e446e60cca13038af57ca97321fb",
+    "docs/CONFORMANCE.md": "0362f916f97529c62b316e9fca06e525d426d511754a6a612cf4dfcd5dbffabc",
+    "docs/CONSTRUCTION.md": "10fa13cf80987de69c35bcd65612c37974ab9965c065391fc2435e9419ec4aa8",
+    "docs/ECONOMY.md": "4f737920825ecc410c57059bb12cdc8a5031f7706d0e38e889e6bded4a5aca23",
+    "docs/MILITARY.md": "4ebf0bb9afbd79876ca990558f2b53f223e19ccc8fa99559d0364023d8d33af7",
+    "docs/PROTOSS.md": "bf346d255b8910892b414dc98bd4cfab7e540659c85ab22fb20ff6e5ce943995",
+    "docs/ROADMAP.md": "b592f980e4263e23cf7e893ea3ef6eabb136333164eb6846c872209f539ddef1",
+    "docs/SOURCES.md": "abdb018fc4714edb2352c6e91450e9fd9ea30514cda69c8016194e1d31b493d8",
+    "docs/SUPPLY.md": "a3398ea83a728886caac82ac4ef6bf60477e611034f2f64234414755d008f2e6",
+    "docs/TRACE.md": "3da09a1e6b003ab753f33b2fffc94d7b5c2afdd6d41bfcc84eb3061abdcb0869",
+    "docs/VALIDATION.md": "3cb11b70e1893365ba6840ff6cca9c4498effcae093eba59c68b537c1508d288",
+    "docs/WORKFORCE.md": "a48c4070dc903c965d881922d3e1cf8e58f98ca9b66c105526235d572a6bc895",
+    "docs/spec-hashes.json": "530bd60e5cf84451911be356d212ab9744b96c54b53c0b8741f884e010abf0ca",
+    "host-probe/Cargo.toml": "35d9663c372a9f02c5f4ebf8385109bdaf255b6d895e62e121cfc56b9fa06479",
+    "host-probe/src/bin/protoss-construction.rs": "429b4483e3afd75a5ebf502c0809d340308366507cd035170257c5f41b34da00",
+    "host-probe/src/bin/protoss-defense.rs": "b91043f34e52b9d75eafd57d3e02d7c4a642bac284c666bf3bddc4e0c334131f",
+    "host-probe/src/bin/protoss-economy.rs": "7fa29f817c143db74db351fbb5f9d043eaf653f1e36d9037bfb643d01f336f9c",
+    "host-probe/src/bin/protoss-military.rs": "b5d39a89f71b37b7c0881c48354b299ffca3bc460ba99b239b39013c8e12b0e4",
+    "host-probe/src/bin/protoss-slice.rs": "dc19ddf3259dc0c9df5b30609de83e827c07fc929dd1e193f352fc515dbac4a6",
+    "host-probe/src/main.rs": "bfecb1184a7046a57f399f846f367c1172e479815e97eb89e3a1bfeecdc18507",
+    "src/budget.rs": "a93484595ebf01345b6a79d170aa2c9fee76e8e702554f648c8e26a5a2ce9586",
+    "src/combat.rs": "629cb0568414f1138db95a04d470b77ecb0874ccb402c5633f334b50bcec3671",
+    "src/construction.rs": "684fca079f29c6a94465742349e6f72a30d5bf67524ae11d22839951d561de44",
+    "src/economy.rs": "a497ed5dd80979edd9ba5d02c5191325d99c7d2d87e0b6433964d72174437607",
+    "src/l0.rs": "f2c9b73b26f8858663d7a73e94c3b980d1ec232803689327dd7322e21c119241",
+    "src/l1.rs": "68388d39587b54253756730aea3e88033eb8768cfa7f0f163a85c267aa933df4",
+    "src/l2.rs": "d054aed2573c072c7dc2befe146a600fb5e79ce0cef4d88037f0fcc2b630cce8",
+    "src/l3.rs": "45ae41e3b4c46149b80070171ce079c616a6fda27af1f8252329126f40fad045",
+    "src/l4.rs": "64c4d67da59bae7fe4ad34205d81ac707003facf35cd2b11e5729343740c4c1a",
+    "src/lib.rs": "2aa7d53895d8bae998814194556ffacbfb44e09116d4478743320a4fe80cbd11",
+    "src/main.rs": "a0eab845e748730028ce0e3983935c7f426fa318ea329d8728c8bfa1635497f0",
+    "src/military.rs": "7d8cf4b79b9db9e92dd20fc577510091f30fa48b124f608914d0f1dc8c49d4a6",
+    "src/military_pool.rs": "37a1c4aa4f06d68b6f9063fdad6689638299a0dfbb0f026e795b85b3d4a3f13d",
+    "src/mock.rs": "8818438a8dc22aab90d9f63e9d4bd65db0f6881cf8b1eddc71a64696c1fa7b3c",
+    "src/model.rs": "dbfd3e1ab6d9714c0e935148934fc8b9d2e4098be6ffc69172c6bf709e3a9a86",
+    "src/production.rs": "dc8ed37df37720040d9ea561e0be34307c500db4bcfc8cb5efc04b700b6896c9",
+    "src/session.rs": "f162e4b1b9a6790448232b57f943544d6c41432b23c0982ac4094fbf47883bda",
+    "src/supply.rs": "80f4dd76c1a936bd9f648ab50ca8b13c638748632cfd1a28d9710a897d375007",
+    "src/trace.rs": "6d21699ed119d6d2d5189f8e8565f07c7a3181ea2b210543ae4a6281926f08cf",
+    "tests/combat_session.rs": "8a5bef8b5c6f4c55cfe6cb58854be28fa528ec7155fa53a8cf7252a5cc09343f",
+    "tests/construction_session.rs": "ff8559ec4b8a1a9ca6968d0df27148a9d7397aaa7214d3bebb6823ecb80b51a1",
+    "tests/contracts.rs": "29ad3b0c5bd457bf2f436b449122bc9763e3b99a3c1c236ca3f3a765a8596871",
+    "tests/economy_session.rs": "8830e59c19d56fcbf0c9b7e760642121d2fab818b0fab2b556756dae0f0266b4",
+    "tests/military_session.rs": "400b224b4b2bd52bef81b0388d7e6c90f38885775a00bc29b8ae50bdb461dba3",
+    "tests/production.rs": "9a5583187c22dedaeb966d1627271860300f32b068b3abea36897b3af13af9c2",
+    "tests/workforce_session.rs": "d858f50bc3804547230bab70bce92dd7dd66b8e8847f90f05be8f946452fc770",
+    "tools/cn_host.py": "ead74a7aa35fa3426f1575782f3677e55306f440549d8ff24d123de3b56f7eb8",
+    "tools/experiment.py": "9e673e371c9a089eb44c2906fffb498d6026486f0186ae40d92bfc89ea6fa5f4",
+    "tools/prepare_cn_sdk.py": "610f91da140bab2017612381cd15a91d4b9c03f469171b1fda2ac7f407925d50",
+    "tools/test_experiment.py": "22521a2ff3abc4c7b5747aaafd7f6719856ecb45196eda2b66b5cc478647486b",
+    "tools/test_prepare_cn_sdk.py": "61ef99eaa42bbad5695c06e1bdbec4d523dfee7a5d15e6c9ec55f3175d3a1d93",
+    "tools/test_trace_audit.py": "06bf5393acde1bc79e20b3cb8b38339c89cb792261a62898a84e821ccc30d923",
+    "tools/test_validate.py": "734798afc4d48bc9f6be42fb2e3ce7584216f4dca80c547641ed31a5da0de866",
+    "tools/trace_audit.py": "a821c09c854b467623af9084f3123fbe7afbbf08c2e9da938bc8411e02ae09cc",
+    "tools/validate.py": "fdc107e19b9780d1fc6fafb815616866487a8b5dc1e5f301fd9f75101b855e20"
+  },
+  "tools": {
+    "cargo": {
+      "command": [
+        null,
+        "--version"
+      ],
+      "log": "cargo_version.log",
+      "exit_code": null,
+      "status": "BLOCKED",
+      "reason": "executable not found",
+      "elapsed_seconds": 0.0,
+      "sha256": "8de6ffba6ffcc0a31b4ffefdb78618c2427f6fdb6e933a123eafb60625d298ca"
+    },
+    "rustc": {
+      "command": [
+        null,
+        "--version"
+      ],
+      "log": "rustc_version.log",
+      "exit_code": null,
+      "status": "BLOCKED",
+      "reason": "executable not found",
+      "elapsed_seconds": 0.0,
+      "sha256": "8de6ffba6ffcc0a31b4ffefdb78618c2427f6fdb6e933a123eafb60625d298ca"
+    }
+  },
+  "checks": {
+    "core_tests": {
+      "command": [
+        null,
+        "test",
+        "--offline"
+      ],
+      "log": "core_tests.log",
+      "exit_code": null,
+      "status": "BLOCKED",
+      "reason": "executable not found",
+      "elapsed_seconds": 0.0,
+      "sha256": "93e58294f6c3f8f016157368381d38762d94ec1a3ad7d8143cae8dd53a020fa4"
+    },
+    "core_demo": {
+      "command": [
+        null,
+        "run",
+        "--offline"
+      ],
+      "log": "core_demo.log",
+      "exit_code": null,
+      "status": "BLOCKED",
+      "reason": "executable not found",
+      "elapsed_seconds": 0.0,
+      "sha256": "86d9cb5e213710b5da645e134f6dd542a0f89c78b48b1c97d649b5dd1c7a5c00"
+    },
+    "native_compile": {
+      "command": [
+        null,
+        "check",
+        "--manifest-path",
+        "host-probe/Cargo.toml",
+        "--bins"
+      ],
+      "log": "native_compile.log",
+      "exit_code": null,
+      "status": "BLOCKED",
+      "reason": "executable not found",
+      "elapsed_seconds": 0.0,
+      "sha256": "62eefa30c7e11120cd34602ce41e2438e6f4e69564269ef042f669263635f40d"
+    }
+  },
+  "runtime": {
+    "status": "NOT_RUN",
+    "reason": "SC2 is not launched by this tool"
+  },
+  "conformance": "NOT_EVALUATED",
+  "locks": {
+    "core": {
+      "present": false
+    },
+    "native": {
+      "present": false
+    }
+  },
+  "source_unchanged_during_run": true,
+  "overall": "BLOCKED",
+  "exit_code": 2
+}

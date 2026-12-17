@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "samples": 3,
+  "iteration_range": [
+    20,
+    22
+  ],
+  "game_frame_range": [
+    100,
+    104
+  ],
+  "callback_elapsed_us": {
+    "median": 118,
+    "p95": 125,
+    "max": 125
+  },
+  "callback_interval_us": {
+    "median": 16668,
+    "p95": 16670,
+    "max": 16670
+  },
+  "game_frame_delta": {
+    "median": 2,
+    "max": 2,
+    "zero_delta_samples": 0
+  },
+  "scope": "wall-clock callback telemetry only; not game pause, SDK acceptance, causal effect, or strategy quality"
+}

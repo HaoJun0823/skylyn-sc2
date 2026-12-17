@@ -1,0 +1,5 @@
+{
+  "status": "FAIL",
+  "reason": "pool differs from roster/grant/consumed evidence",
+  "accepted_frames": 4
+}

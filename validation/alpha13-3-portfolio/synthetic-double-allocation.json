@@ -1,0 +1,5 @@
+{
+  "status": "FAIL",
+  "reason": "allocation violates strict priority/whole-group selection",
+  "accepted_frames": 1
+}

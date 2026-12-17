@@ -1,0 +1,4 @@
+leave_game {
+}
+id: 1
+status: launched

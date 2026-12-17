@@ -1,0 +1,5 @@
+{
+  "status": "FAIL",
+  "reason": "stale or wrong task epoch",
+  "accepted_frames": 4
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "accepted_frames": 5,
+  "unique_allocated": 1,
+  "parallel_claim_frames": 0,
+  "parallel_sdk_return_frames": 0,
+  "blocked_requests": 4,
+  "sdk_no_calls": 0,
+  "native_acceptance": "UNCONFIRMED",
+  "scope": "allocation and handoff evidence; not native order drainage",
+  "transfers": 1,
+  "epoch2_sdk_returns": 1,
+  "grants": 1
+}

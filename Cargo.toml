@@ -1,0 +1,11 @@
+[package]
+name = "skylyn-sc2"
+version = "0.1.0-alpha.14.9"
+edition = "2021"
+publish = false
+
+[workspace]
+members = ["."]
+exclude = ["host-probe"]
+
+[dependencies]

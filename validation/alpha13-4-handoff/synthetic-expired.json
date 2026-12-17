@@ -1,0 +1,15 @@
+{
+  "status": "BLOCKED",
+  "accepted_frames": 5,
+  "unique_allocated": 1,
+  "parallel_claim_frames": 0,
+  "parallel_sdk_return_frames": 0,
+  "blocked_requests": 5,
+  "sdk_no_calls": 0,
+  "native_acceptance": "UNCONFIRMED",
+  "scope": "allocation and handoff evidence; not native order drainage",
+  "transfers": 0,
+  "epoch2_sdk_returns": 0,
+  "grants": 1,
+  "reason": "no committed transfer with an epoch-2 returned call"
+}

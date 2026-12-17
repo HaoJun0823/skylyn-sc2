@@ -1,0 +1,69 @@
+{
+  "flow": "ping",
+  "port": 5000,
+  "start_time": "2026-12-16T19:25:22",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "map_path": "D:\\Battle.net\\StarCraft II\\Maps\\Campaign\\swarm\\zchar01.SC2Map",
+  "settle": 15,
+  "constraints": {
+    "no_sdk": true,
+    "no_kill_client": true,
+    "no_game_file_modification": true,
+    "no_auth_bypass": true,
+    "read_only_snapshot": true
+  },
+  "end_time": "2026-12-16T19:25:38",
+  "stages": [
+    {
+      "stage": "ping",
+      "seq": 0,
+      "time": "2026-12-16T19:25:37",
+      "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192522\\ping\\00_ping",
+      "client_before": {
+        "time": "2026-12-16T19:25:37",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "request_hex": "9A0100880601",
+      "request_size": 6,
+      "sent": true,
+      "response_hex": "9A01380A0C352E302E31352E39383337301220383431393745443538413033323946413739434339343236453037453546423318C2800620C28006880601980601",
+      "response_size": 65,
+      "status": 1,
+      "status_name": "launched",
+      "ping": {
+        "game_version": "5.0.15.98370",
+        "data_version": "84197ED58A0329FA79CC9426E07E5FB3",
+        "base_build": 98370
+      },
+      "client_after": {
+        "time": "2026-12-16T19:25:37",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "client_change": null
+    }
+  ],
+  "client_logs": {
+    "found": [],
+    "searched": [
+      "C:\\Users\\haojun0823\\Documents\\StarCraft II\\Logs",
+      "C:\\Users\\haojun0823\\AppData\\Local\\Blizzard Entertainment\\StarCraft II\\Logs",
+      "D:\\Battle.net\\StarCraft II\\Logs",
+      "C:\\Users\\haojun0823\\Documents\\StarCraft II",
+      "C:\\Users\\haojun0823\\AppData\\Local\\Blizzard Entertainment\\StarCraft II"
+    ],
+    "copied": [],
+    "note": "未在候选路径找到近期客户端日志文件（国服客户端可能不写标准日志）"
+  }
+}

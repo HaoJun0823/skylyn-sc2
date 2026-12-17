@@ -1,0 +1,31 @@
+{
+  "status": "BLOCKED",
+  "accepted_frames": 3,
+  "unique_allocated": 1,
+  "parallel_claim_frames": 0,
+  "parallel_sdk_return_frames": 0,
+  "blocked_requests": 3,
+  "sdk_no_calls": 0,
+  "native_acceptance": "UNCONFIRMED",
+  "scope": "advice rederivation and matching grant evidence only; not causal strategy/native proof",
+  "transfers": 0,
+  "epoch2_sdk_returns": 0,
+  "grants": 0,
+  "teams": 2,
+  "enrolled": 1,
+  "parallel_team_frames": 0,
+  "cross_team_alternative_moves": 0,
+  "cross_team_transfers": 0,
+  "cross_team_epoch2_sdk_returns": 0,
+  "final_quotas": {
+    "70": 1,
+    "80": 1
+  },
+  "hint_frames": 0,
+  "return_review_frames": 0,
+  "truncated_contact_frames": 1,
+  "matching_external_grants": 0,
+  "matching_consumed_grants": 0,
+  "matching_epoch2_returned_grants": 0,
+  "reason": "no eligible reinforcement hint"
+}

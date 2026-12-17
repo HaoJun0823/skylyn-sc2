@@ -1,0 +1,49 @@
+{
+  "version": "0.1.0-alpha.14.6",
+  "scope": "source preview; synthetic independent audit; no real native execution",
+  "python_tests": {
+    "status": "PASS",
+    "count": 471,
+    "new": 52
+  },
+  "rust_test_definitions_new": 8,
+  "rust_test_execution": "BLOCKED",
+  "core_demo": "BLOCKED",
+  "native_compile": "BLOCKED",
+  "native_adaptive_adapter": "SOURCE_ONLY_UNCOMPILED",
+  "native_game": "NOT_RUN",
+  "native_pilot_preflight": "BLOCKED",
+  "sdk_revision": "NOT_VERIFIED",
+  "cross_language_ci": "NOT_RUN",
+  "synthetic_cli_cases": {
+    "matched-epoch2-arrival": "PASS",
+    "timed-out": "BLOCKED",
+    "mismatched-approval": "BLOCKED",
+    "core-rejected": "BLOCKED",
+    "malformed": "BLOCKED",
+    "cancelled": "BLOCKED",
+    "return-only": "BLOCKED",
+    "progress-only": "BLOCKED",
+    "no-call": "BLOCKED",
+    "issued-at-end": "BLOCKED",
+    "no-approval": "BLOCKED",
+    "unapproved-grant": "FAIL",
+    "raw-only-grant": "FAIL",
+    "missing-grant": "FAIL",
+    "missing-end": "BLOCKED",
+    "forged-receipt": "FAIL",
+    "forged-epoch": "FAIL",
+    "old-run": "FAIL"
+  },
+  "frozen_spec_hashes": {
+    "status": "PASS",
+    "count": 8
+  },
+  "conformance": {
+    "C0": "DRAFT",
+    "C1": "UNTESTED",
+    "C2": "BLOCKED",
+    "E1": "UNTESTED",
+    "E2": "UNTESTED"
+  }
+}

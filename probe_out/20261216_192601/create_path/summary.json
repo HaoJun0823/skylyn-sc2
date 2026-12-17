@@ -1,0 +1,216 @@
+{
+  "flow": "create_path",
+  "port": 5000,
+  "start_time": "2026-12-16T19:26:01",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "map_path": "Campaign\\swarm\\zchar01.SC2Map",
+  "settle": 5,
+  "constraints": {
+    "no_sdk": true,
+    "no_kill_client": true,
+    "no_game_file_modification": true,
+    "no_auth_bypass": true,
+    "read_only_snapshot": true
+  },
+  "end_time": "2026-12-16T19:26:10",
+  "stages": [
+    {
+      "stage": "ping",
+      "seq": 0,
+      "time": "2026-12-16T19:26:06",
+      "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192601\\create_path\\00_ping",
+      "client_before": {
+        "time": "2026-12-16T19:26:06",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "request_hex": "9A0100880601",
+      "request_size": 6,
+      "sent": true,
+      "response_hex": "9A01380A0C352E302E31352E39383337301220383431393745443538413033323946413739434339343236453037453546423318C2800620C28006880601980601",
+      "response_size": 65,
+      "status": 1,
+      "status_name": "launched",
+      "ping": {
+        "game_version": "5.0.15.98370",
+        "data_version": "84197ED58A0329FA79CC9426E07E5FB3",
+        "base_build": 98370
+      },
+      "client_after": {
+        "time": "2026-12-16T19:26:06",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "client_change": null
+    },
+    {
+      "stage": "create_game_path",
+      "seq": 1,
+      "time": "2026-12-16T19:26:07",
+      "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192601\\create_path\\01_create_game_path",
+      "client_before": {
+        "time": "2026-12-16T19:26:07",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "request_hex": "0A310A1F0A1D43616D706169676E5C737761726D5C7A6368617230312E5343324D61701A04080110031A060802100218033000880602",
+      "request_size": 54,
+      "sent": true,
+      "response_hex": "0A00880602980602",
+      "response_size": 8,
+      "status": 2,
+      "status_name": "init_game",
+      "create_game": {
+        "error": 1,
+        "error_name": "MissingMap",
+        "error_details": ""
+      },
+      "client_after": {
+        "time": "2026-12-16T19:26:07",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "client_change": null
+    },
+    {
+      "stage": "join_game",
+      "seq": 2,
+      "time": "2026-12-16T19:26:08",
+      "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192601\\create_path\\02_join_game",
+      "client_before": {
+        "time": "2026-12-16T19:26:08",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "request_hex": "121408031A0208013A0C6E61746976652D70726F6265880603",
+      "request_size": 25,
+      "sent": true,
+      "response_hex": "126A10061A66E697A0E6B395E9AA8CE8AF81E4BAA7E59381E68E88E69D83E38082E7BBA7E7BBADE4B88BE4B880E6ADA5E5898DE8AFB7E58588E9809AE8BF87E6B8B8E6888FE68896E7BC96E8BE91E599A8E799BBE5BD95E69AB4E99BAAE6B8B8E6888FE69C8DE58AA1E38082880603980601",
+      "response_size": 114,
+      "status": 1,
+      "status_name": "launched",
+      "join_game": {
+        "player_id": 0,
+        "error": 6,
+        "error_name": "LaunchError",
+        "error_details": "无法验证产品授权。继续下一步前请先通过游戏或编辑器登录暴雪游戏服务。"
+      },
+      "client_after": {
+        "time": "2026-12-16T19:26:08",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "client_change": null
+    },
+    {
+      "stage": "observation",
+      "seq": 3,
+      "time": "2026-12-16T19:26:08",
+      "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192601\\create_path\\03_observation",
+      "client_before": {
+        "time": "2026-12-16T19:26:08",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "request_hex": "5200880604",
+      "request_size": 5,
+      "sent": true,
+      "response_hex": "88060492060D4E6F7420696E20612067616D65980601",
+      "response_size": 22,
+      "status": 1,
+      "status_name": "launched",
+      "client_after": {
+        "time": "2026-12-16T19:26:09",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "client_change": null
+    },
+    {
+      "stage": "step",
+      "seq": 4,
+      "time": "2026-12-16T19:26:09",
+      "dir": "E:\\Projects\\skylyn-sc2\\probe_out\\20261216_192601\\create_path\\04_step",
+      "client_before": {
+        "time": "2026-12-16T19:26:09",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "request_hex": "62020801880605",
+      "request_size": 7,
+      "sent": true,
+      "response_hex": "88060592060D4E6F7420696E20612067616D65980601",
+      "response_size": 22,
+      "status": 1,
+      "status_name": "launched",
+      "client_after": {
+        "time": "2026-12-16T19:26:09",
+        "sc2_pids": [
+          62376
+        ],
+        "port_listening": true,
+        "port_pids": [
+          62376
+        ]
+      },
+      "client_change": null
+    }
+  ],
+  "client_logs": {
+    "found": [],
+    "searched": [
+      "C:\\Users\\haojun0823\\Documents\\StarCraft II\\Logs",
+      "C:\\Users\\haojun0823\\AppData\\Local\\Blizzard Entertainment\\StarCraft II\\Logs",
+      "D:\\Battle.net\\StarCraft II\\Logs",
+      "C:\\Users\\haojun0823\\Documents\\StarCraft II",
+      "C:\\Users\\haojun0823\\AppData\\Local\\Blizzard Entertainment\\StarCraft II"
+    ],
+    "copied": [],
+    "note": "未在候选路径找到近期客户端日志文件（国服客户端可能不写标准日志）"
+  }
+}

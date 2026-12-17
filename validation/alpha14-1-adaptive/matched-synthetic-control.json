@@ -1,0 +1,45 @@
+{
+  "scope": "synthetic only: fixture construction, not Rust/SC2 performance or causal proof",
+  "matched_candidate_frames": 5,
+  "matched_task_decisions": true,
+  "frame": 11,
+  "actor": 40,
+  "fixed": {
+    "target_phase": "waiting",
+    "members": [
+      [
+        40,
+        70
+      ]
+    ],
+    "quotas": [
+      [
+        70,
+        1
+      ],
+      [
+        80,
+        1
+      ]
+    ]
+  },
+  "adaptive": {
+    "target_phase": "advancing",
+    "members": [
+      [
+        40,
+        80
+      ]
+    ],
+    "quotas": [
+      [
+        70,
+        0
+      ],
+      [
+        80,
+        2
+      ]
+    ]
+  }
+}

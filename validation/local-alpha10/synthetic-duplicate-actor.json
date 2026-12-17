@@ -1,0 +1,25 @@
+{
+  "schema": "skylyn-sc2-trace-audit/1",
+  "status": "FAIL",
+  "reason": "trace contradiction or invalid record",
+  "mode": "supply-defense",
+  "complete": false,
+  "last_accepted_frame": 0,
+  "records": 1,
+  "counts": {
+    "reservations": 1,
+    "spending_calls": 1,
+    "calls": 1,
+    "sdk_returned": 1,
+    "kind:build_pylon": 1
+  },
+  "remaining_holds": 0,
+  "error": {
+    "line": 3,
+    "reason": "duplicate Actor admission in frame"
+  },
+  "native_acceptance": "NOT_EVALUATED",
+  "causal_attribution": "NOT_EVALUATED",
+  "conformance": "NOT_EVALUATED",
+  "log_sha256": "3034d6a0a65c3368e11ae592b094d7e59509a6c23f7b9c407b9ef0d9d575d353"
+}

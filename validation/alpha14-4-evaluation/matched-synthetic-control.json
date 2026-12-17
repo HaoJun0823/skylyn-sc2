@@ -1,0 +1,122 @@
+{
+  "kind": "synthetic matched observations through frame 12; later observations differ; not causal proof",
+  "same_candidate_observations_through_frame": 12,
+  "same_task_decisions": true,
+  "approved": {
+    "frame": 13,
+    "samples": 7,
+    "raw": {
+      "published_samples": 2,
+      "adjacent_switches": 0,
+      "adjacent_entries": 1,
+      "adjacent_withdrawals": 1
+    },
+    "filtered": {
+      "published_samples": 2,
+      "adjacent_switches": 0,
+      "adjacent_entries": 1,
+      "adjacent_withdrawals": 1
+    },
+    "stable": {
+      "published_samples": 1,
+      "adjacent_switches": 0,
+      "adjacent_entries": 1,
+      "adjacent_withdrawals": 1
+    },
+    "continuous_pairs": 6,
+    "gap_pairs": 0,
+    "raw_filtered_differences": 0,
+    "filtered_stable_differences": 1,
+    "transfers": 1,
+    "confirmation": {
+      "completed": 1,
+      "interrupted": 0,
+      "gap_censored": 0,
+      "total_frame_delay": 1,
+      "max_frame_delay": 1,
+      "pending_since": null
+    },
+    "teams": [
+      {
+        "team": 70,
+        "initial_quota": 1,
+        "current_quota": 0,
+        "removed_slot_samples": 2,
+        "added_slot_samples": 0,
+        "waiting_shortage_samples": 0
+      },
+      {
+        "team": 80,
+        "initial_quota": 1,
+        "current_quota": 2,
+        "removed_slot_samples": 0,
+        "added_slot_samples": 2,
+        "waiting_shortage_samples": 5
+      }
+    ],
+    "lifecycles": [
+      {
+        "grant": 90,
+        "stage": "terminal_observed",
+        "resolution_frames": 2,
+        "commit_to_return_frames": 0,
+        "return_to_terminal_frames": 1,
+        "open_stage_age_frames": null
+      }
+    ]
+  },
+  "unapproved": {
+    "frame": 13,
+    "samples": 7,
+    "raw": {
+      "published_samples": 5,
+      "adjacent_switches": 0,
+      "adjacent_entries": 1,
+      "adjacent_withdrawals": 0
+    },
+    "filtered": {
+      "published_samples": 5,
+      "adjacent_switches": 0,
+      "adjacent_entries": 1,
+      "adjacent_withdrawals": 0
+    },
+    "stable": {
+      "published_samples": 4,
+      "adjacent_switches": 0,
+      "adjacent_entries": 1,
+      "adjacent_withdrawals": 0
+    },
+    "continuous_pairs": 6,
+    "gap_pairs": 0,
+    "raw_filtered_differences": 0,
+    "filtered_stable_differences": 1,
+    "transfers": 0,
+    "confirmation": {
+      "completed": 1,
+      "interrupted": 0,
+      "gap_censored": 0,
+      "total_frame_delay": 1,
+      "max_frame_delay": 1,
+      "pending_since": null
+    },
+    "teams": [
+      {
+        "team": 70,
+        "initial_quota": 1,
+        "current_quota": 1,
+        "removed_slot_samples": 0,
+        "added_slot_samples": 0,
+        "waiting_shortage_samples": 0
+      },
+      {
+        "team": 80,
+        "initial_quota": 1,
+        "current_quota": 1,
+        "removed_slot_samples": 0,
+        "added_slot_samples": 0,
+        "waiting_shortage_samples": 7
+      }
+    ],
+    "lifecycles": []
+  }
+}

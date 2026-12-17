@@ -1,0 +1,11 @@
+/target/
+/host-probe/target/
+/runs/
+*.SC2Replay
+
+# 官方 headless 大包（3.9G），需要时单独下载，不入库
+*.zip
+tools/SC2.4.10.zip
+
+__pycache__/
+*.pyc

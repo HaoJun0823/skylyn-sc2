@@ -1,0 +1,40 @@
+{
+  "schema": "skylyn-sc2-trace-audit/4",
+  "trace_schema": 4,
+  "status": "FAIL",
+  "reason": "trace contradiction or invalid record",
+  "mode": "military-loss",
+  "complete": false,
+  "last_accepted_frame": 5,
+  "records": 6,
+  "counts": {
+    "reservations": 2,
+    "max_concurrent_attempts": 2,
+    "spending_calls": 2,
+    "calls": 2,
+    "sdk_returned": 2,
+    "kind:train_zealot": 2,
+    "lost_gateways_observed": 1,
+    "combat_progress_actors": 0,
+    "parallel_pairs_with_combat_progress": 0,
+    "steps": 5,
+    "parallel_attempt_calls": 1,
+    "gateway_loss_quarantines": 1,
+    "reconciliations": 1,
+    "attempt_reconciliations": 1,
+    "parallel_attempt_reconciliations": 1,
+    "independent_parallel_reconciliations": 1,
+    "settled_parallel_pairs": 0,
+    "gateway_loss_peer_reconciliations": 1,
+    "gateway_loss_holds_remaining": 1
+  },
+  "remaining_holds": 1,
+  "error": {
+    "line": 7,
+    "reason": "settlement overlaps authority-lost evidence window"
+  },
+  "native_acceptance": "NOT_EVALUATED",
+  "causal_attribution": "NOT_EVALUATED",
+  "conformance": "NOT_EVALUATED",
+  "log_sha256": "16915ebd5bdd079aaa9c7fb9b690fb0081bde75222a2b95281c1bcba5cb1caad"
+}
