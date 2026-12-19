@@ -1,3 +1,82 @@
+# SkyLyn-SC2 Beta 1.0 RC4 · 标准自主 PvP（可持续胜利路径源码候选）
+
+**先读 [RC4 开发与评估说明](docs/BETA_1_0_RC4.md)。**
+继续统一标准对局入口。新增稳定目标证据、终局搜索、替代干矿线、观察构成估计及恢复、主力集结/能力相关分工和候选查询轮转。
+- Python 502/502 PASS；44 项统一对局 Rust 契约尚未执行。
+- vendor/manifest/lock 元数据 PASS；Rust 原生编译、实机表现及 Medium 胜率未验证。
+- 正式评估时通过 [8] 生成当前凭据，再由 [1] 运行标准对局。
+
+---
+
+# SkyLyn-SC2 Beta 1.0 RC3 · 标准自主 PvP（长局生命周期源码候选）
+
+**先读 [RC3 开发与评估说明](docs/BETA_1_0_RC3.md)。**
+统一标准对局入口保留，新增持续需求承诺、尝试与队列生命周期、角色释放、战术/战略迟滞、扩张暂缓及每帧资源缓存、阶段耗时。
+- Python 500/500 PASS；36 项统一对局 Rust 契约尚未运行。
+- vendor/manifest/lock 源码元数据 PASS；Rust 原生编译、实机表现和 Medium 胜率仍未验证。
+- 待正式 Beta 评估时通过 [8] 生成当前凭据，再由 [1] 运行标准对局。
+
+---
+
+# SkyLyn-SC2 Beta 1.0 RC2 · 标准自主 PvP（复杂机制源码候选）
+
+**先读 [RC2 开发与评估说明](docs/BETA_1_0_RC2.md)。**
+统一对局 `protoss-match` 默认 Medium Protoss。新增 L2 特殊任务协调：幻象、净化新星、相位转移影像、棱镜救援、群体召回、带预算的拦截机补充及版本可用的护盾充能。仅有合法当前观察和实际能力才提交，临时实体及乘客有独立身份语义。
+- Python 工具回归 498/498 PASS；统一对局 Rust 契约共 30 项，尚未执行。
+- 本地 vendor/manifest/lock 元数据 PASS，Rust 原生编译和 SC2 实机仍未验证。
+- [8] 通过 `tools/match_preflight.py --build` 生成当前版本凭据，再使用 [1] 统一标准对局；暂不要求逐轮实机验证。
+
+---
+
+# SkyLyn-SC2 Beta 1.0 RC1 · 标准自主 PvP（集成加固源码）
+
+**先读 [RC1 开发与评估说明](docs/BETA_1_0_RC1.md)。**
+统一主线 `protoss-match` 默认对抗 Medium 神族。L0 公开地图认知和有界候选轮转、L1 战略优先级、L2 分维度资源储蓄及主战群集结、L3 技能退避及普通动作恢复、L4 真实错误日志、版本绑定构建凭据。
+- Python 回归 496/496 PASS；统一对局 Rust 合约 21 项未执行。
+- 当前源码元数据 PASS；Rust 原生构建和 SC2 对局 UNTESTED，胜率未知。
+- 新包是 RC1 源码候选，不是实机验收完成版。保留冻结规范和 vendor。
+- 快捷批处理 [8] 生成新构建凭据，再用 [1] 运行标准对局。暂不要求 Alpha 或 RC1 专项实机测试。
+
+---
+
+# SkyLyn-SC2 Beta 1.0 · 标准自主 PvP（评估候选源码）
+
+**先读 [Beta 1.0 评估与运行说明](docs/BETA_1_0_EVALUATION.md)。**
+统一标准对局入口 `protoss-match`，默认对中等神族，不选场景。五层分别承担世界规则、跨局内战略、排他任务与共享资源、Actor 自主、原生执行。新增完整匹配日志评估器。
+- Python 回归：490/490 PASS。
+- Rust：新增/更新统一对局 12 项合约测试，未运行；原生编译、SC2 实机及 Medium 胜率未验证。
+- 本包是源码候选，非已验证正式 Beta。保留 legacy 历史实现，不声称全部架构契约或全部主动技能已迁移。
+
+---
+
+# Alpha 15.1 · Unified Autonomous Match / 统一自主对局（源码预览）
+
+主线实机采用标准 PvP（默认 Medium），新的 `protoss-match` 不再预设
+supply-defense 或人工进攻坐标。统一 Match runtime 持续产生战略
+需求、维护任务与资源、分派 Actor 意图，并通过一个原生执行入口。
+旧探针及旧 PvP 保留作历史/回归，不再作为主线入口。
+
+- [本轮实现与实机操作](docs/ALPHA15_1_UNIFIED_MATCH.md)
+- [V1.0 十轮开发计划](docs/V1_0_MATCH_ROADMAP.md)
+- Python 工具回归 486/486 PASS；新增 Rust 合约测试 7 项尚未运行。
+- **Rust 原生编译、SC2 实机与 Medium 胜率 UNTESTED**。
+
+---
+
+# Alpha 15.0 · Combat Target Hysteresis Patch
+
+This working-tree patch addresses target/rally oscillation in local defense:
+new targets are acquired inside the local radius, but an acquired visible
+target is retained while it remains inside the delegated defense area.
+See `docs/ALPHA15_0_COMBAT_HYSTERESIS.md` and
+`validation/alpha15-0-combat-hysteresis/REPORT.md`.
+
+Python regression suite: 486/486 PASS. A Rust regression test was added but
+not run because Cargo/rustc are unavailable in the patch environment.
+This is not an offensive strategy and does not claim a verified match win.
+
+---
+
 # 天翎 · SkyLyn-SC2 Alpha 14.9 Native Reproducibility Gate Preview
 
 新增 `tools/native_readiness.py`，要求精确 Rust x.y.z toolchain、

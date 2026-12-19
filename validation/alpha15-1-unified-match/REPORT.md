@@ -1,0 +1,11 @@
+# Alpha 15.1 source preview validation
+- Main source: new `src/match_ai.rs` and `host-probe/src/bin/protoss-match.rs`.
+- 486 legacy Python tests PASS (fresh run).
+- Mapped UnitTypeId, AbilityId, UpgradeId names checked against vendored Rust enums.
+- 7 new Rust integration test definitions in `tests/match_ai.rs`.
+- Rust/cargo unavailable in this execution environment: core and native builds, new Rust tests UNTESTED.
+- SC2 Host unavailable: native runtime and Medium outcome UNTESTED.
+- Legacy native_readiness gate requires Git SDK; this snapshot uses vetted local vendor paths. No invented Git revision or forged lock file.
+- Frozen specifications preserved, no claim of full architecture conformance.
+- Static delimiter-lexing sanity check passed for three introduced Rust files; this is not a Rust syntax/type check.
+- ARCHITECTURE, CONTRACTS, INVARIANTS, CONFORMANCE, MANIFESTO and RESEARCH match the uploaded baseline byte-for-byte.

@@ -138,13 +138,18 @@ pub(crate) fn same_action(a:Action,b:Action)->bool {
 }
 
 // L0 read-only eligibility. No enemy memory enters this experiment.
-pub fn eligible_enemy(o:&Observation,d:&Decision,actor:u64,tag:u64)->bool {
+// Acquisition is deliberately local; retention is wider so a target does not
+// disappear from the plan merely because the unit has moved toward it.
+fn retained_enemy(o:&Observation,d:&Decision,actor:u64,tag:u64)->bool {
     let Some(a)=o.actors.get(&actor) else {return false;};
     let Some(e)=o.enemies.get(&tag) else {return false;};
     tag!=0 && e.visible && e.ground && e.targetable && a.attackable.contains(&tag)
         && within(a.pos,d.center,d.radius)
         && within(e.pos,d.center,d.radius-1.0)
-        && within(e.pos,a.pos,d.local_radius)
+}
+pub fn eligible_enemy(o:&Observation,d:&Decision,actor:u64,tag:u64)->bool {
+    retained_enemy(o,d,actor,tag)
+        && within(o.enemies[&tag].pos,o.actors[&actor].pos,d.local_radius)
 }
 fn site(o:&Observation,d:&Decision,p:Pos)->bool {
     within(p,d.center,d.radius-1.0) && o.sites.contains(&p)
@@ -154,7 +159,7 @@ fn rally_site(o:&Observation,d:&Decision,p:Pos)->bool {
         && p.distance2(d.center)>=f64::from(d.rally_min).powi(2)
 }
 fn approach_site(o:&Observation,d:&Decision,actor:u64,target:u64,p:Pos)->bool {
-    if !eligible_enemy(o,d,actor,target) || !site(o,d,p) {return false;}
+    if !retained_enemy(o,d,actor,target) || !site(o,d,p) {return false;}
     let a=o.actors[&actor].pos;
     let e=o.enemies[&target].pos;
     within(p,a,d.approach_step) && !near(p,a)
@@ -166,7 +171,7 @@ fn approach_site(o:&Observation,d:&Decision,actor:u64,target:u64,p:Pos)->bool {
 fn choose_target(o:&Observation,d:&Decision,tag:u64,m:&Member,
     peers:&BTreeMap<u64,Member>)->Option<u64> {
     let a=o.actors.get(&tag)?;
-    if let Some(t)=m.target.filter(|&t|eligible_enemy(o,d,tag,t)) {
+    if let Some(t)=m.target.filter(|&t|retained_enemy(o,d,tag,t)) {
         if a.in_range.contains(&t) || !a.in_range.iter().any(|&other|eligible_enemy(o,d,tag,other)){
             return Some(t);
         }
@@ -556,6 +561,35 @@ mod tests{
         assert_eq!(f.members()[&40].attempts[0].effect,None);
         assert_eq!(f.members()[&40].attempts[0].matching_order_frame,None);
     }
+    #[test]
+    fn approach_retains_visible_target_after_it_leaves_local_acquisition_radius(){
+        let mut f=start();
+        let mut first=obs(1);
+        let actor=first.actors.get_mut(&40).unwrap();
+        actor.pos=p(0.0,0.0);
+        actor.in_range.clear();
+        first.enemies.get_mut(&80).unwrap().pos=p(7.0,0.0);
+        first.sites=vec![p(4.0,0.0),p(8.0,0.0)];
+        f.observe(&first,Some((9,p(0.0,0.0))));
+        let intent=f.propose(&first,40).unwrap().unwrap();
+        assert!(matches!(intent.action,Action::Move{toward:Some(80),..}));
+        f.admit(&first,intent).unwrap();
+        f.record_call(intent,true);
+
+        // The Zealot has advanced; the visible enemy remains in the delegated
+        // defense area but is now outside the 8-unit acquisition radius.
+        let mut second=obs(2);
+        let actor=second.actors.get_mut(&40).unwrap();
+        actor.pos=p(4.0,0.0);
+        actor.order=Order::Move(p(4.0,0.0));
+        actor.in_range.clear();
+        second.enemies.get_mut(&80).unwrap().pos=p(13.0,0.0);
+        second.sites=vec![p(8.0,0.0),p(10.0,0.0)];
+        f.observe(&second,Some((9,p(0.0,0.0))));
+        let next=f.propose(&second,40).unwrap().unwrap();
+        assert!(matches!(next.action,Action::Move{toward:Some(80),..}));
+    }
+
     #[test]
     fn actor_outside_scope_cannot_attack_even_if_range_reported(){
         let mut f=start();let mut o=obs(1);o.actors.get_mut(&40).unwrap().pos=p(15.0,0.0);

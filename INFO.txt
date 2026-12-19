@@ -1,4 +1,75 @@
-﻿SkyLyn-SC2 Alpha 14.9 — 使用说明
+﻿SkyLyn-SC2 Beta 1.0 RC4 — 可持续胜利路径源码候选
+============================================================
+请先阅读 docs/BETA_1_0_RC4.md。
+统一标准 PvP 默认 Medium；正式评估时 [8] 锁定测试/编译通过后 [1] 运行。
+Python 502/502 PASS；44 项统一对局 Rust 契约、原生编译及实机胜率未验证。
+分析：python tools/evaluate_match.py <全部日志> --out runs/rc4-evaluation.json
+下方为历史说明，不代表 RC4 的验证状态。
+
+【本机验收记录 2026-12-19（haojun 的机器，非官方）】
+合并来源：skylyn-sc2-beta-1.0-rc4.zip（完整整合版，已含国服 Attach 补丁）。
+官方未跑、本机已实跑通过的项：
+  - 44 项统一对局 Rust 契约测试：44 passed（tests/match_ai.rs）
+  - 根 crate 全部 cargo test：全绿（71/27/46/44/90/11/23 等组）
+  - release 编译 skylyn-sc2 v1.0.0-rc.4 + host-probe 全部 9 个 exe：Finished
+  - Python 502/502 回归：OK
+  - match_preflight 预检：source_status=PASS，工具链 cargo/rustc 1.99.1
+国服补丁复核：vendor client.rs 的 SC2_ATTACH_PORT/MAP_DATA/GAP、map_data、
+  has_error 标记齐全；host-probe/Cargo.toml 的 vendor patch 保留。
+仍未验证（必须你亲自跑）：
+  - 实机 PvP 胜率、Medium 是否稳定战胜、原生行为、地图路径覆盖。
+  - 合并前实机日志 runs/pvp-20261217-134228.log 与 3.9G zip 均已保留。
+测试步骤：战网启动选项填 -listen 127.0.0.1 -port 5000 -launch -uid s2_cn
+  进游戏 → 双击 快速查看效果.bat → 先 [8] 重新编译 → 再 [1] 神族打神族电脑，
+  端口 5000、难度 medium、地图 LadderTest/AutomatonLE。日志自动存入 runs\。
+
+SkyLyn-SC2 Beta 1.0 RC3 — 长局生命周期源码候选
+============================================================
+请先阅读 docs/BETA_1_0_RC3.md。
+统一标准 PvP 默认 Medium；正式评估时 [8] 锁定测试/编译通过后 [1] 运行。
+Python 500/500 PASS；36 项统一对局 Rust 契约、原生编译及实机胜率未验证。
+分析：python tools/evaluate_match.py <全部日志> --out runs/rc3-evaluation.json
+下方为历史说明，不代表 RC3 的验证状态。
+
+SkyLyn-SC2 Beta 1.0 RC2 — 复杂机制源码候选
+============================================================
+请先阅读 docs/BETA_1_0_RC2.md。
+快速查看效果.bat [8] 使用 match_preflight.py 锁定测试、原生编译及新版本凭据；
+通过后 [1] 启动统一标准 PvP，默认 Medium。无需提前测试。
+Python 498/498 PASS；30 项统一对局 Rust 合约、原生编译和实机胜率仍未验证。
+分析：python tools/evaluate_match.py <全部日志> --out runs/rc2-evaluation.json
+下方为历史说明，不代表 RC2 的验证状态。
+
+SkyLyn-SC2 Beta 1.0 RC1 — 集成加固源码
+============================================================
+请先阅读 docs/BETA_1_0_RC1.md。
+使用快速查看效果.bat [8] 执行锁定测试/原生编译、生成最新构建凭据；
+成功后 [1] 才可启动标准 PvP，默认 Medium。无需提前测试。
+日志在 runs，含进程退出码、源码与 exe 摘要；拒绝旧二进制。
+Python 496/496 PASS；Rust 合约、原生 SDK 编译、实机胜率尚未验证。
+分析：python tools/evaluate_match.py <所有日志> --out runs/rc1-evaluation.json
+下方为历史说明，不代表 RC1 的验证状态。
+
+SkyLyn-SC2 Beta 1.0 — 评估候选源码
+============================================================
+请先阅读 docs/BETA_1_0_EVALUATION.md。
+先用快速查看效果.bat [8] 测试/编译；只有通过后使用 [1]。
+对局统一为标准 PvP，默认 Medium；日志位于 runs。
+Python 490/490 PASS；Rust、原生 SDK 编译、SC2 实机尚未验证。
+分析日志：python tools/evaluate_match.py <日志1> <日志2> --out runs/beta-evaluation.json
+下方为历史说明，不代表当前版本的能力或验证状态。
+
+SkyLyn-SC2 Alpha 15.1 — 标准自主对局（源码预览）
+============================================================
+本轮新入口：protoss-match.exe，默认中等神族对手。
+请先选快速查看效果.bat [8] 编译成功，再选 [1] 进行标准对局。
+保持原国服 Attach 启动参数，日志在 runs\match-*.log。
+源代码已增加持续决策、统一任务账本和基础规则映射；
+新 Rust/SC2 编译与实机尚未验证，不宣称已击败 Medium。
+完整计划及局限见 docs/ALPHA15_1_UNIFIED_MATCH.md。
+以下为旧版历史说明，关于 protoss-pvp 的固定防御不适用于新入口。
+
+SkyLyn-SC2 Alpha 14.9 — 使用说明
 ============================================================
 
 【本次部署了什么】

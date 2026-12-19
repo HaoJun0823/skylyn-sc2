@@ -99,11 +99,17 @@ deleting the history. Production and mining retain their own claims.
 Each active member retains its own rally point, target, observed
 order, rally evidence and bounded attempt history. Its local policy:
 
-1. Consider only visible eligible ground targets inside the defense
-   and local radius. A member outside the defense area cannot choose
-   an attack or approach target.
-2. Retain a still-eligible target unless another eligible target is
-   already in range while the retained target is not. Rank candidates
+1. Acquire new targets only when they are visible, eligible ground
+   targets inside both the defense radius and the member's local radius.
+   A member outside the defense area cannot choose an attack or approach
+   target.
+2. Once acquired, retain the target while it remains visible, targetable,
+   ground-based and inside the delegated defense radius. Retention does
+   not require the target to remain inside the local acquisition radius;
+   this hysteresis prevents a moving target from disappearing from the
+   plan as the Zealot advances. A different eligible target may replace it
+   when that alternative is already in range and the retained target is not.
+   Rank newly acquired candidates
    by distance, a small observed-health term, in-range preference,
    and a bounded peer-focus advisory term. Peer state is read-only
    advice; no central target allocator or exclusive enemy claim.

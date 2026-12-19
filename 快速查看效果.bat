@@ -1,6 +1,6 @@
 @echo off
 setlocal enabledelayedexpansion
-title SkyLyn-SC2 Alpha 14.9 - Quick View
+title SkyLyn-SC2 Beta 1.0 RC4 - Quick View
 
 set "ROOT=%~dp0"
 set "SC2PATH=D:/Battle.net/StarCraft II"
@@ -12,7 +12,7 @@ if not exist "%LOGS%" mkdir "%LOGS%"
 
 echo.
 echo  ============================================================
-echo   SkyLyn-SC2 Alpha 14.9  ^|  Quick View
+echo   SkyLyn-SC2 Beta 1.0 RC4  ^|  Quick View
 echo  ============================================================
 echo.
 echo   NOTE: CN Battle.net SC2 works via ATTACH mode (map_data).
@@ -21,7 +21,7 @@ echo.
 
 :MENU
 echo  ------------------------------------------------------------
-echo    [1] Protoss vs Protoss Computer  (ATTACH - MAIN TEST)
+echo    [1] Autonomous Protoss vs Protoss (ATTACH - MAIN TEST)
 echo    [2] Rust deterministic demo (no SC2, fast)
 echo    [3] Run all Rust tests (no SC2)
 echo    [4] Other protoss probes (economy/build/defense/military)
@@ -64,18 +64,27 @@ echo.
 echo   Using: port=%PORT% difficulty=%DIFF% map=%MAP%
 echo   map_data mode ON, gap 6s before JoinGame.
 echo.
-if not exist "%REL%\protoss-pvp.exe" (
-  echo   [ERROR] protoss-pvp.exe not found. Choose [8] to rebuild first.
+if not exist "%REL%\protoss-match.exe" (
+  echo   [ERROR] protoss-match.exe not found. Choose [8] to rebuild first.
   pause
   goto MENU
 )
+"%REL%\protoss-match.exe" --version 2>nul | findstr /x /c:"skylyn-sc2 beta-1.0-rc4" >nul
+if errorlevel 1 (
+  echo   [ERROR] Stale or invalid match binary. Choose [8] to rebuild.
+  pause
+  goto MENU
+)
+
 set "SC2PATH=%SC2PATH%"
 set "SC2_ATTACH_PORT=%PORT%"
 set "SC2_ATTACH_MAP_DATA=1"
 set "SC2_ATTACH_GAP=6"
 echo.
 echo   Log file will be saved under: %LOGS%
-"%REL%\protoss-pvp.exe" "%MAP%" %DIFF% 2>&1 | python "%ROOT%tools\tee_log.py" "%LOGS%" pvp
+python "%ROOT%tools\run_match.py" --logs "%LOGS%" --exe "%REL%\protoss-match.exe" --map "%MAP%" --difficulty "%DIFF%"
+set "MATCH_EXIT=!ERRORLEVEL!"
+echo   Match process exit: !MATCH_EXIT!
 set "SC2_ATTACH_PORT="
 set "SC2_ATTACH_MAP_DATA="
 set "SC2_ATTACH_GAP="
@@ -168,22 +177,27 @@ goto MENU
 :REBUILD
 echo.
 echo  ===== [8] Rebuild (release) =====
-echo  Step 1/3: build root crate
+echo  Locked core tests + native build + fresh source/binary receipt
 pushd "%ROOT%"
-cargo build
-echo  Step 2/3: build host-probe (release)
-cargo build --release --manifest-path host-probe\Cargo.toml --bins
+python tools\match_preflight.py --build
+if errorlevel 1 goto BUILDFAIL
 popd
-echo  Step 3/3: done
+echo  Build receipt verified
 echo.
 echo   [Rebuild done, exit code %ERRORLEVEL%]
+pause
+goto MENU
+
+:BUILDFAIL
+popd
+echo [ERROR] Build failed; do not run a stale executable.
 pause
 goto MENU
 
 :LOGS
 echo.
 echo  ===== [6] Open log folder =====
-echo  Real-run logs are the pvp-* / probe-* / attach-verify-* .log files.
+echo  Real-run logs are the match-* / probe-* / attach-verify-* .log files.
 echo  runs\LAST_LOG.txt always points to the most recent one.
 start "" explorer "%LOGS%"
 echo.

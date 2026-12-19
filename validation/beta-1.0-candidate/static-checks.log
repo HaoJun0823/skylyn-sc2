@@ -1,0 +1,16 @@
+BALANCED DELIMITERS src/match_ai.rs
+BALANCED DELIMITERS src/match_strategy.rs
+BALANCED DELIMITERS src/match_micro.rs
+BALANCED DELIMITERS host-probe/src/bin/protoss-match.rs
+BALANCED DELIMITERS tests/match_ai.rs
+VENDOR IDENTIFIERS AbilityId 44 all present
+VENDOR IDENTIFIERS BuffId 4 all present
+VENDOR IDENTIFIERS UnitTypeId 41 all present
+VENDOR IDENTIFIERS UpgradeId 27 all present
+LOCAL PACKAGE VERSION MATCH skylyn-sc2 1.0.0-beta.1
+LOCAL PACKAGE VERSION MATCH skylyn-sc2-host-probe 1.0.0-beta.1
+RUNTIME cargo NOT FOUND
+RUNTIME rustc NOT FOUND
+RUNTIME StarCraftII NOT FOUND
+RUNTIME SC2_x64 NOT FOUND
+These checks do not parse or type-check Rust or verify native gameplay.

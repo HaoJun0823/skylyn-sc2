@@ -1,0 +1,28 @@
+{
+  "version": "Alpha 15.0 Combat Target Hysteresis Patch",
+  "source_head": "783613f992bb09119a3758af85fda3b065ea33c7",
+  "python_tests": {
+    "status": "PASS",
+    "count": 486
+  },
+  "rust_regression_test": {
+    "added": 1,
+    "status": "NOT_RUN"
+  },
+  "rust_toolchain": {
+    "cargo": null,
+    "rustc": null,
+    "rustfmt": null,
+    "status": "BLOCKED"
+  },
+  "frozen_specs": {
+    "status": "UNCHANGED",
+    "count": 8
+  },
+  "game_run": {
+    "result": "Defeat",
+    "zealots_acquired": 2,
+    "defense_status": "Paused(NoMembers)"
+  },
+  "scope": "target retention hysteresis only; no offensive macro added"
+}
