@@ -82,7 +82,7 @@ where
 		.map(|a| AvailableAbility {
 			id: {
 				let id = a.get_ability_id();
-				AbilityId::from_i32(id).unwrap_or_else(|| panic!("There's no `AbilityId` with value {}", id))
+				AbilityId::from_i32(id).unwrap_or(AbilityId::NullNull)  // skylyn-cn-compat: ability id 0 = NullNull. Unknown proto ID -> null, no panic.
 			},
 			requires_point: a.get_requires_point(),
 		})
@@ -122,7 +122,7 @@ where
 		.map(|e| Effect {
 			id: {
 				let id = e.get_effect_id();
-				EffectId::from_u32(id).unwrap_or_else(|| panic!("There's no `EffectId` with value {}", id))
+				EffectId::from_u32(id).unwrap_or(EffectId::Null)  // skylyn-cn-compat: effect id 0 = Null. Unknown proto ID -> null, no panic.
 			},
 			positions: e.get_pos().iter().map(Point2::from_proto).collect(),
 			alliance: Alliance::from_proto(e.get_alliance()),
@@ -187,7 +187,7 @@ where
 	*raw.upgrades.write_lock() = raw_player
 		.get_upgrade_ids()
 		.iter()
-		.map(|u| UpgradeId::from_u32(*u).unwrap_or_else(|| panic!("There's no `UpgradeId` with value {}", u)))
+		.map(|u| UpgradeId::from_u32(*u).unwrap_or(UpgradeId::Null))  // skylyn-cn-compat: upgrade id 0 = Null. Unknown proto ID -> null, no panic.
 		.collect::<FxHashSet<_>>();
 
 	// Map

@@ -1922,7 +1922,7 @@ impl Unit {
 		let position = Point2::from_proto(pos);
 		let type_id = {
 			let id = u.get_unit_type();
-			UnitTypeId::from_u32(id).unwrap_or_else(|| panic!("There's no `UnitTypeId` with value {}", id))
+			UnitTypeId::from_u32(id).unwrap_or(UnitTypeId::NotAUnit)  // skylyn-cn-compat: unit type id 0 = NotAUnit. Unknown proto ID -> null, no panic.
 		};
 		let is_burrowed = u.get_is_burrowed();
 		let (is_cloaked, is_revealed) = if is_burrowed {
@@ -1965,7 +1965,7 @@ impl Unit {
 					.get_buff_ids()
 					.iter()
 					.map(|b| {
-						BuffId::from_u32(*b).unwrap_or_else(|| panic!("There's no `BuffId` with value {}", b))
+						BuffId::from_u32(*b).unwrap_or(BuffId::Null)  // skylyn-cn-compat: buff id 0 = Null. Unknown proto ID -> null, no panic.
 					})
 					.collect(),
 				detect_range: match type_id {
@@ -2001,8 +2001,7 @@ impl Unit {
 					.map(|order| UnitOrder {
 						ability: {
 							let id = order.get_ability_id();
-							AbilityId::from_u32(id)
-								.unwrap_or_else(|| panic!("There's no `AbilityId` with value {}", id))
+							AbilityId::from_u32(id).unwrap_or(AbilityId::NullNull)  // skylyn-cn-compat: ability id 0 = NullNull (this is the 4135 crash site). Unknown proto ID -> null, no panic.
 						},
 						target: match &order.target {
 							Some(ProtoTarget::target_world_space_pos(pos)) => {
@@ -2028,8 +2027,7 @@ impl Unit {
 						energy_max: p.get_energy_max(),
 						type_id: {
 							let id = p.get_unit_type();
-							UnitTypeId::from_u32(id)
-								.unwrap_or_else(|| panic!("There's no `UnitTypeId` with value {}", id))
+							UnitTypeId::from_u32(id).unwrap_or(UnitTypeId::NotAUnit)  // skylyn-cn-compat: unit type id 0 = NotAUnit. Unknown proto ID -> null, no panic.
 						},
 					})
 					.collect(),

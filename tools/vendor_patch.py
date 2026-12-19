@@ -276,6 +276,10 @@ def main():
     patch_cargo()
     patch_client()
     patch_hostprobe_cargo()
+    # skylyn-cn-compat: unknown proto IDs (e.g. AbilityId 4135 on CN 5.0.15)
+    # must not panic. Delegate to the dedicated idempotent patch script.
+    import vendor_patch_unknown_ids
+    vendor_patch_unknown_ids.main()
     print("\n[完成] vendor 补丁已应用。下一步：cargo build --manifest-path host-probe/Cargo.toml --bins")
 
 

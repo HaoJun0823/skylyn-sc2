@@ -66,8 +66,7 @@ impl FromProto<&ImageData> for VisibilityMap {
 			grid.get_data()
 				.iter()
 				.map(|n| {
-					Visibility::from_u8(*n)
-						.unwrap_or_else(|| panic!("enum Visibility has no variant with value: {}", n))
+					Visibility::from_u8(*n).unwrap_or(Visibility::Hidden)  // skylyn-cn-compat: unknown visibility -> Hidden (safe default). Unknown proto ID -> null, no panic.
 				})
 				.collect(),
 		)

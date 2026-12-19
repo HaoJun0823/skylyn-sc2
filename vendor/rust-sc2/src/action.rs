@@ -87,8 +87,7 @@ impl FromProto<&ProtoAction> for Option<Action> {
 				Some(ProtoRawAction::unit_command(unit_command)) => Some(Action::UnitCommand(
 					{
 						let id = unit_command.get_ability_id();
-						AbilityId::from_i32(id)
-							.unwrap_or_else(|| panic!("There's no `AbilityId` with value {}", id))
+						AbilityId::from_i32(id).unwrap_or(AbilityId::NullNull)  // skylyn-cn-compat: ability id 0 = NullNull. Unknown proto ID -> null, no panic.
 					},
 					match &unit_command.target {
 						Some(ProtoTarget::target_world_space_pos(pos)) => {
@@ -106,8 +105,7 @@ impl FromProto<&ProtoAction> for Option<Action> {
 				Some(ProtoRawAction::toggle_autocast(toggle_autocast)) => Some(Action::ToggleAutocast(
 					{
 						let id = toggle_autocast.get_ability_id();
-						AbilityId::from_i32(id)
-							.unwrap_or_else(|| panic!("There's no `AbilityId` with value {}", id))
+						AbilityId::from_i32(id).unwrap_or(AbilityId::NullNull)  // skylyn-cn-compat: ability id 0 = NullNull. Unknown proto ID -> null, no panic.
 					},
 					toggle_autocast.get_unit_tags().to_vec(),
 				)),
@@ -144,7 +142,7 @@ impl FromProto<&ProtoActionError> for ActionError {
 			unit: e.get_unit_tag(),
 			ability: {
 				let id = e.get_ability_id();
-				AbilityId::from_u64(id).unwrap_or_else(|| panic!("There's no `AbilityId` with value {}", id))
+				AbilityId::from_u64(id).unwrap_or(AbilityId::NullNull)  // skylyn-cn-compat: ability id 0 = NullNull. Unknown proto ID -> null, no panic.
 			},
 			result: ActionResult::from_proto(e.get_result()),
 		}
