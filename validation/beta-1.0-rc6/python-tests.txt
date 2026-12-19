@@ -1,0 +1,9 @@
+.................................Review offer files in /workspace/scratch/e5f5c0139194/rc6_work/skylyn-sc2/tmpxxpgnf_c/run/approval-inbox in a separate terminal. Run ID: 19c594806375487fa698e51bee453e49. No automatic approval.
+.Review offer files in /workspace/scratch/e5f5c0139194/rc6_work/skylyn-sc2/tmpsj043ycz/run/approval-inbox in a separate terminal. Run ID: 0e9ef7d4d6724ce5a6fba2a70b948536. No automatic approval.
+..Review offer files in /workspace/scratch/e5f5c0139194/rc6_work/skylyn-sc2/tmptfb1cltl/run/approval-inbox in a separate terminal. Run ID: 2b30d1036e0c40f7a4ef16dd2dd361fa. No automatic approval.
+.Review offer files in /workspace/scratch/e5f5c0139194/rc6_work/skylyn-sc2/tmpzia1il6y/run/approval-inbox in a separate terminal. Run ID: 1a894c83d8f442ce9357c6cfeafc8f3c. No automatic approval.
+......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 507 tests in 1.574s
+
+OK

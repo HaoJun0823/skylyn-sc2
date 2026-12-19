@@ -68,7 +68,7 @@ def main():
     args = parser.parse_args()
     valid, reason=verify_receipt(ROOT,args.exe.resolve())
     if not valid:
-        print(f"[ERROR] RC4 build receipt invalid: {reason}. Run match_preflight.py --build.",file=sys.stderr)
+        print(f"[ERROR] RC9 build receipt invalid: {reason}. Run match_preflight.py --build.",file=sys.stderr)
         return 2
     code, path = run_command([str(args.exe.resolve()), args.map, args.difficulty], args.logs, provenance=json.loads((ROOT/RECEIPT).read_text(encoding="utf-8")))
     print(f"[log] saved: {path}", flush=True)

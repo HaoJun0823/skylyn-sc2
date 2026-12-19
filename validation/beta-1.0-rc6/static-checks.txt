@@ -1,0 +1,36 @@
+RC6 byte-level preservation vs RC5 release ZIP: PASS
+vendor unchanged: 96 files
+frozen/compatibility files unchanged: 12
+Removed files: []
+delimiter lexical check PASS: host-probe/src/bin/protoss-match.rs
+delimiter lexical check PASS: src/lib.rs
+delimiter lexical check PASS: src/match_ai.rs
+delimiter lexical check PASS: src/match_composition.rs
+delimiter lexical check PASS: src/match_micro.rs
+delimiter lexical check PASS: src/match_strategy.rs
+delimiter lexical check PASS: tests/match_ai.rs
+Lexical only, not a Rust parse/typecheck or compilation.
+Actual changed/new files:
+Cargo.lock
+Cargo.toml
+INFO.txt
+README.md
+docs/BETA_1_0_RC6.md
+host-probe/Cargo.lock
+host-probe/Cargo.toml
+host-probe/src/bin/protoss-match.rs
+src/lib.rs
+src/match_ai.rs
+src/match_composition.rs
+src/match_micro.rs
+src/match_strategy.rs
+tests/match_ai.rs
+tools/check_binary_version.py
+tools/evaluate_match.py
+tools/match_preflight.py
+tools/run_match.py
+tools/test_evaluate_match.py
+validation/beta-1.0-rc6/preflight-console.txt
+validation/beta-1.0-rc6/preflight.json
+validation/beta-1.0-rc6/python-tests.txt
+快速查看效果.bat

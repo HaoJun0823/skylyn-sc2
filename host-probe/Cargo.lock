@@ -642,11 +642,11 @@ dependencies = [
 
 [[package]]
 name = "skylyn-sc2"
-version = "1.0.0-rc.4"
+version = "1.0.0-rc.9"
 
 [[package]]
 name = "skylyn-sc2-host-probe"
-version = "1.0.0-rc.4"
+version = "1.0.0-rc.9"
 dependencies = [
  "protobuf",
  "rust-sc2",

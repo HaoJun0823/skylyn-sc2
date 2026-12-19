@@ -1,0 +1,12 @@
+{
+  "schema": "skylyn-match-preflight/2",
+  "source_status": "PASS",
+  "source_sha256": "feb4e143829ad2d15623961c5d929d2ad75b81c241bb1f45785a009264d56f0d",
+  "errors": [],
+  "tool_versions": {
+    "cargo": null,
+    "rustc": null
+  },
+  "build_status": "BLOCKED_MISSING_TOOLCHAIN",
+  "scope": "local metadata/fingerprint only; no SC2 gameplay validation"
+}

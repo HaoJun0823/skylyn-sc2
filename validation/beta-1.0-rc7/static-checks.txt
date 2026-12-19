@@ -1,0 +1,36 @@
+RC7 preservation vs RC6 release ZIP: PASS
+unchanged vendor files: 96
+unchanged designated frozen/compatibility files: 12
+no removed baseline files
+Rust delimiter lexical check PASS: host-probe/src/bin/protoss-match.rs
+Rust delimiter lexical check PASS: src/lib.rs
+Rust delimiter lexical check PASS: src/match_ai.rs
+Rust delimiter lexical check PASS: src/match_micro.rs
+Rust delimiter lexical check PASS: src/match_strategy.rs
+Rust delimiter lexical check PASS: src/match_tactics.rs
+Rust delimiter lexical check PASS: tests/match_ai.rs
+Lexical delimiter check ONLY; not Rust compilation or a semantic typecheck.
+Changed/new files before report:
+Cargo.lock
+Cargo.toml
+INFO.txt
+README.md
+docs/BETA_1_0_RC7.md
+host-probe/Cargo.lock
+host-probe/Cargo.toml
+host-probe/src/bin/protoss-match.rs
+src/lib.rs
+src/match_ai.rs
+src/match_micro.rs
+src/match_strategy.rs
+src/match_tactics.rs
+tests/match_ai.rs
+tools/check_binary_version.py
+tools/evaluate_match.py
+tools/match_preflight.py
+tools/run_match.py
+tools/test_evaluate_match.py
+validation/beta-1.0-rc7/preflight-console.txt
+validation/beta-1.0-rc7/preflight.json
+validation/beta-1.0-rc7/python-tests.txt
+快速查看效果.bat

@@ -1,4 +1,49 @@
-﻿SkyLyn-SC2 Beta 1.0 RC4 — 可持续胜利路径源码候选
+﻿SkyLyn-SC2 Beta 1.0 RC9 — 全局协同与验收候选（源码检查点）
+请读 docs/BETA_1_0_RC9.md。Python 518/518；99 项统一对局 Rust 契约、原生编译及实机未执行。
+国服测试机先选 [8] 完整构建门禁，再选 [1] 单场或 [7] 集中 Medium/Harder 全局比赛矩阵，每难度默认 3 场，记录所有尝试和结果。
+以下全部为历史版本记录，不代表 RC9 验证状态。
+
+【本机验收记录 2026-12-19（haojun 的机器，非官方）】
+合并来源：skylyn-sc2-beta-1.0-rc9-cn-checkpoint.zip（基于我们 rc4 + 国服补丁
+继续开发的 checkpoint，已含 vendor Attach 补丁、4135 未知 ID 修复、
+CN_COMPAT_PATCH.md、check_binary_version.py）。版本 1.0.0-rc.9。
+官方未跑、本机已实跑通过的项：
+  - 99 项统一对局 Rust 契约测试（tests/match_ai.rs）：99 passed
+  - 根 crate 全部 cargo test：全绿（71/27/46/11/22/99/90/11/23 组）
+  - release 编译全部二进制：Finished；protoss-match --version = beta-1.0-rc9
+  - Python 518/518 回归：OK
+  - match_preflight --build（bat [8] 构建门禁）：build_status=PASS
+  - check_binary_version.py 期望值已同步为 rc9，bat [1] 版本校验闭环正确
+  - acceptance_rc9.py --dry-run：medium/harder 矩阵调度正常
+国服补丁复核：unit.rs 4135 兜底（skylyn-cn-compat x4）、client.rs attach、
+host-probe Cargo vendor patch 全部完好。
+本地资产保留：3.9G zip、package_for_dev.py、protobuf __init__.py、
+5 局历史实机日志（runs/）。
+仍未验证（必须你亲自跑）：RC9 的实机胜率、Medium/Harder 矩阵结果、
+原生行为与路径覆盖。本记录只证明"能编译、能启动、测试通过"，不证明能赢。
+RC4 的两局真实对局（一胜一负，均正常打完 exit_code=0）见历史日志，
+那是在上一版（4135 修复后）跑的，不是 RC9 的结果。
+测试步骤：战网启动选项 -listen 127.0.0.1 -port 5000 -launch -uid s2_cn
+进游戏 → 双击 快速查看效果.bat → [8] 构建门禁 → [1] 单场 或 [7] 矩阵。
+日志自动存入 runs\，用 python tools/evaluate_match.py <日志> 评估。
+
+SkyLyn-SC2 Beta 1.0 RC8 — 战略认知、地形与侦察闭环（源码检查点）
+请阅读 docs/BETA_1_0_RC8.md。保留国服兼容源码；Python 511/511；88 项统一对局 Rust 契约、原生与实机未执行。
+以下全部为历史版本记录，不代表 RC8 验证状态。
+
+SkyLyn-SC2 Beta 1.0 RC7 — 局部交战与实体自治（源码检查点）
+请阅读 docs/BETA_1_0_RC7.md。保留国服兼容源码；Python 509/509；74 项统一对局 Rust 契约、原生与实机未执行。
+以下全部为历史版本记录，不代表 RC7 验证状态。
+
+SkyLyn-SC2 Beta 1.0 RC6 — 适应性构成与科技回报（源码检查点）
+请阅读 docs/BETA_1_0_RC6.md。保留国服兼容源码；Python 507/507；64 项统一对局 Rust 契约、原生与实机未执行。
+以下全部为历史版本记录，不代表 RC6 验证状态。
+
+SkyLyn-SC2 Beta 1.0 RC5 — 全局智能闭环深化（源码检查点）
+请阅读 docs/BETA_1_0_RC5.md。保留国服兼容源码；Python 505/505，Rust/原生未执行。
+以下全部为历史版本记录，不代表 RC5 验证状态。
+
+SkyLyn-SC2 Beta 1.0 RC4 — 可持续胜利路径源码候选
 ============================================================
 请先阅读 docs/BETA_1_0_RC4.md。
 统一标准 PvP 默认 Medium；正式评估时 [8] 锁定测试/编译通过后 [1] 运行。

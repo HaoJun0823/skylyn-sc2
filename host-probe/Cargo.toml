@@ -1,6 +1,6 @@
 [package]
 name = "skylyn-sc2-host-probe"
-version = "1.0.0-rc.4"
+version = "1.0.0-rc.9"
 edition = "2021"
 publish = false
 default-run = "skylyn-sc2-host-probe"

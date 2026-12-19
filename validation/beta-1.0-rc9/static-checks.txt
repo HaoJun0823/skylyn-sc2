@@ -1,0 +1,44 @@
+RC9 preservation vs RC8 release ZIP: PASS
+unchanged vendor files: 96
+unchanged designated frozen/compatibility files: 12
+no removed baseline files
+Rust delimiter lexical check PASS: host-probe/src/bin/protoss-match.rs
+Rust delimiter lexical check PASS: src/lib.rs
+Rust delimiter lexical check PASS: src/match_ai.rs
+Rust delimiter lexical check PASS: src/match_campaign.rs
+Rust delimiter lexical check PASS: src/match_geography.rs
+Rust delimiter lexical check PASS: src/match_intel.rs
+Rust delimiter lexical check PASS: src/match_strategy.rs
+Rust delimiter lexical check PASS: tests/match_ai.rs
+Campaign log format placeholders: PASS (32 arguments)
+Lexical delimiter and formatter counts ONLY; not Rust compilation or typechecking.
+Changed/new files before report:
+Cargo.lock
+Cargo.toml
+INFO.txt
+README.md
+docs/BETA_1_0_RC9.md
+host-probe/Cargo.lock
+host-probe/Cargo.toml
+host-probe/src/bin/protoss-match.rs
+src/lib.rs
+src/match_ai.rs
+src/match_campaign.rs
+src/match_geography.rs
+src/match_intel.rs
+src/match_strategy.rs
+tests/match_ai.rs
+tools/acceptance_rc9.py
+tools/check_binary_version.py
+tools/evaluate_match.py
+tools/match_preflight.py
+tools/run_match.py
+tools/test_acceptance_rc9.py
+tools/test_evaluate_match.py
+tools/test_match_preflight.py
+validation/beta-1.0-rc9/REPORT.md
+validation/beta-1.0-rc9/matrix-dry-run.json
+validation/beta-1.0-rc9/preflight-console.txt
+validation/beta-1.0-rc9/preflight.json
+validation/beta-1.0-rc9/python-tests.txt
+快速查看效果.bat

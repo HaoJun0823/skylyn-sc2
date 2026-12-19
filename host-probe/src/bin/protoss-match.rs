@@ -2,7 +2,40 @@
 use rust_sc2::{action::ActionResult, bot::Bot, prelude::*};
 use skylyn_sc2::match_ai as ai;
 use ai::{Kind as K, Upgrade as U, Job as J, Skill as S};
-use rust_sc2::game_data::AbilityTarget;
+use rust_sc2::game_data::{AbilityTarget,Attribute,TargetType};
+use skylyn_sc2::match_composition as comp;
+use std::sync::Arc;
+fn attributes_mask(attributes:&[Attribute])->u16{
+    attributes.iter().map(|a|match a{
+        Attribute::Light=>comp::LIGHT,Attribute::Armored=>comp::ARMORED,Attribute::Biological=>comp::BIOLOGICAL,
+        Attribute::Mechanical=>comp::MECHANICAL,Attribute::Robotic=>comp::ROBOTIC,Attribute::Psionic=>comp::PSIONIC,
+        Attribute::Massive=>comp::MASSIVE,Attribute::Structure=>comp::STRUCTURE,Attribute::Hover=>comp::HOVER,
+        Attribute::Heroic=>comp::HEROIC,Attribute::Summoned=>comp::SUMMONED,
+    }).fold(0,|m,a|m|a)
+}
+fn combat_catalog(bot:&Bot,c:&BTreeMap<J,(AbilityId,ai::Cost)>)->Arc<comp::Catalog>{
+    let mut out=comp::Catalog::default();
+    for &(k,id) in KINDS{
+        let Some(data)=bot.game_data.units.get(&id)else{continue;};
+        if !data.available{continue;}
+        let weapons=data.weapons.iter().filter(|w|w.speed.is_finite()&&w.speed>0.0&&w.range.is_finite()&&w.range>=0.0&&w.attacks>0)
+            .map(|w|comp::WeaponFact{domain:match w.target{TargetType::Ground=>comp::Domain::Ground,TargetType::Air=>comp::Domain::Air,TargetType::Any=>comp::Domain::Any},
+                damage:w.damage,attacks:w.attacks,cooldown:w.speed,range:w.range,
+                bonuses:w.damage_bonus.iter().map(|(a,n)|(attributes_mask(std::slice::from_ref(a)),*n)).collect()}).collect();
+        out.units.insert(k,comp::UnitFact{attributes:attributes_mask(&data.attributes),speed:data.movement_speed,weapons});
+    }
+    for &job in c.keys(){
+        // Preserve the host-native nominal time unit as a relative cost
+        // indicator; Warp cooldown/time is not inferred from Train time.
+        let time=match job{
+            J::Build(k)|J::Train(k)=>unit_id(k).and_then(|id|bot.game_data.units.get(&id)).map(|d|d.build_time),
+            J::Research(u)=>upgrade_id(u).and_then(|id|bot.game_data.upgrades.get(&id)).map(|d|d.research_time),
+            _=>None,
+        };
+        if let Some(t)=time.filter(|v|v.is_finite()&&*v>0.0){out.duration.insert(job,t.ceil() as u32);}
+    }
+    Arc::new(out)
+}
 use std::collections::{BTreeMap,BTreeSet};
 
 const KINDS:&[(K,UnitTypeId)]=&[
@@ -93,6 +126,7 @@ fn ability(bot:&Bot,j:J)->Option<(AbilityId,ai::Cost)>{
             (a,ai::Cost{minerals:d.mineral_cost,gas:d.vespene_cost,supply:d.food_required.max(0.0).ceil() as u32})
         }
     };
+    if a==AbilityId::NullNull{return None;}
     bot.game_data.abilities.get(&a).filter(|d|d.available)?;
     Some((a,c))
 }
@@ -178,6 +212,7 @@ fn tech(bot:&Bot,c:&BTreeMap<J,(AbilityId,ai::Cost)>)->BTreeMap<J,Vec<K>>{
 }
 fn order(bot:&Bot,u:&Unit,c:&BTreeMap<J,(AbilityId,ai::Cost)>)->ai::Order {
     let Some((a,t,_))=u.order() else{return ai::Order::Idle;};
+    if a==AbilityId::NullNull{return ai::Order::Other;}
     let producer=controlled_kind(u).unwrap_or(K::Other);
     if let Some((&j,_))=c.iter().find(|(j,v)|v.0==a&&supported_actor(**j,producer)){return ai::Order::Macro(j,target(t));}
     // Some client versions report a generic remapped ability. Accept a
@@ -212,11 +247,69 @@ fn search_grid(bot:&Bot)->Vec<ai::Pos>{
     }
     points
 }
-fn observe(bot:&Bot,frame:u64,c:&BTreeMap<J,(AbilityId,ai::Cost)>,tech:&BTreeMap<J,Vec<K>>,search:&[ai::Pos],remembered:&[ai::Pos])->ai::World {
+// L0 local terrain evidence: bounded visible straight segments. No full
+// route or collision guarantee; the native adapter rechecks movement legality.
+fn local_segment(bot:&Bot,from:ai::Pos,to:ai::Pos,flying:bool)->bool{
+    if !valid_point(bot,to)||!bot.is_visible(point(to)){return false;}
+    if flying{return true;}
+    let steps=(from.dist(to)/0.75).ceil().clamp(1.0,12.0) as u32;
+    (1..=steps).all(|i|{let t=i as f32/steps as f32;
+        let q=ai::Pos{x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t};
+        valid_point(bot,q)&&bot.is_visible(point(q))&&bot.is_pathable(point(q))
+    })
+}
+fn tactical_steps(bot:&Bot,from:ai::Pos,flying:bool)->Vec<ai::Pos>{
+    let mut out=vec![];
+    for radius in [1.5f32,3.0,4.5]{
+        for i in 0..8{let angle=i as f32*std::f32::consts::TAU/8.0;
+            let q=ai::Pos{x:from.x+radius*angle.cos(),y:from.y+radius*angle.sin()};
+            if local_segment(bot,from,q,flying){out.push(q);}
+        }
+    }
+    out
+}
+// Public game-info grids only. Never consume Expansion.alliance/base,
+// SDK enemy caches or observations behind fog for strategic intelligence.
+fn map_atlas(bot:&Bot)->Arc<skylyn_sc2::match_geography::Atlas>{
+    use skylyn_sc2::match_geography::{Atlas,Tile};
+    let a=&bot.game_info.playable_area;let width=a.x1.saturating_sub(a.x0);let height=a.y1.saturating_sub(a.y0);
+    if width==0||height==0||width>512||height>512{return Arc::new(Atlas::default());}
+    let mut tiles=Vec::with_capacity(width*height);
+    for y in a.y0..a.y1{for x in a.x0..a.x1{
+        tiles.push(Tile{walk:bot.game_info.pathing_grid.get((x,y)).map(|v|v.is_empty()),
+            height:bot.game_info.terrain_height.get((x,y)).copied()});
+    }}
+    Arc::new(Atlas::new(a.x0 as u32,a.y0 as u32,width as u32,height as u32,tiles))
+}
+fn site_surveys(bot:&Bot)->Vec<skylyn_sc2::match_intel::SiteSurvey>{
+    use skylyn_sc2::match_intel::SiteSurvey;
+    let mut out=vec![];
+    for e in &bot.expansions{
+        let site=pos(e.loc);let center=pos(e.center);
+        if !valid_point(bot,site)||!valid_point(bot,center){continue;}
+        // Sample the entire bounded resource-center neighborhood, not just
+        // the townhall center. Missing/fogged cells make a partial survey.
+        let complete=bot.is_visible(e.loc)&&bot.is_visible(e.center)&&(-8..=8).all(|dy|(-8..=8).all(|dx|{
+            let p=ai::Pos{x:center.x+dx as f32,y:center.y+dy as f32};
+            !valid_point(bot,p)||bot.is_visible(point(p))
+        }));
+        // Membership of known map resource tags localizes only units whose
+        // existence and remaining amounts are directly visible right now.
+        let minerals:Vec<_>=bot.units.mineral_fields.iter().filter(|u|e.minerals.contains(&u.tag())&&visible_mineral(bot,u)).collect();
+        let geysers=bot.units.vespene_geysers.iter().filter(|u|e.geysers.contains(&u.tag())&&u.is_neutral()&&
+            u.is_visible()&&!u.is_snapshot()&&bot.is_visible(u.position())).count() as u32;
+        if complete||!minerals.is_empty()||geysers>0{
+            out.push(SiteSurvey{site,complete,mineral_patches:minerals.len() as u32,
+                minerals:minerals.iter().filter_map(|u|u.mineral_contents()).map(u64::from).sum(),geysers});
+        }
+    }
+    out
+}
+fn observe(bot:&Bot,frame:u64,terrain:Arc<skylyn_sc2::match_geography::Atlas>,combat:Arc<comp::Catalog>,c:&BTreeMap<J,(AbilityId,ai::Cost)>,tech:&BTreeMap<J,Vec<K>>,search:&[ai::Pos],remembered:&[ai::Pos])->ai::World {
     let visible:Vec<_>=bot.units.enemy.all.iter().filter(|u|visible_enemy(bot,u)).collect();
     let enemies=visible.iter().map(|u|(u.tag(),ai::Enemy{pos:pos(u.position()),structure:u.is_structure(),
         worker:matches!(u.type_id(),UnitTypeId::Probe|UnitTypeId::SCV|UnitTypeId::Drone),
-        detail:ai::EnemyDetails{flying:u.is_flying(),armed:u.can_attack(),energy:u.energy(),hits:u.hits(),revealed:!u.is_cloaked()||u.is_revealed()}})).collect();
+        detail:ai::EnemyDetails{kind:match kind(u.type_id()){K::Other=>None,k=>Some(k)},ready:Some(u.is_ready()),attributes:attributes_mask(u.attributes()),armored:u.is_armored(),light:u.is_light(),ground_range:u.ground_range(),air_range:u.air_range(),flying:u.is_flying(),armed:u.can_attack(),energy:u.energy(),hits:u.hits(),revealed:!u.is_cloaked()||u.is_revealed()}})).collect();
     let passenger_tags:BTreeSet<_>=bot.units.my.all.iter().filter(|u|real_owned(u)&&kind(u.type_id())==K::WarpPrism)
         .flat_map(|u|u.passengers().iter().map(|p|p.tag)).collect();
     let own=bot.units.my.all.iter().filter(|u|controlled_kind(u).is_some()&&!passenger_tags.contains(&u.tag())).map(|u|{let k=controlled_kind(u).unwrap_or(K::Other);
@@ -225,8 +318,12 @@ fn observe(bot:&Bot,frame:u64,c:&BTreeMap<J,(AbilityId,ai::Cost)>,tech:&BTreeMap
         kind:k,pos:pos(u.position()),ready:u.is_ready(),order:order(bot,u,c),
         shield_fraction:u.shield_percentage(),assigned:u.assigned_harvesters().unwrap_or(0),
         ideal:u.ideal_harvesters().unwrap_or(0),attackable:visible.iter().filter(|e|local&&u.can_attack_unit(e)).map(|e|e.tag()).collect(),
-        detail:ai::Details{flying:u.is_flying(),powered:u.is_powered(),health:u.health_percentage(),energy:u.energy(),
-            weapon_ready:!u.on_cooldown(),in_range:visible.iter().filter(|e|local&&u.can_attack_unit(e)&&u.in_real_range(e,0.0)).map(|e|e.tag()).collect(),
+        detail:ai::Details{flying:u.is_flying(),powered:u.is_powered(),ground_range:u.ground_range(),air_range:u.air_range(),health:u.health_percentage(),energy:u.energy(),
+            weapon_ready:!u.on_cooldown(),cooldown_left:u.weapon_cooldown().filter(|v|v.is_finite()&&*v>=0.0),
+            movement_speed:Some(u.real_speed()).filter(|v|v.is_finite()&&*v>0.0),
+            local_steps:if local&&u.is_ready()&&visible.iter().any(|e|e.can_attack()&&pos(e.position()).dist(pos(u.position()))<16.0){
+                Some(tactical_steps(bot,pos(u.position()),u.is_flying()))
+            }else{None},in_range:visible.iter().filter(|e|local&&u.can_attack_unit(e)&&u.in_real_range(e,0.0)).map(|e|e.tag()).collect(),
             threats:visible.iter().filter(|e|local&&e.can_attack_unit(u)&&e.in_real_range(u,1.0)).map(|e|e.tag()).collect(),
             skills:SKILLS.iter().filter(|(s,_)|skill_ability(bot,u,*s).is_some()).map(|(s,_)|*s).collect(),
             chrono:u.has_buff(BuffId::ChronoBoostEnergyCost),guardian:u.has_buff(BuffId::GuardianShield),
@@ -236,9 +333,9 @@ fn observe(bot:&Bot,frame:u64,c:&BTreeMap<J,(AbilityId,ai::Cost)>,tech:&BTreeMap
             cargo:if kind(u.type_id())==K::WarpPrism{u.passengers().iter().map(|p|(p.tag,kind(p.type_id))).collect()}else{BTreeMap::new()},
             cargo_taken:u.cargo_space_taken(),cargo_max:u.cargo_space_max(),cargo_size:u.cargo_size()}
     })}).collect();
-    let mut resources:BTreeMap<_,_>=bot.units.mineral_fields.iter().filter(|u|visible_mineral(bot,u)).map(|u|(u.tag(),ai::Resource{pos:pos(u.position()),gas:false,ideal:2,assigned:0})).collect();
+    let mut resources:BTreeMap<_,_>=bot.units.mineral_fields.iter().filter(|u|visible_mineral(bot,u)).map(|u|(u.tag(),ai::Resource{pos:pos(u.position()),gas:false,ideal:2,assigned:0,remaining:u.mineral_contents()})).collect();
     for u in bot.units.my.gas_buildings.iter().filter(|u|real_owned(u)&&u.is_ready()&&u.vespene_contents().unwrap_or(0)>0) {
-        resources.insert(u.tag(),ai::Resource{pos:pos(u.position()),gas:true,ideal:u.ideal_harvesters().unwrap_or(3),assigned:u.assigned_harvesters().unwrap_or(0)});
+        resources.insert(u.tag(),ai::Resource{pos:pos(u.position()),gas:true,ideal:u.ideal_harvesters().unwrap_or(3),assigned:u.assigned_harvesters().unwrap_or(0),remaining:u.vespene_contents()});
     }
     let upgrades=UPGRADES.iter().filter(|(_,id)|bot.has_upgrade(*id)).map(|(u,_)|*u).collect();
     let home=bot.units.my.townhalls.iter().filter(|u|real_owned(u)&&u.is_ready()&&u.type_id()==UnitTypeId::Nexus)
@@ -254,7 +351,12 @@ fn observe(bot:&Bot,frame:u64,c:&BTreeMap<J,(AbilityId,ai::Cost)>,tech:&BTreeMap
     let dry_bases=bot.units.my.townhalls.iter().filter(|u|real_owned(u)&&u.is_ready()&&u.type_id()==UnitTypeId::Nexus&&
         u.ideal_harvesters()==Some(0)&&!resources.values().any(|r|!r.gas&&r.pos.dist(pos(u.position()))<13.0))
         .map(|u|u.tag()).collect();
-    ai::World{frame,bank:ai::Cost{minerals:bot.minerals,gas:bot.vespene,supply:bot.supply_left},
+    let score=&bot.state.observation.score;
+    let counters=(score.collected_minerals,score.collected_vespene);
+    let collected=if counters.0.is_finite()&&counters.1.is_finite()&&counters.0>0.0&&counters.1>=0.0{
+        Some((counters.0 as u64,counters.1 as u64))
+    }else{None};
+    ai::World{frame,terrain,site_surveys:site_surveys(bot),combat,economy:skylyn_sc2::match_economy::EconomyObservation{collected},bank:ai::Cost{minerals:bot.minerals,gas:bot.vespene,supply:bot.supply_left},
         supply_cap:bot.supply_cap,army_supply:bot.supply_army,home,own,enemies,resources,upgrades,scout_points,
         start_points:bot.game_info.start_locations.iter().copied().map(pos).filter(|p|p.valid()&&p.dist(home)>14.0).collect(),
         expansion_points:bot.expansions.iter().map(|e|pos(e.loc)).filter(|p|p.valid()).collect(),
@@ -338,6 +440,11 @@ fn offers(bot:&Bot,w:&ai::World,jobs:&[J],plan:&ai::Plan,c:&BTreeMap<J,(AbilityI
         let Some(&(a,cost))=c.get(&j)else{continue;};
         if !cost.fits(w.bank)||!w.ready_for(j){continue;}
         let mut actors:Vec<_>=bot.units.my.all.iter().filter(|u|!busy.contains(&u.tag())&&usable(bot,u,j,a)).collect();
+        // Actual safe producer candidates; if no safe Nexus exists, the
+        // strategy may still request recovery but no unsafe offer is invented.
+        if j==J::Train(K::Probe)&&w.ready(K::Nexus)>1 {
+            actors.retain(|u|!w.enemies.values().any(|e|e.detail.armed&&e.pos.dist(pos(u.position()))<12.0));
+        }
         let already_offered=|tag:u64|out.iter().any(|o|o.actor==tag||(o.job==J::MergeArchon&&o.target==ai::Target::Unit(tag)));
         // Prefer independent prospective actors without claiming them yet.
         if actors.iter().any(|u|!already_offered(u.tag()))&&matches!(j,J::Build(_)|J::Warp(_)){
@@ -369,6 +476,11 @@ fn offers(bot:&Bot,w:&ai::World,jobs:&[J],plan:&ai::Plan,c:&BTreeMap<J,(AbilityI
             }else{
                 let mut points=site_candidates(bot,w,j);points.retain(|p|vacant(*p,&out));
                 if j==J::Build(K::Nexus){points.retain(|x|plan.expansion.map_or(false,|p|p.dist(*x)<2.0));}
+                if matches!(j,J::Build(K::ShieldBattery|K::PhotonCannon)) {
+                    if let Some(anchor)=plan.defense{
+                        points.sort_by(|a,b|a.dist(anchor).total_cmp(&b.dist(anchor)));
+                    }
+                }
                 let Some(anchor)=points.first()else{continue;};
                 actors.sort_by(|x,y|pos(x.position()).dist(*anchor).total_cmp(&pos(y.position()).dist(*anchor)));
                 let u=actors[0];queries+=1;
@@ -435,7 +547,8 @@ fn native_skill(bot:&Bot,w:&ai::World,u:&Unit,s:S,t:ai::Target)->Option<(Ability
                 Some(pos(v.position()))
             }else{
                 let v=bot.units.enemy.all.get(tag).filter(|v|visible_enemy(bot,v))?;
-                if matches!(s,S::GravitonBeam)&&(v.is_flying()||v.is_structure()){return None;}
+                if s==S::GravitonBeam&&(v.is_flying()||v.is_structure()||v.attributes().contains(&Attribute::Massive)){return None;}
+                if s==S::Feedback&&v.energy().unwrap_or(0)<50{return None;}
                 Some(pos(v.position()))
             }
         }
@@ -490,6 +603,11 @@ impl ai::Sink for NativeSink<'_>{
             },
             ai::Action::Move(p)=>{
                 if !(actor_kind.army()||actor_kind==K::Probe||actor_kind.temporary())||!valid_point(b,p){return false;}
+                // Short local ground maneuvers need a pathable endpoint. Far
+                // strategic exploration retains the host's own routing.
+                if actor_kind.fighter()&&!u.is_flying()&&pos(u.position()).dist(p)<=5.1&&!b.is_pathable(point(p)){return false;}
+                if actor_kind.army()&&self.world.own[&i.actor].detail.local_steps.is_some()&&pos(u.position()).dist(p)<=5.1&&
+                    !local_segment(b,pos(u.position()),p,u.is_flying()){return false;}
                 if actor_kind==K::NovaOrb&&(!b.is_visible(point(p))||!b.is_pathable(point(p))||!skylyn_sc2::match_special::safe_nova_point(self.world,p,i.actor)){return false;}
                 if actor_kind==K::Shade&&(!b.is_visible(point(p))||!b.is_pathable(point(p))){return false;}
                 if kind(u.type_id())==K::Probe&&!matches!(self.world.own[&i.actor].order,ai::Order::Idle|ai::Order::Gather(_)|ai::Order::Return|ai::Order::Move(_)){return false;}
@@ -525,16 +643,17 @@ impl ai::Sink for NativeSink<'_>{
 
 #[bot]
 #[derive(Default)]
-struct ProtossMatch { runtime:Option<ai::Match>, last:Option<u64>, calls:u64, observed:u64,
-    catalog_cache:Option<BTreeMap<J,(AbilityId,ai::Cost)>>, tech_cache:Option<BTreeMap<J,Vec<K>>>, search_cache:Option<Vec<ai::Pos>> }
+struct ProtossMatch { runtime:Option<ai::Match>, last:Option<u64>, calls:u64, observed:u64,tactical_total:[u64;5],
+    catalog_cache:Option<BTreeMap<J,(AbilityId,ai::Cost)>>, terrain_cache:Option<Arc<skylyn_sc2::match_geography::Atlas>>,combat_cache:Option<Arc<comp::Catalog>>,tech_cache:Option<BTreeMap<J,Vec<K>>>, search_cache:Option<Vec<ai::Pos>> }
 impl Player for ProtossMatch {
     fn get_player_settings(&self)->PlayerSettings{PlayerSettings::new(Race::Protoss)}
     fn on_start(&mut self)->SC2Result<()>{
         self.runtime=Some(ai::Match::new(ai::Authority::FullOwnedParticipant));
-        self.catalog_cache=None;self.tech_cache=None;self.search_cache=None;
+        self.tactical_total=[0;5];
+        self.catalog_cache=None;self.terrain_cache=None;self.combat_cache=None;self.tech_cache=None;self.search_cache=None;
         self.disable_fog=false;
         self.set_game_step(8);
-        println!("SKYLYN_MATCH_START version=beta-1.0-rc4 scope=FullOwnedParticipant map={}",self.game_info.map_name);
+        println!("SKYLYN_MATCH_START version=beta-1.0-rc9 scope=FullOwnedParticipant map={}",self.game_info.map_name);
         Ok(())
     }
     fn on_step(&mut self,iteration:usize)->SC2Result<()>{
@@ -547,9 +666,11 @@ impl Player for ProtossMatch {
         // checked when generating and invoking each current offer.
         let c=self.catalog_cache.take().unwrap_or_else(||catalog(&**self));
         let t=self.tech_cache.take().unwrap_or_else(||tech(&**self,&c));
+        let combat=self.combat_cache.take().unwrap_or_else(||combat_catalog(&**self,&c));
+        let terrain=self.terrain_cache.take().unwrap_or_else(||map_atlas(&**self));
         let search=self.search_cache.take().unwrap_or_else(||search_grid(&**self));
         let remembered=runtime.remembered_sites();
-        let w=observe(&**self,frame,&c,&t,&search,&remembered);
+        let w=observe(&**self,frame,Arc::clone(&terrain),Arc::clone(&combat),&c,&t,&search,&remembered);
         let observation_us=tick.elapsed().as_micros();
         // Raw action errors are observations of the previous host step, not
         // automatically attributable to a particular pending task.
@@ -570,9 +691,16 @@ impl Player for ProtossMatch {
         let runtime_us=phase_tick.elapsed().as_micros();
         match result {
             Ok(r)=>{
+                let tactics=r.tactics;
+                for (total,n) in self.tactical_total.iter_mut().zip([tactics.shot_calls,tactics.maneuver_calls,tactics.skill_calls,tactics.focus_redirects,tactics.skill_conflicts]){
+                    *total=total.saturating_add(u64::from(n));
+                }
                 self.calls+=r.issued.iter().filter(|(_,called)|*called).count() as u64;
                 self.observed+=r.settled.iter().filter(|(_,_,s)|matches!(s,ai::State::ObservedOrder|ai::State::ObservedWorld)).count() as u64;
                 for c in &r.commitments{println!("SKYLYN_MATCH_COMMITMENT frame={frame} id={} job={:?} state={:?} desired={} observed={} outstanding={}",c.id,c.job,c.state,c.desired,c.observed,c.outstanding);}
+                for project in &r.expansion_events{
+                    println!("SKYLYN_MATCH_EXPANSION frame={frame} id={} x={} y={} nexus={:?} state={:?}",project.id,project.site.x,project.site.y,project.nexus,project.state);
+                }
                 for (id,commitment) in &r.macro_links{println!("SKYLYN_MATCH_LINK frame={frame} task={id} commitment={commitment}");}
                 for (id,commitment,job,event) in &r.order_progress{println!("SKYLYN_MATCH_ORDER frame={frame} task={id} commitment={commitment} job={job:?} progress={event:?}");}
                 for (tag,id,why) in &r.releases{println!("SKYLYN_MATCH_RELEASE frame={frame} actor={tag} task={id} reason={why:?}");}
@@ -581,6 +709,10 @@ impl Player for ProtossMatch {
                 for (id,j,state) in r.settled {println!("SKYLYN_MATCH_TASK frame={frame} id={id} job={j:?} state={state:?}");}
                 for (i,called) in r.issued.iter() {
                     println!("SKYLYN_MATCH_CALL frame={frame} intent={i:?} sdk_returned={called} native_acceptance=UNCONFIRMED");
+                }
+                if r.area_conflicts>0{println!("SKYLYN_MATCH_MICRO frame={frame} area_conflicts={}",r.area_conflicts);}
+                if r.gas_transfers>0||r.mineral_transfers>0{
+                    println!("SKYLYN_MATCH_TRANSFER frame={frame} to_gas={} to_minerals={}",r.gas_transfers,r.mineral_transfers);
                 }
                 if iteration%24==0 {
                     let ready=KINDS.iter().filter_map(|(k,_)|{let n=w.ready(*k);(n>0).then(||format!("{k:?}:{n}"))}).collect::<Vec<_>>().join(",");
@@ -591,6 +723,41 @@ impl Player for ProtossMatch {
                     println!("SKYLYN_MATCH_STRATEGY frame={frame} objective={:?} force={} visible_force={} air_pressure={} dry_confirmed={} productive_target={} search_points={} cohort_main={} cohort_near={} cohort_quorum={} assembling={}",
                         p.objective,p.force,p.visible_force,p.air_pressure,p.dry_confirmed,p.productive_target,w.search_points.len(),
                         cohesion.map_or(0,|c|c.main),cohesion.map_or(0,|c|c.near),cohesion.map_or(0,|c|c.quorum),cohesion.map_or(false,|c|c.assembling));
+                    let econ=p.econ_facts;let enemy=p.enemy_profile;
+                    let unknown_orders=self.units.my.all.iter().filter(|u|real_owned(u)&&u.ordered_ability()==Some(AbilityId::NullNull)).count();
+                    let (income_known,im,ig)=econ.income.map_or((false,0,0),|(m,g)|(true,m,g));
+                    println!("SKYLYN_MATCH_ECON frame={frame} income_known={} income_m={} income_g={} productive={} mineral_slots={} gas_slots={} gas_assigned={} gas_target={} worker_target={} gas_buffer={} mineral_remaining={:?} gas_remaining={:?} production_ready={} production_idle={} gas_transfers={} mineral_transfers={} budget_m={} budget_g={} focus={:?} investment={:?} enemy_air={} enemy_armored_ground={} enemy_light_ground={} enemy_cloak_seen={} unknown_order_sentinels={}",
+                        income_known,im,ig,econ.productive,econ.mineral_slots,econ.gas_slots,econ.gas_assigned,p.economy.gas_workers.unwrap_or(0),p.economy.workers,p.economy.gas_buffer,econ.mineral_remaining,econ.gas_remaining,econ.production_ready,econ.production_idle,r.gas_transfers,r.mineral_transfers,r.macro_bank_after.minerals,r.macro_bank_after.gas,p.economy.focus,p.economy.investment,enemy.air,enemy.armored_ground,enemy.light_ground,enemy.cloak_seen,unknown_orders);
+                    let composition=&p.composition;
+                    // Compact per-kind target/observed/ready/queued/outstanding
+                    // evidence. Outstanding includes pending ledger claims; it
+                    // is not the count of produced units.
+                    let wave=composition.targets.iter().map(|(&k,&goal)|format!("{k:?}:{goal}:{}:{}:{}:{}",
+                        w.count(k),w.ready(k),w.queued(k),runtime.current_outstanding(J::Train(k),&w))).collect::<Vec<_>>().join(",");
+                    println!("SKYLYN_MATCH_COMPOSITION frame={frame} active={} current={} stale={} air_weight={} ground_weight={} coverage={:?} nominal_own={:?} nominal_enemy={:?} specialist={:?} next={:?} waiting={} route_m={} route_g={} duration={:?} budget_m={} budget_g={} budget_supply={} planned_supply={} routes={} ground_ready={} air_ready={} wave={}",
+                        composition.active,composition.mix.current_count,composition.mix.stale_count,composition.mix.air_weight,composition.mix.ground_weight,
+                        composition.coverage,composition.nominal.map(|x|x.0),composition.nominal.map(|x|x.1),composition.specialist,composition.next,composition.waiting,composition.route_cost.minerals,composition.route_cost.gas,
+                        composition.route_duration,composition.budget.minerals,composition.budget.gas,composition.budget.supply,composition.planned_supply,
+                        composition.routes_considered,composition.ground_ready,composition.air_ready,wave);
+                    let delta=p.roster_delta;
+                    println!("SKYLYN_MATCH_TACTICS frame={frame} assessed={} threatened={} withdrawing={} recovering={} field_engaged={} field_isolated={} missing={} missing_weight={} workers_missing={} bases_missing={} ambiguous={} combat_recovery={} economy_recovery={} shot_calls={} maneuver_calls={} skill_calls={} focus_preferences={} skill_conflicts={}",
+                        tactics.assessed,tactics.threatened,tactics.retreating,tactics.recovering,p.field_engaged,p.field_isolated,
+                        delta.missing,delta.missing_weight,delta.workers,delta.bases,delta.ambiguous,p.combat_recovery,p.economy_recovery,
+                        self.tactical_total[0],self.tactical_total[1],self.tactical_total[2],self.tactical_total[3],self.tactical_total[4]);
+                    let intel=&p.intel;let ix=intel.summary;let ex=intel.expansion;let approach=intel.approach;
+                    println!("SKYLYN_MATCH_INTEL frame={frame} terrain_tiles={} bases_current={} bases_stale={} base_credit={} production_current={} production_stale={} tech_current={} tech_stale={} air_signal={} robotics_signal={} gateway_signal={} templar_signal={} cloak_signal={} surveyed={} surveyed_complete={} enemy_growth={} expansion_active={} expansion_score={} expansion_route={:?} survey_age={:?} survey_complete={} survey_minerals={:?} scout={:?} scout_air={} target_role={:?} target_current={} approach={:?} approach_cost={:?} narrow={} uphill={} hold={} defensive_terrain={} secondary_quota={}",
+                        w.terrain.tiles(),ix.bases_current,ix.bases_stale,ix.base_credit,ix.production_current,ix.production_stale,ix.tech_current,ix.tech_stale,
+                        ix.air_signal,ix.robotics_signal,ix.gateway_signal,ix.templar_signal,ix.cloak_signal,ix.surveyed,ix.surveyed_complete,intel.enemy_growth,
+                        p.expansion.is_some(),ex.score,ex.route,ex.survey_age,ex.survey_complete,ex.minerals,intel.scout.reason,intel.scout.air_required,
+                        intel.target_role,intel.target_current,approach.status,approach.cost,approach.narrow,approach.uphill,approach.hold,intel.defensive_terrain,
+                        intel.secondary.map_or(0,|(_,n)|n));
+                    let campaign=p.campaign;let delegated=r.delegation;
+                    println!("SKYLYN_MATCH_CAMPAIGN frame={frame} control_cells={} home_ground={} home_support={} expansion_ground={} scout_air_risk={} target_ground={} target_air={} target_support={} raid_ground={} raid_air={} local_threat={} emergency={} threatened_bases={} posture={:?} detour={} direct_risk={} selected_risk={} searched={} target_deferred={} deferred_targets={} scout_deferred={} deferred_scouts={} scout_age={} defensive_fighters={} ready_fighters={} delegated_fighters={} delegated_defense={} delegated_main={} delegated_raid={} delegated_scout_fighters={} delegated_other={} scout_actors={}",
+                        campaign.cells,campaign.home_ground,campaign.home_support,campaign.expansion_ground,campaign.scout_air_risk,
+                        campaign.target_ground,campaign.target_air,campaign.target_support,campaign.raid_ground,campaign.raid_air,
+                        campaign.local_threat,campaign.emergency,campaign.threatened_bases,campaign.posture,approach.detour,approach.direct_risk,approach.selected_risk,approach.searched,
+                        campaign.target_deferred,campaign.deferred_targets,campaign.scout_deferred,campaign.deferred_scouts,campaign.scout_age,campaign.defensive_fighters,
+                        w.ready_army(),delegated.fighters,delegated.defense,delegated.main,delegated.raid,delegated.scout_fighters,delegated.other,delegated.scout_actors);
                     println!("SKYLYN_MATCH_FACT frame={frame} workers={} bases={} minerals={} gas={} cap={} free={} army={} phase={:?} ready={} upgrades={} pending={} blocked={} savings={} native_errors={} callback_us={} temporary={} cargo={} commitments={} accepted={} observation_us={} strategy_us={} offers_us={} runtime_us={}",
                         w.ready(K::Probe),w.ready(K::Nexus),w.bank.minerals,w.bank.gas,w.supply_cap,w.bank.supply,w.army_supply,p.phase,ready,upgrades,runtime.pending().len(),r.blocked.len(),r.savings.len(),self.state.action_errors.len(),tick.elapsed().as_micros(),temporary,cargo,runtime.commitments().len(),runtime.accepted_count(),observation_us,strategy_us,offers_us,runtime_us);
                     println!("SKYLYN_MATCH_STATUS frame={frame} bank={:?} workers={} bases={} army_supply={} goal={:?} demands={:?} pending={} native_errors_unassociated={} savings={:?}",
@@ -599,23 +766,23 @@ impl Player for ProtossMatch {
             }
             Err(e)=>eprintln!("SKYLYN_MATCH_REJECT frame={frame} reason={e}"),
         }
-        self.catalog_cache=Some(c);self.tech_cache=Some(t);self.search_cache=Some(search);
+        self.catalog_cache=Some(c);self.terrain_cache=Some(terrain);self.combat_cache=Some(combat);self.tech_cache=Some(t);self.search_cache=Some(search);
         self.runtime=Some(runtime);Ok(())
     }
     fn on_end(&self,result:GameResult)->SC2Result<()>{
-        println!("SKYLYN_MATCH_END result={result:?} sdk_returned_calls={} observed_order_or_world={} unresolved={} accepted_unresolved={}",self.calls,self.observed,self.runtime.as_ref().map_or(0,|r|r.pending().len()),self.runtime.as_ref().map_or(0,|r|r.accepted_count()));
+        println!("SKYLYN_MATCH_END result={result:?} sdk_returned_calls={} observed_order_or_world={} unresolved={} accepted_unresolved={} shot_calls={} maneuver_calls={} skill_calls={} focus_preferences={} skill_conflicts={}",self.calls,self.observed,self.runtime.as_ref().map_or(0,|r|r.pending().len()),self.runtime.as_ref().map_or(0,|r|r.accepted_count()),self.tactical_total[0],self.tactical_total[1],self.tactical_total[2],self.tactical_total[3],self.tactical_total[4]);
         Ok(())
     }
 }
 fn main()->SC2Result<()>{
     let args:Vec<_>=std::env::args().skip(1).collect();
-    if args.len()==1&&args[0]=="--version"{println!("skylyn-sc2 beta-1.0-rc4");return Ok(());}
+    if args.len()==1&&args[0]=="--version"{println!("skylyn-sc2 beta-1.0-rc9");return Ok(());}
     if args.is_empty()||args.len()>2 {eprintln!("Usage: protoss-match <installed-map> [veryeasy|easy|medium|mediumhard|hard|harder|veryhard]");std::process::exit(2);}
     let difficulty=match args.get(1).map(String::as_str).unwrap_or("medium"){
         "veryeasy"=>Difficulty::VeryEasy,"easy"=>Difficulty::Easy,"medium"=>Difficulty::Medium,
         "hard"=>Difficulty::Hard,"mediumhard"=>Difficulty::MediumHard,"harder"=>Difficulty::Harder,"veryhard"=>Difficulty::VeryHard,
         _=>{eprintln!("Unknown difficulty");std::process::exit(2);}
     };
-    println!("SKYLYN_MATCH_CONFIG version=beta-1.0-rc4 race=Protoss opponent=Protoss difficulty={difficulty:?} map={}",args[0]);
+    println!("SKYLYN_MATCH_CONFIG version=beta-1.0-rc9 race=Protoss opponent=Protoss difficulty={difficulty:?} map={}",args[0]);
     run_vs_computer(&mut ProtossMatch::default(),Computer::new(Race::Protoss,difficulty,None),&args[0],LaunchOptions::default())
 }

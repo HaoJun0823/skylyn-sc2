@@ -1,0 +1,22 @@
+UNCHANGED MANIFESTO.md
+UNCHANGED ARCHITECTURE.md
+UNCHANGED CONTRACTS.md
+UNCHANGED INVARIANTS.md
+UNCHANGED CONFORMANCE.md
+UNCHANGED RESEARCH.md
+UNCHANGED docs/spec-hashes.json
+UNCHANGED docs/PROJECTS.md
+UNCHANGED docs/DECISIONS.md
+UNCHANGED docs/CN_COMPAT_PATCH.md
+UNCHANGED tools/vendor_patch_unknown_ids.py
+UNCHANGED tools/vendor_patch.py
+UNCHANGED vendor files 96
+LEXICAL DELIMITERS src/match_ai.rs
+LEXICAL DELIMITERS src/match_strategy.rs
+LEXICAL DELIMITERS src/match_economy.rs
+LEXICAL DELIMITERS src/match_micro.rs
+LEXICAL DELIMITERS src/match_special.rs
+LEXICAL DELIMITERS host-probe/src/bin/protoss-match.rs
+LEXICAL DELIMITERS tests/match_ai.rs
+Rust unified match #[test] annotations: 53
+Lexical and byte checks only; not Rust compilation or gameplay validation.

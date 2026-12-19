@@ -63,8 +63,9 @@ pub enum Skill { Chrono, Blink, ShadowStride, Charge, GuardianShield, ForceField
     TimeWarp, MassRecall, BatteryRecharge, BatteryOvercharge, PrismLoad, PrismUnload, CancelShade }
 #[derive(Clone,Debug,Default)]
 pub struct Details {
-    pub flying:bool, pub powered:bool, pub health:Option<f32>, pub energy:Option<u32>, pub weapon_ready:bool,
-    pub in_range:BTreeSet<Tag>, pub threats:BTreeSet<Tag>, pub skills:BTreeSet<Skill>,
+    pub flying:bool, pub powered:bool, pub ground_range:f32,pub air_range:f32,pub health:Option<f32>, pub energy:Option<u32>, pub weapon_ready:bool, pub cooldown_left:Option<f32>,pub movement_speed:Option<f32>,
+    // Native sampled local straight segments; None means unavailable, Some(empty) means no sample passed.
+    pub local_steps:Option<Vec<Pos>>,pub in_range:BTreeSet<Tag>, pub threats:BTreeSet<Tag>, pub skills:BTreeSet<Skill>,
     pub chrono:bool,pub guardian:bool,pub alignment:bool,pub oracle_beam:bool,pub stationary_mode:bool,
     pub battery_overcharged:bool,
     // Only host-observed passengers count as carried units; no inferred deaths.
@@ -74,7 +75,7 @@ impl Details {
     pub fn cargo_free(&self)->u32 {self.cargo_max.zip(self.cargo_taken).map_or(0,|(max,taken)|max.saturating_sub(taken))}
 }
 #[derive(Clone,Copy,Debug,Default)]
-pub struct EnemyDetails { pub flying:bool,pub armed:bool,pub energy:Option<u32>,pub hits:Option<u32>,pub revealed:bool }
+pub struct EnemyDetails { pub kind:Option<Kind>,pub ready:Option<bool>,pub attributes:u16,pub armored:bool,pub light:bool,pub ground_range:f32,pub air_range:f32,pub flying:bool,pub armed:bool,pub energy:Option<u32>,pub hits:Option<u32>,pub revealed:bool }
 
 #[derive(Clone, Debug)]
 pub struct Own {
@@ -85,10 +86,11 @@ pub struct Own {
 #[derive(Clone, Copy, Debug)]
 pub struct Enemy { pub pos: Pos, pub structure: bool, pub worker: bool, pub detail:EnemyDetails }
 #[derive(Clone, Copy, Debug)]
-pub struct Resource { pub pos: Pos, pub gas: bool, pub ideal: u32, pub assigned: u32 }
+pub struct Resource { pub pos: Pos, pub gas: bool, pub ideal: u32, pub assigned: u32,pub remaining:Option<u32> }
 #[derive(Clone, Debug)]
 pub struct World {
-    pub frame: u64, pub bank: Cost, pub supply_cap:u32, pub army_supply:u32,
+    pub frame: u64, pub terrain:std::sync::Arc<crate::match_geography::Atlas>,pub site_surveys:Vec<crate::match_intel::SiteSurvey>,
+    pub combat:std::sync::Arc<crate::match_composition::Catalog>,pub economy:crate::match_economy::EconomyObservation,pub bank: Cost, pub supply_cap:u32, pub army_supply:u32,
     pub home: Pos, pub own: BTreeMap<Tag,Own>, pub enemies: BTreeMap<Tag,Enemy>,
     pub resources: BTreeMap<Tag,Resource>, pub upgrades: BTreeSet<Upgrade>,
     // Known legal map candidates, never asserted to be present enemy units.
@@ -137,8 +139,10 @@ impl World {
         self.own.values().flat_map(|a|a.detail.cargo.iter()).filter(|(t,_)|!self.own.contains_key(*t)).map(|(_,k)|k.force_weight()).sum::<u32>()
     }
     pub fn visible_force(&self)->u32{
-        self.enemies.values().filter(|e|e.detail.armed&&!e.structure)
-            .map(|e|e.detail.hits.map_or(2,|hp|(hp.saturating_add(79)/80).clamp(1,6))).sum()
+        self.enemies.values().filter(|e|!e.structure&&!e.worker)
+            .map(|e|e.detail.kind.filter(|k|k.army()).map_or_else(
+                ||if e.detail.armed{e.detail.hits.map_or(2,|hp|(hp.saturating_add(79)/80).clamp(1,6))}else{0},
+                |k|k.force_weight())).sum()
     }
     pub fn mineral_base(&self,p:Pos)->Option<Tag> {self.own.iter().filter(|(_,a)|a.kind==Kind::Nexus&&a.ready&&a.pos.dist(p)<15.0)
         .min_by(|(_,a),(_,b)|a.pos.dist(p).total_cmp(&b.pos.dist(p))).map(|(&t,_)|t)}
@@ -157,14 +161,17 @@ pub enum Goal { Guard(Pos), Defend(Pos), Scout(Pos), Harass(Pos), Attack(Pos), R
 pub struct Plan { pub based_on:u64, pub demands:Vec<Demand>, pub army:Goal, pub scout:Option<Pos>,
     pub defense:Option<Pos>,pub defense_quota:u32,pub harass:Option<Pos>,pub expansion:Option<Pos>,
     pub save:BTreeSet<Job>,pub phase:Phase,pub objective:ObjectiveEvidence,
-    pub force:u32,pub visible_force:u32,pub air_pressure:u32,pub dry_confirmed:u32,pub productive_target:u32 }
+    pub force:u32,pub visible_force:u32,pub air_pressure:u32,pub dry_confirmed:u32,pub productive_target:u32,
+    pub economy:crate::match_economy::EconomyPolicy,pub econ_facts:crate::match_economy::EconomyFacts,pub enemy_profile:crate::match_economy::EnemyProfile,
+    pub priority:BTreeMap<Job,u8>,pub composition:crate::match_composition::Portfolio,
+    pub roster_delta:crate::match_tactics::RosterDelta,pub combat_recovery:bool,pub economy_recovery:bool,pub field_engaged:u32,pub field_isolated:u32,pub intel:crate::match_intel::IntelPlan,pub campaign:crate::match_campaign::CampaignPlan }
 #[derive(Clone,Copy,Debug,Default,PartialEq,Eq)]
 pub enum ObjectiveEvidence { #[default] None, VisibleStructure, RememberedStructure, VisibleContact, MapStart, MapExpansion, MapSweep }
 #[derive(Clone,Copy,Debug,Default,PartialEq,Eq)]
 pub enum Phase { #[default] Opening, Stabilize, Expand, Pressure, Assault, Recover, Sweep }
 impl Plan {
     pub fn basic(frame:u64,home:Pos,demands:Vec<Demand>)->Self {
-        Self {based_on:frame,demands,army:Goal::Guard(home),scout:None,defense:None,defense_quota:0,harass:None,expansion:None,save:BTreeSet::new(),phase:Phase::Opening,objective:ObjectiveEvidence::None,force:0,visible_force:0,air_pressure:0,dry_confirmed:0,productive_target:0}
+        Self {based_on:frame,demands,army:Goal::Guard(home),scout:None,defense:None,defense_quota:0,harass:None,expansion:None,save:BTreeSet::new(),phase:Phase::Opening,objective:ObjectiveEvidence::None,force:0,visible_force:0,air_pressure:0,dry_confirmed:0,productive_target:0,economy:Default::default(),econ_facts:Default::default(),enemy_profile:Default::default(),priority:BTreeMap::new(),composition:Default::default(),roster_delta:Default::default(),combat_recovery:false,economy_recovery:false,field_engaged:0,field_isolated:0,intel:Default::default(),campaign:Default::default()}
     }
 }
 
@@ -199,6 +206,10 @@ pub struct Commitment {pub id:u64,pub job:Job,pub desired:u32,pub observed:u32,p
 pub enum OrderProgress { QueueObserved, UpgradeObserved, OrderEndedUnconfirmed, ActorUnavailable, TrackingExpired }
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 pub enum ReleaseReason { Reassigned, MacroClaim, Carried, Unavailable, NoRole }
+#[derive(Clone,Copy,Debug,PartialEq,Eq)]
+pub enum ExpansionState { Scout, VisibleCandidate, AwaitingEvidence, Observed, Ready, Staffed, Paused, Released }
+#[derive(Clone,Copy,Debug,PartialEq)]
+pub struct ExpansionProject {pub id:u64,pub site:Pos,pub nexus:Option<Tag>,pub state:ExpansionState,pub since:u64}
 #[derive(Clone,Copy,Debug,PartialEq)]
 pub struct Cohesion {pub anchor:Pos,pub main:u32,pub near:u32,pub quorum:u32,pub assembling:bool}
 #[derive(Clone,Debug)]
@@ -207,8 +218,8 @@ struct AcceptedOrder {task:u64,commitment:u64,offer:Offer,frame:u64}
 pub struct Report { pub frame:u64, pub issued:Vec<(Intent,bool)>, pub settled:Vec<(u64,Job,State)>, pub blocked:Vec<Job>,
     pub commitments:Vec<Commitment>,pub order_progress:Vec<(u64,u64,Job,OrderProgress)>,
     pub releases:Vec<(Tag,u64,ReleaseReason)>,pub macro_links:Vec<(u64,u64)>,
-    pub cohesion:Option<Cohesion>,
-    pub assignments:Vec<(Tag,u64,Goal)>,pub skill_evidence:Vec<(Tag,Skill,SkillEvidence)>,pub savings:Vec<Job> }
+    pub cohesion:Option<Cohesion>,pub expansion_events:Vec<ExpansionProject>,
+    pub assignments:Vec<(Tag,u64,Goal)>,pub skill_evidence:Vec<(Tag,Skill,SkillEvidence)>,pub savings:Vec<Job>,pub gas_transfers:u32,pub mineral_transfers:u32,pub macro_bank_after:Cost,pub area_conflicts:u32,pub tactics:crate::match_tactics::TacticalStats,pub delegation:crate::match_campaign::Delegation }
 #[derive(Clone,Copy,Debug,PartialEq,Eq)]
 pub enum SkillEvidence { OrderObserved, StateChanged, Unconfirmed, ActorUnavailable }
 #[derive(Clone,Debug)]
@@ -231,11 +242,11 @@ impl SkillAttempt {
 /// Pending reservations persist across frames until observation, timeout or loss.
 pub struct Match {
     _authority:Authority, director:Director, last:Option<u64>, next:u64,
-    commitments:BTreeMap<Job,Commitment>, accepted:BTreeMap<u64,AcceptedOrder>, cohort_anchor:Option<Pos>,
-    pending:BTreeMap<u64,Task>, history:VecDeque<Task>, assignments:BTreeMap<Tag,Assignment>, skill_attempts:BTreeMap<Tag,SkillAttempt>, skill_retry:BTreeMap<(Tag,Skill),u64>, special:crate::match_special::SpecialCoordinator,
+    commitments:BTreeMap<Job,Commitment>, accepted:BTreeMap<u64,AcceptedOrder>, cohort_anchor:Option<Pos>, expansion_projects:BTreeMap<u64,ExpansionProject>,
+    spell_claims:crate::match_tactics::SpellBook,brains:BTreeMap<Tag,crate::match_micro::ActorBrain>,transfer_frames:VecDeque<u64>, demand_age:BTreeMap<Job,u64>,pending:BTreeMap<u64,Task>, history:VecDeque<Task>, assignments:BTreeMap<Tag,Assignment>, skill_attempts:BTreeMap<Tag,SkillAttempt>, skill_retry:BTreeMap<(Tag,Skill),u64>, special:crate::match_special::SpecialCoordinator,
 }
 impl Match {
-    pub fn new(authority:Authority)->Self { Self{_authority:authority,director:Director::default(),last:None,next:1,commitments:BTreeMap::new(),accepted:BTreeMap::new(),cohort_anchor:None,pending:BTreeMap::new(),history:VecDeque::new(),assignments:BTreeMap::new(),skill_attempts:BTreeMap::new(),skill_retry:BTreeMap::new(),special:crate::match_special::SpecialCoordinator::default()} }
+    pub fn new(authority:Authority)->Self { Self{_authority:authority,director:Director::default(),last:None,next:1,commitments:BTreeMap::new(),accepted:BTreeMap::new(),cohort_anchor:None,expansion_projects:BTreeMap::new(),spell_claims:Default::default(),brains:BTreeMap::new(),transfer_frames:VecDeque::new(),demand_age:BTreeMap::new(),pending:BTreeMap::new(),history:VecDeque::new(),assignments:BTreeMap::new(),skill_attempts:BTreeMap::new(),skill_retry:BTreeMap::new(),special:crate::match_special::SpecialCoordinator::default()} }
     fn id(&mut self)->u64 { let n=self.next; self.next=self.next.checked_add(1).expect("task IDs exhausted"); n }
     pub fn commitments(&self)->&BTreeMap<Job,Commitment>{&self.commitments}
     pub fn accepted_count(&self)->usize{self.accepted.len()}
@@ -277,6 +288,39 @@ impl Match {
         }
         for (id,event) in done{if let Some(t)=self.accepted.remove(&id){r.order_progress.push((t.task,t.commitment,t.offer.job,event));}}
     }
+    /// Project identity is for lifecycle evidence only. It is not a
+    /// second budget or an Actor lease; macro commitments own spending.
+    fn reconcile_expansion(&mut self,w:&World,p:&Plan,r:&mut Report){
+        let previous=std::mem::take(&mut self.expansion_projects);
+        for (id,old) in previous{
+            let observed=w.own.iter().find(|(&tag,a)|a.kind==Kind::Nexus&&a.pos.dist(old.site)<3.0&&old.nexus.map_or(true,|known|known==tag));
+            let pending=self.pending.values().any(|t|t.offer.job==Job::Build(Kind::Nexus)&&t.offer.site.map_or(false,|q|q.dist(old.site)<3.0));
+            let replaced=p.expansion.map_or(false,|x|x.dist(old.site)>=3.0);
+            let mut next=old;
+            if let Some((&tag,nexus))=observed{
+                next.nexus=Some(tag);
+                next.state=if !nexus.ready{ExpansionState::Observed}
+                    else if nexus.assigned>0&&w.resources.values().any(|m|!m.gas&&w.mineral_base(m.pos)==Some(tag)){ExpansionState::Staffed}
+                    else{ExpansionState::Ready};
+            }else if old.nexus.is_some()||replaced&&!pending{next.state=ExpansionState::Released;}
+            else if pending{next.state=ExpansionState::AwaitingEvidence;}
+            else if p.expansion.is_none(){
+                next.state=if old.state==ExpansionState::Paused&&w.frame.saturating_sub(old.since)>=2240{ExpansionState::Released}else{ExpansionState::Paused};
+            }
+            else{next.state=if w.visible_point(old.site){ExpansionState::VisibleCandidate}else{ExpansionState::Scout};}
+            if next.state!=old.state{next.since=w.frame;}
+            if next!=old{r.expansion_events.push(next);}
+            if !matches!(next.state,ExpansionState::Staffed|ExpansionState::Released){self.expansion_projects.insert(id,next);}
+        }
+        if let Some(site)=p.expansion.filter(|site|!w.own.values().any(|a|a.kind==Kind::Nexus&&a.pos.dist(*site)<3.0)){
+            if !self.expansion_projects.values().any(|x|x.site.dist(site)<3.0){
+                let pending=self.pending.values().any(|t|t.offer.job==Job::Build(Kind::Nexus)&&t.offer.site.map_or(false,|q|q.dist(site)<3.0));
+                let state=if pending{ExpansionState::AwaitingEvidence}else if w.visible_point(site){ExpansionState::VisibleCandidate}else{ExpansionState::Scout};
+                let project=ExpansionProject{id:self.id(),site,nexus:None,state,since:w.frame};
+                r.expansion_events.push(project);self.expansion_projects.insert(project.id,project);
+            }
+        }
+    }
     pub fn pending(&self)->&BTreeMap<u64,Task> { &self.pending }
     pub fn history(&self)->&VecDeque<Task> { &self.history }
     pub fn busy_actors(&self)->BTreeSet<Tag> {
@@ -284,7 +328,7 @@ impl Match {
             if t.offer.job==Job::MergeArchon {if let Target::Unit(partner)=t.offer.target{out.insert(partner);}}}out
     }
     pub fn macro_busy_actors(&self)->BTreeSet<Tag>{let mut out=self.busy_actors();out.extend(self.special.reserved_for_macro());out}
-    pub fn remembered_sites(&self)->Vec<Pos>{self.director.knowledge.structures().map(|c|c.pos).collect()}
+    pub fn remembered_sites(&self)->Vec<Pos>{self.director.knowledge.structures().map(|c|c.pos).chain(self.director.intel_positions()).collect()}
     pub fn plan(&mut self,w:&World)->Plan { self.director.decide(w) }
     fn record(&mut self,t:Task,r:&mut Report) {
         let mut t=t;t.settled_frame=Some(r.frame);r.settled.push((t.id,t.offer.job,t.state)); self.history.push_back(t);
@@ -388,6 +432,7 @@ impl Match {
         }).count() as u32;
         actual+pending
     }
+    pub fn current_outstanding(&self,j:Job,w:&World)->u32{self.outstanding(j,w)}
     pub fn needs(&self,w:&World,p:&Plan)->Vec<Job> {
         let mut out=Vec::new();
         for d in &p.demands {
@@ -396,15 +441,22 @@ impl Match {
             // Return the entire ordered frontier. L2 reserves scarce dimensions
             // at admission instead of suppressing unrelated L0 offers.
         }
+        if !p.priority.is_empty(){out.sort_by_key(|j|(p.priority.get(j).copied().unwrap_or(u8::MAX),
+            self.demand_age.get(&Self::commitment_key(*j)).copied().unwrap_or(w.frame)));}
         out
     }
     pub fn step(&mut self,w:&World,p:&Plan,offers:&[Offer],sink:&mut impl Sink)->Result<Report,&'static str> {
         if !w.valid() {return Err("invalid world");}
         if p.based_on!=w.frame{return Err("stale decision");}
-        if !goal_valid(p.army)||p.scout.iter().chain(p.defense.iter()).chain(p.harass.iter()).chain(p.expansion.iter()).any(|x|!x.valid()){return Err("invalid strategic scope");}
+        if !goal_valid(p.army)||p.scout.iter().chain(p.defense.iter()).chain(p.harass.iter()).chain(p.expansion.iter())
+            .chain(p.intel.approach.target.iter()).chain(p.intel.approach.origin.iter()).chain(p.intel.approach.waypoint.iter()).chain(p.intel.approach.staging.iter()).any(|x|!x.valid())||
+            p.intel.secondary.map_or(false,|(q,n)|!q.valid()||n==0||p.defense_quota.saturating_add(n)>w.ready_army()){return Err("invalid strategic scope");}
         if self.last.map_or(false,|f|w.frame<=f) {return Err("stale world");}
         self.last=Some(w.frame);
         let mut r=Report{frame:w.frame,..Report::default()};
+        self.spell_claims.expire(w.frame);
+        self.brains.retain(|t,_|w.own.contains_key(t)||w.cargo_owner(*t).is_some());
+        let mut fire=crate::match_tactics::FireBook::observed(w);
         self.reconcile(w,&mut r);
         self.sync_commitments(w,p,&mut r);
         let mut used=self.busy_actors();
@@ -412,7 +464,15 @@ impl Match {
         let special_claims=self.special.reserved_for_macro();
         let mut bank=self.pending.values().fold(w.bank,|b,t|b.sub(t.offer.cost));
         let mut issued=0;
-        for job in self.needs(w,p) {
+        let mut needs=self.needs(w,p);
+        let keys:BTreeSet<_>=needs.iter().copied().map(Self::commitment_key).collect();
+        self.demand_age.retain(|j,_|keys.contains(j));
+        for j in keys{self.demand_age.entry(j).or_insert(w.frame);}
+        // L1 fixes priority bands; L2 may only age within an explicitly
+        // delegated band. Plan::basic preserves fixture insertion ordering.
+        if !p.priority.is_empty(){needs.sort_by_key(|j|(p.priority.get(j).copied().unwrap_or(u8::MAX),
+            self.demand_age.get(&Self::commitment_key(*j)).copied().unwrap_or(w.frame)));}
+        for job in needs {
             if issued>=4 {break;}
             let demand=p.demands.iter().filter(|d|d.job==job).map(|d|d.desired).max().unwrap_or(0);
             if !w.ready_for(job){continue;}
@@ -446,7 +506,7 @@ impl Match {
                 let mut t=Task{commitment,id,offer,frame:w.frame,state:State::AwaitingEvidence,baseline:w.own.keys().copied().collect(),settled_frame:None};
                 used.insert(offer.actor);if let Some(t)=partner{used.insert(t);}issued+=1;
                 let called=sink.invoke(intent);r.issued.push((intent,called));
-                if called {bank=bank.sub(offer.cost);self.pending.insert(id,t);} else {t.state=State::NoCall;self.record(t,&mut r);}
+                if called {bank=bank.sub(offer.cost);self.pending.insert(id,t);self.demand_age.insert(Self::commitment_key(job),w.frame);} else {t.state=State::NoCall;self.record(t,&mut r);}
                 // Build/warp placements differ only after a new legal observation.
                 if matches!(job,Job::Build(_)|Job::Warp(_)|Job::Research(_)|Job::MergeArchon){break;}
             }
@@ -457,19 +517,25 @@ impl Match {
                 }
             }
         }
+        r.macro_bank_after=bank;
         // Assign disjoint teams, not separate match modes. Preserve membership on
         // close strategic updates to avoid unnecessary task/intent resets.
         let mut roles:BTreeMap<Tag,Goal>=BTreeMap::new();
         if let Some(point)=p.defense {
             let mut candidates:Vec<_>=w.own.iter().filter(|(&tag,a)|!used.contains(&tag)&&a.ready&&a.kind.fighter()).collect();
+            let mut local_mix=BTreeMap::new();
+            for e in w.enemies.values().filter(|e|e.detail.armed&&e.pos.dist(point)<24.0){
+                *local_mix.entry(crate::match_composition::Signature::enemy(e)).or_insert(0u32)+=100;
+            }
             candidates.sort_by(|(lt,l),(rt,r)|{
-                let score=|t:Tag,a:&Own|a.pos.dist(point)-if self.assignments.get(&t).map_or(false,|old|matches!(old.goal,Goal::Defend(q) if q.dist(point)<8.0)){10.0}else{0.0};
+                let score=|t:Tag,a:&Own|a.pos.dist(point)-if self.assignments.get(&t).map_or(false,|old|matches!(old.goal,Goal::Defend(q) if q.dist(point)<8.0)){10.0}else{0.0}
+                    -crate::match_composition::average_matchup(&w.combat,a.kind,&local_mix).map_or(0.0,|v|(v*0.4).min(15.0));
                 score(**lt,l).total_cmp(&score(**rt,r))
             });
             let air=w.enemies.values().filter(|e|e.detail.flying&&e.detail.armed&&e.pos.dist(point)<24.0).count();
             let air_slots=(air*2).min(p.defense_quota as usize);
             let mut assigned=0;
-            for (&tag,a) in candidates.iter().copied().filter(|(_,a)|a.kind.anti_air()).take(air_slots){
+            for (&tag,a) in candidates.iter().copied().filter(|(_,a)|crate::match_composition::weapon_value(&w.combat,a.kind,crate::match_composition::Signature{kind:None,air:true,attributes:0}).map_or(a.kind.anti_air(),|v|v>0.0)).take(air_slots){
                 let _=a;roles.insert(tag,Goal::Defend(point));assigned+=1;
             }
             for (&tag,_) in candidates{
@@ -477,11 +543,37 @@ impl Match {
                 if !roles.contains_key(&tag){roles.insert(tag,Goal::Defend(point));assigned+=1;}
             }
         }
+        if let Some((point,quota))=p.intel.secondary{
+            // Secondary base defense uses the same exclusive assignment map,
+            // not a second controller or independently counted fighters.
+            let mut mix=BTreeMap::new();
+            for e in w.enemies.values().filter(|e|e.detail.armed&&e.pos.dist(point)<24.0){
+                *mix.entry(crate::match_composition::Signature::enemy(e)).or_insert(0u32)+=100;
+            }
+            let mut candidates:Vec<_>=w.own.iter().filter(|(&t,a)|!used.contains(&t)&&!roles.contains_key(&t)&&a.ready&&a.kind.fighter()).collect();
+            candidates.sort_by(|(lt,l),(rt,r)|{
+                let score=|t:Tag,u:&Own|u.pos.dist(point)-
+                    crate::match_composition::average_matchup(&w.combat,u.kind,&mix).map_or(0.0,|v|(v*0.4).min(15.0))-
+                    if self.assignments.get(&t).map_or(false,|a|matches!(a.goal,Goal::Defend(q) if q.dist(point)<8.0)){10.0}else{0.0};
+                score(**lt,l).total_cmp(&score(**rt,r))
+            });
+            let air=w.enemies.values().filter(|e|e.detail.armed&&e.detail.flying&&e.pos.dist(point)<24.0).count();
+            let air_slots=(air*2).min(quota as usize);
+            let mut assigned=0usize;
+            for (&tag,a) in candidates.iter().copied().filter(|(_,a)|crate::match_composition::weapon_value(&w.combat,a.kind,crate::match_composition::Signature{kind:None,air:true,attributes:0}).map_or(a.kind.anti_air(),|v|v>0.0)).take(air_slots){
+                let _=a;roles.insert(tag,Goal::Defend(point));assigned+=1;
+            }
+            for (&tag,_) in candidates{
+                if assigned>=quota as usize{break;}
+                if !roles.contains_key(&tag){roles.insert(tag,Goal::Defend(point));assigned+=1;}
+            }
+        }
         if let Some(point)=p.scout {
             let expansion_scout=p.expansion.map_or(false,|q|q.dist(point)<4.0);
+            let air_scout=p.intel.scout.air_required&&p.intel.scout.point.map_or(false,|q|q.dist(point)<1.0);
             let mut candidates:Vec<_>=w.own.iter().filter(|(&tag,a)|!used.contains(&tag)&&!roles.contains_key(&tag)&&a.ready&&
-                (a.kind==Kind::Observer||a.kind==Kind::Zealot||(a.kind==Kind::Probe&&(expansion_scout||w.ready_army()==0)&&
-                    matches!(a.order,Order::Idle|Order::Gather(_)|Order::Return|Order::Move(_))))).collect();
+                (a.kind==Kind::Observer||!air_scout&&(a.kind==Kind::Zealot||(a.kind==Kind::Probe&&(expansion_scout||w.ready_army()==0)&&
+                    matches!(a.order,Order::Idle|Order::Gather(_)|Order::Return|Order::Move(_)))))).collect();
             candidates.sort_by(|(lt,l),(rt,r)|{
                 let score=|t:Tag,a:&Own| a.pos.dist(point)+match a.kind{Kind::Observer=>0.0,Kind::Zealot=>35.0,_=>if expansion_scout{10.0}else{60.0}}
                     -if self.assignments.get(&t).map_or(false,|old|matches!(old.goal,Goal::Scout(q) if q.dist(point)<8.0)){25.0}else{0.0};
@@ -489,9 +581,10 @@ impl Match {
             });
             if let Some((&tag,_))=candidates.first().copied(){roles.insert(tag,Goal::Scout(point));}
         }
-        if let Some(point)=p.harass {
+        if let Some(point)=p.harass.filter(|_|!p.campaign.local_threat||w.ready_army().saturating_sub(p.campaign.defensive_fighters)>=8) {
             let mut candidates:Vec<_>=w.own.iter().filter(|(&tag,a)|!used.contains(&tag)&&!roles.contains_key(&tag)&&a.ready&&
-                matches!(a.kind,Kind::Oracle|Kind::DarkTemplar|Kind::Adept|Kind::Phoenix)).collect();
+                matches!(a.kind,Kind::Oracle|Kind::DarkTemplar|Kind::Adept|Kind::Phoenix)&&
+                if a.detail.flying{p.campaign.raid_air<50}else{p.campaign.raid_ground<50}).collect();
             candidates.sort_by(|(lt,l),(rt,r)|{
                 let score=|t:Tag,a:&Own|a.pos.dist(point)-if self.assignments.get(&t).map_or(false,|old|matches!(old.goal,Goal::Harass(q) if q.dist(point)<8.0)){15.0}else{0.0};
                 score(**lt,l).total_cmp(&score(**rt,r))
@@ -524,6 +617,21 @@ impl Match {
                 r.cohesion=Some(Cohesion{anchor,main:main.len() as u32,near:nearby as u32,quorum:quorum as u32,assembling});
                 for (&tag,u) in main {
                     if assembling||u.pos.dist(anchor)>18.0{roles.insert(tag,Goal::Rally(anchor));}
+                    else if p.intel.approach.target.map_or(false,|q|q.dist(objective)<1.0){
+                        use crate::match_geography::RouteStatus;
+                        let route=p.intel.approach;
+                        if route.origin.map_or(false,|q|q.dist(anchor)>=18.0){
+                            // Route was evaluated for another front. Rally the
+                            // actual cohort, then feed its tags back to L1.
+                            roles.insert(tag,Goal::Rally(anchor));
+                        }else if route.hold||route.status==RouteStatus::Disconnected&&!u.detail.flying{
+                            roles.insert(tag,Goal::Rally(route.staging.filter(|q|q.dist(anchor)<18.0).unwrap_or(anchor)));
+                        }else if route.status==RouteStatus::Ground&&!u.detail.flying{
+                            if let Some(q)=route.waypoint.filter(|q|q.dist(objective)>3.0&&q.dist(anchor)<24.0){
+                                roles.insert(tag,if u.pos.dist(q)>2.5{Goal::Attack(q)}else{Goal::Rally(q)});
+                            }
+                        }
+                    }
                 }
                 // Supporting casters use the same front's rally scope (spells
                 // remain enabled); transports/detectors do not run to an
@@ -561,8 +669,16 @@ impl Match {
         // per-frame commitments to avoid sending every worker to one patch.
         for (&t,a) in &w.own {if a.kind==Kind::Nexus&&a.ready{let n=loads.entry(t).or_default();*n=(*n).max(a.assigned);}}
         let mut transfers=0;
+        while self.transfer_frames.front().map_or(false,|f|w.frame.saturating_sub(*f)>=112){self.transfer_frames.pop_front();}
+        // Count native occupancy and already observed orders conservatively.
+        let mut tracked_gas=BTreeMap::<Tag,u32>::new();
+        for &t in previous_targets.values(){if w.resources.get(&t).map_or(false,|res|res.gas){*tracked_gas.entry(t).or_default()+=1;}}
+        for (t,n) in tracked_gas{let c=gas_assign.entry(t).or_default();*c=(*c).max(n);}
+        let gas_limit=p.economy.gas_workers.unwrap_or(u32::MAX);
+        let mut total_gas=gas_assign.values().copied().sum::<u32>();
         let mut local_claims:BTreeSet<Tag>=self.assignments.keys().copied().filter(|tag|
             self.skill_attempts.contains_key(tag)&&w.own.get(tag).map_or(false,|a|matches!(a.order,Order::Casting(_)))).collect();
+        let mut main_feedback=BTreeSet::new();let mut scout_feedback=Vec::new();
         for (&tag,a) in &w.own {
             if used.contains(&tag)||!a.ready||matches!(a.order,Order::Macro(Job::MergeArchon|Job::MorphGate|Job::RearmCarrier,_)){continue;}
             let emergency_retreat=if a.kind==Kind::Probe && matches!(a.order,Order::Idle|Order::Gather(_)|Order::Return|Order::Move(_)){
@@ -577,7 +693,7 @@ impl Match {
                 else {
                     let current=previous_targets.get(&tag).copied().filter(|t|w.resources.contains_key(t));
                     let current_gas=current.map_or(false,|t|w.resources[&t].gas);
-                    let gas=w.resources.iter().filter(|(&t,res)|res.gas&&resource_base.contains_key(&t)&&
+                    let gas=w.resources.iter().filter(|(&t,res)|res.gas&&total_gas<gas_limit&&resource_base.contains_key(&t)&&
                         gas_assign.get(&t).copied().unwrap_or(0)<res.ideal&&a.pos.dist(res.pos)<25.0&&safe_resources.contains(&t))
                         .min_by(|(_,x),(_,y)|a.pos.dist(x.pos).total_cmp(&a.pos.dist(y.pos))).map(|(&t,_)|t);
                     let mineral=w.resources.iter().filter(|(&t,res)|!res.gas&&resource_base.contains_key(&t)&&safe_resources.contains(&t))
@@ -603,20 +719,34 @@ impl Match {
                                 score(**tx,x).total_cmp(&score(**ty,y))
                             }).map(|(&t,_)|t)
                     }else{None};
-                    let can_transfer=transfers<2 && !matches!(a.order,Order::Return) &&
+                    let can_transfer=transfers<2 && self.transfer_frames.len()<4 && !matches!(a.order,Order::Return) &&
                         self.assignments.get(&tag).and_then(|x|x.last).map_or(true,|(f,_)|w.frame.saturating_sub(f)>112);
-                    let chosen=if current_gas && current.map_or(false,|t|safe_resources.contains(&t)){current}
+                    let safe_mineral=if current_gas&&total_gas>gas_limit&&can_transfer{w.resources.iter().filter(|(&t,res)|!res.gas&&safe_resources.contains(&t)&&minerals.get(&t).copied().unwrap_or(0)<res.ideal&&
+                        resource_base.get(&t).map_or(false,|b|loads.get(b).copied().unwrap_or(0)<mineral_capacity.get(b).copied().unwrap_or(0)))
+                        .min_by(|(tx,x),(ty,y)|{
+                            let score=|t:Tag,r:&Resource|a.pos.dist(r.pos)+12.0*minerals.get(&t).copied().unwrap_or(0) as f32;
+                            score(**tx,x).total_cmp(&score(**ty,y))
+                        }).map(|(&t,_)|t)}else{None};
+                    // Do not pull a gas worker without a genuinely available safe
+                    // mineral slot or while the worker is returning cargo.
+                    let chosen=if matches!(a.order,Order::Return)&&current.is_some(){current}
+                    else if current_gas && current.map_or(false,|t|safe_resources.contains(&t)){
+                        if total_gas>gas_limit&&can_transfer&&safe_mineral.is_some(){safe_mineral}else{current}
+                    }
                         else if let Some(t)=gas.filter(|_|can_transfer||current.is_none()){Some(t)}
                         else if overloaded&&can_transfer {resettle.or(current.filter(|t|safe_resources.contains(t))).or(mineral)}
                         else {current.filter(|t|safe_resources.contains(t)).or(mineral)};
                     if let Some(t)=chosen {
                         if chosen!=current{
-                            if current.is_some(){transfers+=1;}
+                            if current.is_some(){
+                                transfers+=1;self.transfer_frames.push_back(w.frame);
+                                if w.resources[&t].gas{r.gas_transfers+=1;}else{r.mineral_transfers+=1;}
+                            }
                             if let Some(old)=current{
-                                if w.resources[&old].gas {if let Some(x)=gas_assign.get_mut(&old){*x=x.saturating_sub(1);}}
+                                if w.resources[&old].gas {total_gas=total_gas.saturating_sub(1);if let Some(x)=gas_assign.get_mut(&old){*x=x.saturating_sub(1);}}
                                 else {if let Some(x)=minerals.get_mut(&old){*x=x.saturating_sub(1);}if let Some(base)=resource_base.get(&old){if let Some(x)=loads.get_mut(base){*x=x.saturating_sub(1);}}}
                             }
-                            if w.resources[&t].gas{*gas_assign.entry(t).or_default()+=1;}
+                            if w.resources[&t].gas{total_gas=total_gas.saturating_add(1);*gas_assign.entry(t).or_default()+=1;}
                             else{*minerals.entry(t).or_default()+=1;if let Some(&b)=resource_base.get(&t){*loads.entry(b).or_default()+=1;}}
                         }Goal::Mine(t)
                     }else{Goal::Guard(w.home)}
@@ -626,6 +756,9 @@ impl Match {
                 else{p.army}
             } else if matches!(a.kind,Kind::Nexus|Kind::PhotonCannon|Kind::ShieldBattery) {Goal::Support(a.pos)}
             else{continue;};
+            r.delegation.note(a,goal);
+            if a.kind.fighter()&&matches!(p.army,Goal::Attack(_))&&matches!(goal,Goal::Attack(_)|Goal::Rally(_)){main_feedback.insert(tag);}
+            if let Goal::Scout(q)=goal{scout_feedback.push((tag,q));}
             local_claims.insert(tag);
             if self.assignments.get(&tag).map_or(true,|x|!same_goal(x.goal,goal)){
                 self.release(tag,ReleaseReason::Reassigned,&mut r);
@@ -639,21 +772,58 @@ impl Match {
             let mut local=a.clone();
             local.detail.skills.retain(|skill|!self.skill_retry.contains_key(&(tag,*skill))
                 && !self.skill_attempts.contains_key(&tag));
-            if let Some(action)=crate::match_micro::local_intent(w,tag,&local,goal){
+            let assessed=a.kind.army()&&!a.kind.temporary();
+            let facts=if assessed{crate::match_tactics::local(w,tag,a)}else{Default::default()};
+            let brain=self.brains.entry(tag).or_default();
+            let mut decision=brain.decide(w,tag,&local,goal,&fire,facts);
+            // Reject conflicting skill methods only; L3 chooses its own next
+            // proposal using the remaining local methods. Bounded retries.
+            for _ in 0..5{
+                let Some(Action::Skill(s,t))=decision.action else{break;};
+                if !self.spell_claims.conflicts(s,t,a.pos){break;}
+                r.tactics.skill_conflicts+=1;
+                if matches!(t,Target::Point(_)){r.area_conflicts+=1;}
+                local.detail.skills.remove(&s);
+                decision=brain.decide(w,tag,&local,goal,&fire,facts);
+            }
+            let mut proposal=decision.action;
+            if matches!(proposal,Some(Action::Skill(s,t)) if self.spell_claims.conflicts(s,t,a.pos)){proposal=None;}
+            if assessed{
+                r.tactics.assessed+=1;
+                r.tactics.threatened+=u32::from(facts.direct>0||facts.pressure>0.0);
+                r.tactics.retreating+=u32::from(decision.mode==crate::match_micro::TacticalMode::Withdraw);
+                r.tactics.recovering+=u32::from(decision.mode==crate::match_micro::TacticalMode::Recover);
+                r.tactics.focus_redirects+=u32::from(decision.redirected);
+            }
+            if let Some(action)=proposal{
                 let interval=if matches!(action,Action::Gather(_)){48}else if matches!(action,Action::Skill(..)){48}else{16};
-                if self.assignments[&tag].last.map_or(false,|(f,x)|w.frame.saturating_sub(f)<interval && x==action){continue;}
+                if self.assignments[&tag].last.map_or(false,|(f,x)|w.frame.saturating_sub(f)<interval &&
+                    (x==action||matches!((x,action),(Action::Move(p),Action::Move(q)) if p.dist(q)<1.25))){continue;}
                 if let Action::Skill(skill,t)=action{
                     if self.skill_attempts.contains_key(&tag){continue;}
                     let intent=Intent{task,actor:tag,frame:w.frame,action};
                     let called=sink.invoke(intent);r.issued.push((intent,called));
                     self.special.note_call(tag,skill,called,w.frame);
-                    if called{self.skill_attempts.insert(tag,SkillAttempt::new(w,a,skill,t));}
+                    if called{
+                        self.skill_attempts.insert(tag,SkillAttempt::new(w,a,skill,t));
+                        self.spell_claims.note(skill,t,a.pos,w.frame);
+                        fire.forget(tag);
+                        if assessed{r.tactics.skill_calls+=1;}
+                    }
                     else{self.skill_retry.insert((tag,skill),w.frame.saturating_add(112));}
                 }else {
                     // Let an observed in-progress cast settle before replacing it.
                     if matches!(a.order,Order::Casting(_)) && self.skill_attempts.contains_key(&tag){continue;}
                     let intent=Intent{task,actor:tag,frame:w.frame,action};
                     let called=sink.invoke(intent);r.issued.push((intent,called));
+                    if called{
+                        fire.forget(tag);
+                        if let Action::Attack(Target::Unit(t))=action{
+                            fire.note(w,tag,a,t);
+                            if assessed&&a.detail.weapon_ready&&a.detail.cooldown_left.map_or(false,|v|v.is_finite()&&v>=0.0&&v<=f32::EPSILON)&&a.detail.in_range.contains(&t){r.tactics.shot_calls+=1;}
+                        }
+                        if assessed&&matches!(action,Action::Move(_))&&matches!(decision.mode,crate::match_micro::TacticalMode::Maneuver|crate::match_micro::TacticalMode::Withdraw|crate::match_micro::TacticalMode::Recover){r.tactics.maneuver_calls+=1;}
+                    }
                 }
                 self.assignments.get_mut(&tag).unwrap().last=Some((w.frame,action));
             }
@@ -661,6 +831,7 @@ impl Match {
         let inactive:Vec<_>=self.assignments.keys().copied().filter(|t|!local_claims.contains(t)).collect();
         for tag in inactive{self.release(tag,ReleaseReason::NoRole,&mut r);}
         self.sync_commitments(w,p,&mut r);
+        self.reconcile_expansion(w,p,&mut r);
         // Expansion remains a strategic intention even if no local offer could
         // be served. Only rotate after sustained affordable visible deferral.
         if let Some(site)=p.expansion{
@@ -669,6 +840,7 @@ impl Match {
             let served=r.issued.iter().any(|(i,called)|*called&&matches!(i.action,Action::Macro(o) if o.job==Job::Build(Kind::Nexus)));
             self.director.note_expansion(w.frame,site,needed&&affordable&&w.visible_point(site)&&!served);
         }
+        self.director.note_delegation(main_feedback,scout_feedback);
         Ok(r)
     }
 }

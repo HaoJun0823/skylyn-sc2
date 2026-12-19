@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "map": "LadderTest/AutomatonLE",
+    "difficulty": "medium",
+    "repeat": 1,
+    "status": "Scheduled"
+  },
+  {
+    "id": 2,
+    "map": "LadderTest/AutomatonLE",
+    "difficulty": "harder",
+    "repeat": 1,
+    "status": "Scheduled"
+  },
+  {
+    "id": 3,
+    "map": "LadderTest/AutomatonLE",
+    "difficulty": "medium",
+    "repeat": 2,
+    "status": "Scheduled"
+  },
+  {
+    "id": 4,
+    "map": "LadderTest/AutomatonLE",
+    "difficulty": "harder",
+    "repeat": 2,
+    "status": "Scheduled"
+  },
+  {
+    "id": 5,
+    "map": "LadderTest/AutomatonLE",
+    "difficulty": "medium",
+    "repeat": 3,
+    "status": "Scheduled"
+  },
+  {
+    "id": 6,
+    "map": "LadderTest/AutomatonLE",
+    "difficulty": "harder",
+    "repeat": 3,
+    "status": "Scheduled"
+  }
+]

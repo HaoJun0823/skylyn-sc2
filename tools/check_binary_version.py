@@ -9,7 +9,7 @@ Exit 0 = version OK, exit 1 = stale/invalid (prints reason to stdout).
 import subprocess
 import sys
 
-EXPECTED = "skylyn-sc2 beta-1.0-rc4"
+EXPECTED = "skylyn-sc2 beta-1.0-rc9"
 
 
 def main() -> int:

@@ -1,6 +1,6 @@
 @echo off
 setlocal enabledelayedexpansion
-title SkyLyn-SC2 Beta 1.0 RC4 - Quick View
+title SkyLyn-SC2 Beta 1.0 RC9 - Quick View
 
 set "ROOT=%~dp0"
 set "SC2PATH=D:/Battle.net/StarCraft II"
@@ -12,7 +12,7 @@ if not exist "%LOGS%" mkdir "%LOGS%"
 
 echo.
 echo  ============================================================
-echo   SkyLyn-SC2 Beta 1.0 RC4  ^|  Quick View
+echo   SkyLyn-SC2 Beta 1.0 RC9  ^|  Quick View
 echo  ============================================================
 echo.
 echo   NOTE: CN Battle.net SC2 works via ATTACH mode (map_data).
@@ -28,6 +28,7 @@ echo    [4] Other protoss probes (economy/build/defense/military)
 echo    [5] Attach protocol verify (Ping/CreateGame/Join/Step)
 echo.
 echo    [6] Open log folder (runs)
+echo    [7] RC9 full-match Medium / Harder matrix
 echo.
 echo    [8] Rebuild (release)   [9] Chinese instructions (INFO.txt)
 echo    [0] Exit
@@ -41,6 +42,7 @@ if "%CH%"=="3" goto TESTS
 if "%CH%"=="4" goto PROBES
 if "%CH%"=="5" goto VERIFY
 if "%CH%"=="6" goto LOGS
+if "%CH%"=="7" goto MATRIX
 if "%CH%"=="8" goto REBUILD
 if "%CH%"=="9" goto DOCS
 if "%CH%"=="0" goto END
@@ -174,10 +176,42 @@ echo   Latest log path is in: %LOGS%\LAST_LOG.txt
 pause
 goto MENU
 
+:MATRIX
+echo.
+echo  ===== [7] RC9 full-match acceptance matrix =====
+echo  Uses the same built RC9 executable and map for Medium and Harder.
+echo  Keep the external SC2 client ready in attach mode.
+echo  All attempted and unattempted matches are recorded; no automatic retries.
+if not exist "%REL%\protoss-match.exe" (
+  echo   [ERROR] protoss-match.exe not found. Choose [8] to rebuild first.
+  pause
+  goto MENU
+)
+set "PORT="
+set "REPEATS="
+set /p "PORT=  Attach port (default 5000): "
+if "%PORT%"=="" set "PORT=5000"
+set /p "REPEATS=  Repeats per difficulty (default 3): "
+if "%REPEATS%"=="" set "REPEATS=3"
+set "SC2PATH=%SC2PATH%"
+set "SC2_ATTACH_PORT=%PORT%"
+set "SC2_ATTACH_MAP_DATA=1"
+set "SC2_ATTACH_GAP=6"
+python "%ROOT%tools\acceptance_rc9.py" --exe "%REL%\protoss-match.exe" --map "%MAP%" --repeats "%REPEATS%"
+set "MATRIX_EXIT=!ERRORLEVEL!"
+set "SC2_ATTACH_PORT="
+set "SC2_ATTACH_MAP_DATA="
+set "SC2_ATTACH_GAP="
+echo.
+echo   Matrix acceptance exit: !MATRIX_EXIT!
+echo   Review the printed manifest.json path for evidence and all attempts.
+pause
+goto MENU
+
 :REBUILD
 echo.
 echo  ===== [8] Rebuild (release) =====
-echo  Locked core tests + native build + fresh source/binary receipt
+echo  Python tests + locked core tests + native build + fresh receipt
 pushd "%ROOT%"
 python tools\match_preflight.py --build
 if errorlevel 1 goto BUILDFAIL

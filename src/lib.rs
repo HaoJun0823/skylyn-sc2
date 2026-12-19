@@ -111,6 +111,12 @@ impl Runtime {
 
 pub mod match_ai;
 pub mod match_strategy;
+pub mod match_economy;
+pub mod match_composition;
 pub mod match_micro;
+pub mod match_tactics;
+pub mod match_geography;
+pub mod match_campaign;
+pub mod match_intel;
 
 pub mod match_special;

@@ -1,0 +1,73 @@
+{
+  "scope": "RC4 user supplied five attempts only; not RC5 gameplay",
+  "submitted_runs": 5,
+  "groups": {
+    "Medium/beta-1.0-rc4/704df838265e9acaf32f43cbf4300357add6356d839e112653ae385e3043511e": {
+      "submitted_runs": 2,
+      "valid_completed": 0,
+      "wins": 0,
+      "defeats": 0,
+      "ties": 0,
+      "invalid_or_incomplete": 2,
+      "wins_per_submitted_run": 0.0,
+      "win_rate_completed": null
+    },
+    "Medium/beta-1.0-rc4/07b930ba578189135b6b69b16b44e24d424a6dad023c954a5f651555586f6387": {
+      "submitted_runs": 2,
+      "valid_completed": 1,
+      "wins": 1,
+      "defeats": 0,
+      "ties": 0,
+      "invalid_or_incomplete": 1,
+      "wins_per_submitted_run": 0.5,
+      "win_rate_completed": 1.0
+    },
+    "Harder/beta-1.0-rc4/07b930ba578189135b6b69b16b44e24d424a6dad023c954a5f651555586f6387": {
+      "submitted_runs": 1,
+      "valid_completed": 1,
+      "wins": 0,
+      "defeats": 1,
+      "ties": 0,
+      "invalid_or_incomplete": 0,
+      "wins_per_submitted_run": 0.0,
+      "win_rate_completed": 0.0
+    }
+  },
+  "games": [
+    {
+      "file": "match-20261219-102956-772a394e4a46.log",
+      "difficulty": "Medium",
+      "result": "Incomplete",
+      "complete": false,
+      "process_exit": 101
+    },
+    {
+      "file": "match-20261219-103103-8dc466a3af2e.log",
+      "difficulty": "Medium",
+      "result": "Incomplete",
+      "complete": false,
+      "process_exit": 101
+    },
+    {
+      "file": "match-20261219-103516-271a1d72f0b8.log",
+      "difficulty": "Medium",
+      "result": "Incomplete",
+      "complete": false,
+      "process_exit": 3221225786
+    },
+    {
+      "file": "match-20261219-103531-9e41500a4875.log",
+      "difficulty": "Medium",
+      "result": "Victory",
+      "complete": true,
+      "process_exit": 0
+    },
+    {
+      "file": "match-20261219-103725-7469cb5d4ab2.log",
+      "difficulty": "Harder",
+      "result": "Defeat",
+      "complete": true,
+      "process_exit": 0
+    }
+  ]
+}
