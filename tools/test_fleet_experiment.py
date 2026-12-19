@@ -53,17 +53,17 @@ class ExperimentTests(unittest.TestCase):
     def test_wrong_revision_blocks(self):
         r,e=self.run_mock(revision="b"*40);self.assertEqual(r["overall"],"BLOCKED");e.assert_not_called()
     def test_wrong_repo_blocks(self):
-        self.lock.write_text(self.lock.read_text().replace("UltraMachine","Other"))
+        self.lock.write_text(self.lock.read_text(encoding="utf-8").replace("UltraMachine","Other"))
         r,e=self.run_mock();self.assertEqual(r["overall"],"BLOCKED");e.assert_not_called()
     def test_ambiguous_revision_blocks(self):
-        self.lock.write_text(self.lock.read_text()*2)
+        self.lock.write_text(self.lock.read_text(encoding="utf-8")*2)
         r,e=self.run_mock();self.assertEqual(r["overall"],"BLOCKED");e.assert_not_called()
     def test_missing_lock_blocks(self):
         self.lock.unlink()
         r,e=self.run_mock();self.assertEqual(r["overall"],"BLOCKED");e.assert_not_called()
     def test_changed_lock_after_preflight_blocks(self):
         def pre(*a):
-            r=self.preflight(*a);self.lock.write_text(self.lock.read_text()+"# changed\n");return r
+            r=self.preflight(*a);self.lock.write_text(self.lock.read_text(encoding="utf-8")+"# changed\n");return r
         r,e=self.run_mock(pre=pre);self.assertEqual(r["overall"],"BLOCKED");e.assert_not_called()
     def test_source_changed_after_preflight_blocks(self):
         def pre(*a):

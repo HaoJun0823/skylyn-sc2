@@ -46,7 +46,7 @@ class AcceptanceRC9Tests(unittest.TestCase):
             m={"attempts":build_schedule(["A"],1)}
             m["attempts"][0]["status"]="Running";persist(path,m)
             import json
-            saved=json.loads(path.read_text())
+            saved=json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(saved["summary"]["A/medium"]["invalid_or_incomplete"],1)
             self.assertEqual(saved["summary"]["A/harder"]["unattempted"],1)
             self.assertFalse(path.with_suffix(".tmp").exists())

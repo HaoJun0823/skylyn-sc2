@@ -25,7 +25,7 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(all(c["status"] == "BLOCKED" for c in r["checks"].values()))
         self.assertEqual(r["runtime"]["status"], "NOT_RUN")
         self.assertEqual(r["conformance"], "NOT_EVALUATED")
-        self.assertEqual(json.loads((self.out / "report.json").read_text()), r)
+        self.assertEqual(json.loads((self.out / "report.json").read_text(encoding="utf-8")), r)
 
     def test_nonzero_exit_is_fail(self):
         with patch("validate.shutil.which", return_value="fake-cargo"), \
@@ -70,7 +70,7 @@ class ValidationTests(unittest.TestCase):
             "print('evidence marker'); raise SystemExit(3)"], self.root, self.out, 30)
         self.assertEqual(r["status"], "FAIL")
         self.assertEqual(r["exit_code"], 3)
-        self.assertIn("evidence marker", (self.out / r["log"]).read_text())
+        self.assertIn("evidence marker", (self.out / r["log"]).read_text(encoding="utf-8"))
         self.assertEqual(r["sha256"], validate.digest(self.out / r["log"]))
 
     def test_existing_report_directory_is_not_overwritten(self):
