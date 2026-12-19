@@ -69,7 +69,7 @@ if not exist "%REL%\protoss-match.exe" (
   pause
   goto MENU
 )
-"%REL%\protoss-match.exe" --version 2>nul | findstr /x /c:"skylyn-sc2 beta-1.0-rc4" >nul
+python "%ROOT%tools\check_binary_version.py" "%REL%\protoss-match.exe" >nul
 if errorlevel 1 (
   echo   [ERROR] Stale or invalid match binary. Choose [8] to rebuild.
   pause
