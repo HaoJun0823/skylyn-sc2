@@ -1,0 +1,234 @@
+# standard_match process_start=2026-12-19T10:31:03.984347
+SKYLYN_MATCH_PROVENANCE source_sha256=704df838265e9acaf32f43cbf4300357add6356d839e112653ae385e3043511e exe_sha256=482f736f47f029a01f2644c92e6e09e9adb1d840365ae1ee2bc9af44ca878013
+SKYLYN_MATCH_CONFIG version=beta-1.0-rc4 race=Protoss opponent=Protoss difficulty=Medium map=LadderTest/AutomatonLE
+SKYLYN_MATCH_START version=beta-1.0-rc4 scope=FullOwnedParticipant map=机械城 - 天梯版
+SKYLYN_MATCH_COMMITMENT frame=8 id=1 job=Build(Pylon) state=Open desired=1 observed=0 outstanding=0
+SKYLYN_MATCH_COMMITMENT frame=8 id=2 job=Train(Probe) state=Open desired=19 observed=12 outstanding=12
+SKYLYN_MATCH_ASSIGN frame=8 actor=4348968961 task=3 goal=Support(Pos { x: 154.5, y: 114.5 })
+SKYLYN_MATCH_ASSIGN frame=8 actor=4349231105 task=4 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4349493249 task=5 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4349755393 task=6 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4350017537 task=7 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4350279681 task=8 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4350541825 task=9 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4350803969 task=10 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4351066113 task=11 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4351328257 task=12 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4351590401 task=13 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4351852545 task=14 goal=Mine(4320919553)
+SKYLYN_MATCH_ASSIGN frame=8 actor=4352114689 task=15 goal=Mine(4320919553)
+SKYLYN_MATCH_STRATEGY frame=8 objective=None force=0 visible_force=0 air_pressure=0 dry_confirmed=0 productive_target=1 search_points=139 cohort_main=0 cohort_near=0 cohort_quorum=0 assembling=false
+SKYLYN_MATCH_FACT frame=8 workers=12 bases=1 minerals=50 gas=0 cap=15 free=3 army=0 phase=Opening ready=Nexus:1,Probe:12 upgrades= pending=0 blocked=2 savings=1 native_errors=0 callback_us=257 temporary=HallucinatedPhoenix:0,NovaOrb:0,Shade:0 cargo=0 commitments=2 accepted=0 observation_us=106 strategy_us=34 offers_us=6 runtime_us=57
+SKYLYN_MATCH_STATUS frame=8 bank=Cost { minerals: 50, gas: 0, supply: 3 } workers=12 bases=1 army_supply=0 goal=Guard(Pos { x: 154.5, y: 114.5 }) demands=[Demand { job: Build(Pylon), desired: 1 }, Demand { job: Train(Probe), desired: 19 }] pending=0 native_errors_unassociated=0 savings=[Build(Pylon)]
+SKYLYN_MATCH_RELEASE frame=32 actor=4349231105 task=4 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=32 actor=4349231105 task=16 goal=Mine(4322492417)
+SKYLYN_MATCH_RELEASE frame=40 actor=4349493249 task=5 reason=Reassigned
+SKYLYN_MATCH_RELEASE frame=40 actor=4350279681 task=8 reason=Reassigned
+SKYLYN_MATCH_RELEASE frame=40 actor=4350803969 task=10 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=40 actor=4349493249 task=17 goal=Mine(4311482369)
+SKYLYN_MATCH_ASSIGN frame=40 actor=4350279681 task=18 goal=Mine(4302831617)
+SKYLYN_MATCH_ASSIGN frame=40 actor=4350803969 task=19 goal=Mine(4330356737)
+SKYLYN_MATCH_RELEASE frame=48 actor=4350017537 task=7 reason=Reassigned
+SKYLYN_MATCH_RELEASE frame=48 actor=4350541825 task=9 reason=Reassigned
+SKYLYN_MATCH_RELEASE frame=48 actor=4351328257 task=12 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=48 actor=4350017537 task=20 goal=Mine(4306239489)
+SKYLYN_MATCH_ASSIGN frame=48 actor=4350541825 task=21 goal=Mine(4331143169)
+SKYLYN_MATCH_ASSIGN frame=48 actor=4351328257 task=22 goal=Mine(4339007489)
+SKYLYN_MATCH_RELEASE frame=56 actor=4351066113 task=11 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=56 actor=4351066113 task=23 goal=Mine(4322492417)
+SKYLYN_MATCH_RELEASE frame=64 actor=4351590401 task=13 reason=Reassigned
+SKYLYN_MATCH_RELEASE frame=64 actor=4352114689 task=15 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=64 actor=4351590401 task=24 goal=Mine(4311482369)
+SKYLYN_MATCH_ASSIGN frame=64 actor=4352114689 task=25 goal=Mine(4306239489)
+SKYLYN_MATCH_RELEASE frame=88 actor=4352114689 task=25 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=88 actor=4352114689 task=26 goal=Mine(4330356737)
+SKYLYN_MATCH_COMMITMENT frame=192 id=1 job=Build(Pylon) state=Covered desired=1 observed=0 outstanding=1
+SKYLYN_MATCH_LINK frame=192 task=27 commitment=1
+SKYLYN_MATCH_RELEASE frame=192 actor=4350541825 task=21 reason=MacroClaim
+SKYLYN_MATCH_CALL frame=192 intent=Intent { task: 27, actor: 4350541825, frame: 192, action: Macro(Offer { job: Build(Pylon), actor: 4350541825, target: Point(Pos { x: 158.03554, y: 118.03554 }), site: Some(Pos { x: 158.03554, y: 118.03554 }), cost: Cost { minerals: 100, gas: 0, supply: 0 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_STRATEGY frame=200 objective=None force=0 visible_force=0 air_pressure=0 dry_confirmed=0 productive_target=1 search_points=139 cohort_main=0 cohort_near=0 cohort_quorum=0 assembling=false
+SKYLYN_MATCH_FACT frame=200 workers=12 bases=1 minerals=5 gas=0 cap=15 free=3 army=0 phase=Opening ready=Nexus:1,Probe:12 upgrades= pending=1 blocked=1 savings=0 native_errors=0 callback_us=150 temporary=HallucinatedPhoenix:0,NovaOrb:0,Shade:0 cargo=0 commitments=2 accepted=0 observation_us=34 strategy_us=67 offers_us=2 runtime_us=28
+SKYLYN_MATCH_STATUS frame=200 bank=Cost { minerals: 5, gas: 0, supply: 3 } workers=12 bases=1 army_supply=0 goal=Guard(Pos { x: 154.5, y: 114.5 }) demands=[Demand { job: Build(Pylon), desired: 1 }, Demand { job: Train(Probe), desired: 19 }] pending=1 native_errors_unassociated=0 savings=[]
+SKYLYN_MATCH_COMMITMENT frame=224 id=1 job=Build(Pylon) state=Paused desired=1 observed=1 outstanding=1
+SKYLYN_MATCH_ASSIGN frame=224 actor=4350541825 task=28 goal=Mine(4331143169)
+SKYLYN_MATCH_TASK frame=224 id=27 job=Build(Pylon) state=ObservedWorld
+SKYLYN_MATCH_CALL frame=224 intent=Intent { task: 28, actor: 4350541825, frame: 224, action: Gather(4331143169) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_COMMITMENT frame=304 id=2 job=Train(Probe) state=Open desired=19 observed=12 outstanding=13
+SKYLYN_MATCH_LINK frame=304 task=29 commitment=2
+SKYLYN_MATCH_RELEASE frame=304 actor=4348968961 task=3 reason=MacroClaim
+SKYLYN_MATCH_CALL frame=304 intent=Intent { task: 29, actor: 4348968961, frame: 304, action: Macro(Offer { job: Train(Probe), actor: 4348968961, target: None, site: None, cost: Cost { minerals: 50, gas: 0, supply: 1 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_ORDER frame=312 task=29 commitment=2 job=Train(Probe) progress=QueueObserved
+SKYLYN_MATCH_ASSIGN frame=312 actor=4348968961 task=30 goal=Support(Pos { x: 154.5, y: 114.5 })
+SKYLYN_MATCH_TASK frame=312 id=29 job=Train(Probe) state=ObservedOrder
+SKYLYN_MATCH_CALL frame=312 intent=Intent { task: 30, actor: 4348968961, frame: 312, action: Skill(Chrono, Unit(4348968961)) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_SKILL frame=320 actor=4348968961 skill=Chrono evidence=StateChanged
+SKYLYN_MATCH_STRATEGY frame=392 objective=None force=0 visible_force=0 air_pressure=0 dry_confirmed=0 productive_target=1 search_points=139 cohort_main=0 cohort_near=0 cohort_quorum=0 assembling=false
+SKYLYN_MATCH_FACT frame=392 workers=12 bases=1 minerals=35 gas=0 cap=15 free=2 army=0 phase=Opening ready=Nexus:1,Probe:12 upgrades= pending=0 blocked=1 savings=0 native_errors=0 callback_us=123 temporary=HallucinatedPhoenix:0,NovaOrb:0,Shade:0 cargo=0 commitments=2 accepted=1 observation_us=47 strategy_us=16 offers_us=2 runtime_us=31
+SKYLYN_MATCH_STATUS frame=392 bank=Cost { minerals: 35, gas: 0, supply: 2 } workers=12 bases=1 army_supply=0 goal=Guard(Pos { x: 154.5, y: 114.5 }) demands=[Demand { job: Train(Probe), desired: 19 }] pending=0 native_errors_unassociated=0 savings=[]
+SKYLYN_MATCH_COMMITMENT frame=488 id=2 job=Train(Probe) state=Open desired=19 observed=13 outstanding=13
+SKYLYN_MATCH_COMMITMENT frame=488 id=2 job=Train(Probe) state=Open desired=19 observed=13 outstanding=14
+SKYLYN_MATCH_LINK frame=488 task=31 commitment=2
+SKYLYN_MATCH_ORDER frame=488 task=29 commitment=2 job=Train(Probe) progress=OrderEndedUnconfirmed
+SKYLYN_MATCH_RELEASE frame=488 actor=4348968961 task=30 reason=MacroClaim
+SKYLYN_MATCH_RELEASE frame=488 actor=4352114689 task=26 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=488 actor=4352114689 task=32 goal=Scout(Pos { x: 29.5, y: 65.5 })
+SKYLYN_MATCH_ASSIGN frame=488 actor=4356571137 task=33 goal=Mine(4320919553)
+SKYLYN_MATCH_CALL frame=488 intent=Intent { task: 31, actor: 4348968961, frame: 488, action: Macro(Offer { job: Train(Probe), actor: 4348968961, target: None, site: None, cost: Cost { minerals: 50, gas: 0, supply: 1 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_CALL frame=488 intent=Intent { task: 32, actor: 4352114689, frame: 488, action: Move(Pos { x: 29.5, y: 65.5 }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_ORDER frame=496 task=31 commitment=2 job=Train(Probe) progress=QueueObserved
+SKYLYN_MATCH_ASSIGN frame=496 actor=4348968961 task=34 goal=Support(Pos { x: 154.5, y: 114.5 })
+SKYLYN_MATCH_TASK frame=496 id=31 job=Train(Probe) state=ObservedOrder
+SKYLYN_MATCH_RELEASE frame=528 actor=4356571137 task=33 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=528 actor=4356571137 task=35 goal=Mine(4311482369)
+SKYLYN_MATCH_RELEASE frame=544 actor=4356571137 task=35 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=544 actor=4356571137 task=36 goal=Mine(4322492417)
+SKYLYN_MATCH_RELEASE frame=568 actor=4349231105 task=16 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=568 actor=4349231105 task=37 goal=Mine(4330356737)
+SKYLYN_MATCH_STRATEGY frame=584 objective=None force=0 visible_force=0 air_pressure=0 dry_confirmed=0 productive_target=1 search_points=139 cohort_main=0 cohort_near=0 cohort_quorum=0 assembling=false
+SKYLYN_MATCH_FACT frame=584 workers=13 bases=1 minerals=90 gas=0 cap=15 free=1 army=0 phase=Opening ready=Nexus:1,Probe:13 upgrades= pending=0 blocked=0 savings=0 native_errors=0 callback_us=118 temporary=HallucinatedPhoenix:0,NovaOrb:0,Shade:0 cargo=0 commitments=2 accepted=1 observation_us=51 strategy_us=14 offers_us=1 runtime_us=30
+SKYLYN_MATCH_STATUS frame=584 bank=Cost { minerals: 90, gas: 0, supply: 1 } workers=13 bases=1 army_supply=0 goal=Guard(Pos { x: 154.5, y: 114.5 }) demands=[Demand { job: Train(Probe), desired: 19 }] pending=0 native_errors_unassociated=0 savings=[]
+SKYLYN_MATCH_RELEASE frame=616 actor=4350803969 task=19 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=616 actor=4350803969 task=38 goal=Mine(4302831617)
+SKYLYN_MATCH_COMMITMENT frame=624 id=39 job=Build(Gateway) state=Open desired=1 observed=0 outstanding=0
+SKYLYN_MATCH_COMMITMENT frame=672 id=2 job=Train(Probe) state=Open desired=19 observed=14 outstanding=14
+SKYLYN_MATCH_ORDER frame=672 task=31 commitment=2 job=Train(Probe) progress=OrderEndedUnconfirmed
+SKYLYN_MATCH_ASSIGN frame=672 actor=4357095425 task=40 goal=Mine(4320919553)
+SKYLYN_MATCH_RELEASE frame=712 actor=4357095425 task=40 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=712 actor=4357095425 task=41 goal=Mine(4311482369)
+SKYLYN_MATCH_COMMITMENT frame=720 id=39 job=Build(Gateway) state=Covered desired=1 observed=0 outstanding=1
+SKYLYN_MATCH_LINK frame=720 task=42 commitment=39
+SKYLYN_MATCH_RELEASE frame=720 actor=4350541825 task=28 reason=MacroClaim
+SKYLYN_MATCH_CALL frame=720 intent=Intent { task: 42, actor: 4350541825, frame: 720, action: Macro(Offer { job: Build(Gateway), actor: 4350541825, target: Point(Pos { x: 155.5, y: 118.0 }), site: Some(Pos { x: 155.5, y: 118.0 }), cost: Cost { minerals: 150, gas: 0, supply: 0 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_RELEASE frame=728 actor=4357095425 task=41 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=728 actor=4357095425 task=43 goal=Mine(4331143169)
+SKYLYN_MATCH_COMMITMENT frame=760 id=39 job=Build(Gateway) state=Paused desired=1 observed=1 outstanding=1
+SKYLYN_MATCH_TASK frame=760 id=42 job=Build(Gateway) state=ObservedWorld
+SKYLYN_MATCH_ASSIGN frame=776 actor=4350541825 task=44 goal=Mine(4331143169)
+SKYLYN_MATCH_CALL frame=776 intent=Intent { task: 44, actor: 4350541825, frame: 776, action: Gather(4331143169) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_STRATEGY frame=776 objective=None force=0 visible_force=0 air_pressure=0 dry_confirmed=0 productive_target=1 search_points=139 cohort_main=0 cohort_near=0 cohort_quorum=0 assembling=false
+SKYLYN_MATCH_FACT frame=776 workers=14 bases=1 minerals=25 gas=0 cap=23 free=9 army=0 phase=Opening ready=Nexus:1,Probe:14,Pylon:1 upgrades= pending=0 blocked=1 savings=0 native_errors=0 callback_us=172 temporary=HallucinatedPhoenix:0,NovaOrb:0,Shade:0 cargo=0 commitments=3 accepted=0 observation_us=47 strategy_us=14 offers_us=1 runtime_us=34
+SKYLYN_MATCH_STATUS frame=776 bank=Cost { minerals: 25, gas: 0, supply: 9 } workers=14 bases=1 army_supply=0 goal=Guard(Pos { x: 154.5, y: 114.5 }) demands=[Demand { job: Train(Probe), desired: 19 }] pending=0 native_errors_unassociated=0 savings=[]
+SKYLYN_MATCH_COMMITMENT frame=840 id=2 job=Train(Probe) state=Open desired=19 observed=14 outstanding=15
+SKYLYN_MATCH_LINK frame=840 task=45 commitment=2
+SKYLYN_MATCH_RELEASE frame=840 actor=4348968961 task=34 reason=MacroClaim
+SKYLYN_MATCH_CALL frame=840 intent=Intent { task: 45, actor: 4348968961, frame: 840, action: Macro(Offer { job: Train(Probe), actor: 4348968961, target: None, site: None, cost: Cost { minerals: 50, gas: 0, supply: 1 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_COMMITMENT frame=848 id=1 job=Build(Pylon) state=Open desired=2 observed=1 outstanding=1
+SKYLYN_MATCH_ORDER frame=848 task=45 commitment=2 job=Train(Probe) progress=QueueObserved
+SKYLYN_MATCH_ASSIGN frame=848 actor=4348968961 task=46 goal=Support(Pos { x: 154.5, y: 114.5 })
+SKYLYN_MATCH_TASK frame=848 id=45 job=Train(Probe) state=ObservedOrder
+SKYLYN_MATCH_STRATEGY frame=968 objective=None force=0 visible_force=0 air_pressure=0 dry_confirmed=0 productive_target=1 search_points=139 cohort_main=0 cohort_near=0 cohort_quorum=0 assembling=false
+SKYLYN_MATCH_FACT frame=968 workers=14 bases=1 minerals=75 gas=0 cap=23 free=8 army=0 phase=Opening ready=Nexus:1,Probe:14,Pylon:1 upgrades= pending=0 blocked=2 savings=1 native_errors=0 callback_us=114 temporary=HallucinatedPhoenix:0,NovaOrb:0,Shade:0 cargo=0 commitments=3 accepted=1 observation_us=46 strategy_us=13 offers_us=2 runtime_us=34
+SKYLYN_MATCH_STATUS frame=968 bank=Cost { minerals: 75, gas: 0, supply: 8 } workers=14 bases=1 army_supply=0 goal=Guard(Pos { x: 154.5, y: 114.5 }) demands=[Demand { job: Build(Pylon), desired: 2 }, Demand { job: Train(Probe), desired: 19 }] pending=0 native_errors_unassociated=0 savings=[Build(Pylon)]
+SKYLYN_MATCH_COMMITMENT frame=1016 id=1 job=Build(Pylon) state=Covered desired=2 observed=1 outstanding=2
+SKYLYN_MATCH_LINK frame=1016 task=47 commitment=1
+SKYLYN_MATCH_RELEASE frame=1016 actor=4357095425 task=43 reason=MacroClaim
+SKYLYN_MATCH_CALL frame=1016 intent=Intent { task: 47, actor: 4357095425, frame: 1016, action: Macro(Offer { job: Build(Pylon), actor: 4357095425, target: Point(Pos { x: 150.96446, y: 118.03554 }), site: Some(Pos { x: 150.96446, y: 118.03554 }), cost: Cost { minerals: 100, gas: 0, supply: 0 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_COMMITMENT frame=1112 id=1 job=Build(Pylon) state=Paused desired=2 observed=2 outstanding=2
+SKYLYN_MATCH_COMMITMENT frame=1112 id=2 job=Train(Probe) state=Open desired=19 observed=15 outstanding=15
+SKYLYN_MATCH_COMMITMENT frame=1112 id=2 job=Train(Probe) state=Open desired=19 observed=15 outstanding=16
+SKYLYN_MATCH_LINK frame=1112 task=48 commitment=2
+SKYLYN_MATCH_ORDER frame=1112 task=45 commitment=2 job=Train(Probe) progress=OrderEndedUnconfirmed
+SKYLYN_MATCH_RELEASE frame=1112 actor=4348968961 task=46 reason=MacroClaim
+SKYLYN_MATCH_ASSIGN frame=1112 actor=4357095425 task=49 goal=Mine(4330356737)
+SKYLYN_MATCH_ASSIGN frame=1112 actor=4358668289 task=50 goal=Mine(4320919553)
+SKYLYN_MATCH_TASK frame=1112 id=47 job=Build(Pylon) state=ObservedWorld
+SKYLYN_MATCH_CALL frame=1112 intent=Intent { task: 48, actor: 4348968961, frame: 1112, action: Macro(Offer { job: Train(Probe), actor: 4348968961, target: None, site: None, cost: Cost { minerals: 50, gas: 0, supply: 1 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_CALL frame=1112 intent=Intent { task: 49, actor: 4357095425, frame: 1112, action: Gather(4330356737) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_ORDER frame=1120 task=48 commitment=2 job=Train(Probe) progress=QueueObserved
+SKYLYN_MATCH_ASSIGN frame=1120 actor=4348968961 task=51 goal=Support(Pos { x: 154.5, y: 114.5 })
+SKYLYN_MATCH_TASK frame=1120 id=48 job=Train(Probe) state=ObservedOrder
+SKYLYN_MATCH_STRATEGY frame=1160 objective=None force=0 visible_force=0 air_pressure=0 dry_confirmed=0 productive_target=1 search_points=139 cohort_main=0 cohort_near=0 cohort_quorum=0 assembling=false
+SKYLYN_MATCH_FACT frame=1160 workers=15 bases=1 minerals=25 gas=0 cap=23 free=7 army=0 phase=Opening ready=Nexus:1,Probe:15,Pylon:1 upgrades= pending=0 blocked=1 savings=0 native_errors=0 callback_us=135 temporary=HallucinatedPhoenix:0,NovaOrb:0,Shade:0 cargo=0 commitments=3 accepted=1 observation_us=57 strategy_us=19 offers_us=1 runtime_us=35
+SKYLYN_MATCH_STATUS frame=1160 bank=Cost { minerals: 25, gas: 0, supply: 7 } workers=15 bases=1 army_supply=0 goal=Guard(Pos { x: 154.5, y: 114.5 }) demands=[Demand { job: Train(Probe), desired: 19 }] pending=0 native_errors_unassociated=0 savings=[]
+SKYLYN_MATCH_RELEASE frame=1176 actor=4351852545 task=14 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=1176 actor=4351852545 task=52 goal=Mine(4339007489)
+SKYLYN_MATCH_RELEASE frame=1216 actor=4351852545 task=52 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=1216 actor=4351852545 task=53 goal=Mine(4306239489)
+SKYLYN_MATCH_STRATEGY frame=1352 objective=None force=0 visible_force=0 air_pressure=0 dry_confirmed=0 productive_target=1 search_points=139 cohort_main=0 cohort_near=0 cohort_quorum=0 assembling=false
+SKYLYN_MATCH_FACT frame=1352 workers=15 bases=1 minerals=130 gas=0 cap=23 free=7 army=0 phase=Opening ready=Nexus:1,Probe:15,Pylon:1 upgrades= pending=0 blocked=0 savings=0 native_errors=0 callback_us=185 temporary=HallucinatedPhoenix:0,NovaOrb:0,Shade:0 cargo=0 commitments=3 accepted=1 observation_us=71 strategy_us=28 offers_us=4 runtime_us=54
+SKYLYN_MATCH_STATUS frame=1352 bank=Cost { minerals: 130, gas: 0, supply: 7 } workers=15 bases=1 army_supply=0 goal=Guard(Pos { x: 154.5, y: 114.5 }) demands=[Demand { job: Train(Probe), desired: 19 }] pending=0 native_errors_unassociated=0 savings=[]
+SKYLYN_MATCH_COMMITMENT frame=1384 id=2 job=Train(Probe) state=Open desired=19 observed=16 outstanding=16
+SKYLYN_MATCH_COMMITMENT frame=1384 id=2 job=Train(Probe) state=Open desired=19 observed=16 outstanding=17
+SKYLYN_MATCH_LINK frame=1384 task=54 commitment=2
+SKYLYN_MATCH_ORDER frame=1384 task=48 commitment=2 job=Train(Probe) progress=OrderEndedUnconfirmed
+SKYLYN_MATCH_RELEASE frame=1384 actor=4348968961 task=51 reason=MacroClaim
+SKYLYN_MATCH_ASSIGN frame=1384 actor=4359716865 task=55 goal=Mine(4320919553)
+SKYLYN_MATCH_CALL frame=1384 intent=Intent { task: 54, actor: 4348968961, frame: 1384, action: Macro(Offer { job: Train(Probe), actor: 4348968961, target: None, site: None, cost: Cost { minerals: 50, gas: 0, supply: 1 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_ORDER frame=1392 task=54 commitment=2 job=Train(Probe) progress=QueueObserved
+SKYLYN_MATCH_ASSIGN frame=1392 actor=4348968961 task=56 goal=Support(Pos { x: 154.5, y: 114.5 })
+SKYLYN_MATCH_TASK frame=1392 id=54 job=Train(Probe) state=ObservedOrder
+SKYLYN_MATCH_RELEASE frame=1424 actor=4359716865 task=55 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=1424 actor=4359716865 task=57 goal=Mine(4311482369)
+SKYLYN_MATCH_CALL frame=1424 intent=Intent { task: 56, actor: 4348968961, frame: 1424, action: Skill(Chrono, Unit(4348968961)) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_SKILL frame=1432 actor=4348968961 skill=Chrono evidence=StateChanged
+SKYLYN_MATCH_RELEASE frame=1440 actor=4359716865 task=57 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=1440 actor=4359716865 task=58 goal=Mine(4331143169)
+SKYLYN_MATCH_RELEASE frame=1528 actor=4350541825 task=44 reason=Reassigned
+SKYLYN_MATCH_RELEASE frame=1528 actor=4352114689 task=32 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=1528 actor=4350541825 task=59 goal=Scout(Pos { x: 148.5, y: 145.5 })
+SKYLYN_MATCH_ASSIGN frame=1528 actor=4352114689 task=60 goal=Mine(4339007489)
+SKYLYN_MATCH_CALL frame=1528 intent=Intent { task: 59, actor: 4350541825, frame: 1528, action: Move(Pos { x: 148.5, y: 145.5 }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_CALL frame=1528 intent=Intent { task: 60, actor: 4352114689, frame: 1528, action: Gather(4339007489) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_STRATEGY frame=1544 objective=None force=0 visible_force=0 air_pressure=0 dry_confirmed=0 productive_target=1 search_points=139 cohort_main=0 cohort_near=0 cohort_quorum=0 assembling=false
+SKYLYN_MATCH_FACT frame=1544 workers=16 bases=1 minerals=195 gas=0 cap=31 free=14 army=0 phase=Opening ready=Nexus:1,Probe:16,Pylon:2 upgrades= pending=0 blocked=0 savings=0 native_errors=0 callback_us=142 temporary=HallucinatedPhoenix:0,NovaOrb:0,Shade:0 cargo=0 commitments=3 accepted=1 observation_us=60 strategy_us=22 offers_us=2 runtime_us=36
+SKYLYN_MATCH_STATUS frame=1544 bank=Cost { minerals: 195, gas: 0, supply: 14 } workers=16 bases=1 army_supply=0 goal=Guard(Pos { x: 154.5, y: 114.5 }) demands=[Demand { job: Train(Probe), desired: 19 }] pending=0 native_errors_unassociated=0 savings=[]
+SKYLYN_MATCH_COMMITMENT frame=1584 id=2 job=Train(Probe) state=Open desired=19 observed=17 outstanding=17
+SKYLYN_MATCH_COMMITMENT frame=1584 id=2 job=Train(Probe) state=Open desired=19 observed=17 outstanding=18
+SKYLYN_MATCH_LINK frame=1584 task=61 commitment=2
+SKYLYN_MATCH_ORDER frame=1584 task=54 commitment=2 job=Train(Probe) progress=OrderEndedUnconfirmed
+SKYLYN_MATCH_RELEASE frame=1584 actor=4348968961 task=56 reason=MacroClaim
+SKYLYN_MATCH_ASSIGN frame=1584 actor=4360241153 task=62 goal=Mine(4320919553)
+SKYLYN_MATCH_CALL frame=1584 intent=Intent { task: 61, actor: 4348968961, frame: 1584, action: Macro(Offer { job: Train(Probe), actor: 4348968961, target: None, site: None, cost: Cost { minerals: 50, gas: 0, supply: 1 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_ORDER frame=1592 task=61 commitment=2 job=Train(Probe) progress=QueueObserved
+SKYLYN_MATCH_ASSIGN frame=1592 actor=4348968961 task=63 goal=Support(Pos { x: 154.5, y: 114.5 })
+SKYLYN_MATCH_TASK frame=1592 id=61 job=Train(Probe) state=ObservedOrder
+SKYLYN_MATCH_RELEASE frame=1616 actor=4360241153 task=62 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=1616 actor=4360241153 task=64 goal=Mine(4302831617)
+SKYLYN_MATCH_RELEASE frame=1664 actor=4350279681 task=18 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=1664 actor=4350279681 task=65 goal=Mine(4322492417)
+SKYLYN_MATCH_RELEASE frame=1688 actor=4350279681 task=65 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=1688 actor=4350279681 task=66 goal=Mine(4339007489)
+SKYLYN_MATCH_RELEASE frame=1696 actor=4350541825 task=59 reason=Reassigned
+SKYLYN_MATCH_RELEASE frame=1696 actor=4360241153 task=64 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=1696 actor=4350541825 task=67 goal=Mine(4331143169)
+SKYLYN_MATCH_ASSIGN frame=1696 actor=4360241153 task=68 goal=Scout(Pos { x: 150.5, y: 74.5 })
+SKYLYN_MATCH_CALL frame=1696 intent=Intent { task: 67, actor: 4350541825, frame: 1696, action: Gather(4331143169) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_CALL frame=1696 intent=Intent { task: 68, actor: 4360241153, frame: 1696, action: Move(Pos { x: 150.5, y: 74.5 }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_STRATEGY frame=1736 objective=None force=0 visible_force=0 air_pressure=0 dry_confirmed=0 productive_target=1 search_points=139 cohort_main=0 cohort_near=0 cohort_quorum=0 assembling=false
+SKYLYN_MATCH_FACT frame=1736 workers=17 bases=1 minerals=260 gas=0 cap=31 free=13 army=0 phase=Opening ready=Nexus:1,Probe:17,Pylon:2 upgrades= pending=0 blocked=0 savings=0 native_errors=0 callback_us=145 temporary=HallucinatedPhoenix:0,NovaOrb:0,Shade:0 cargo=0 commitments=3 accepted=1 observation_us=59 strategy_us=21 offers_us=2 runtime_us=37
+SKYLYN_MATCH_STATUS frame=1736 bank=Cost { minerals: 260, gas: 0, supply: 13 } workers=17 bases=1 army_supply=0 goal=Guard(Pos { x: 154.5, y: 114.5 }) demands=[Demand { job: Train(Probe), desired: 19 }] pending=0 native_errors_unassociated=0 savings=[]
+SKYLYN_MATCH_COMMITMENT frame=1768 id=2 job=Train(Probe) state=Open desired=19 observed=18 outstanding=18
+SKYLYN_MATCH_COMMITMENT frame=1768 id=2 job=Train(Probe) state=Covered desired=19 observed=18 outstanding=19
+SKYLYN_MATCH_LINK frame=1768 task=69 commitment=2
+SKYLYN_MATCH_ORDER frame=1768 task=61 commitment=2 job=Train(Probe) progress=OrderEndedUnconfirmed
+SKYLYN_MATCH_RELEASE frame=1768 actor=4348968961 task=63 reason=MacroClaim
+SKYLYN_MATCH_ASSIGN frame=1768 actor=4360503297 task=70 goal=Mine(4320919553)
+SKYLYN_MATCH_CALL frame=1768 intent=Intent { task: 69, actor: 4348968961, frame: 1768, action: Macro(Offer { job: Train(Probe), actor: 4348968961, target: None, site: None, cost: Cost { minerals: 50, gas: 0, supply: 1 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_ORDER frame=1776 task=69 commitment=2 job=Train(Probe) progress=QueueObserved
+SKYLYN_MATCH_ASSIGN frame=1776 actor=4348968961 task=71 goal=Support(Pos { x: 154.5, y: 114.5 })
+SKYLYN_MATCH_TASK frame=1776 id=69 job=Train(Probe) state=ObservedOrder
+SKYLYN_MATCH_COMMITMENT frame=1800 id=72 job=Build(Assimilator) state=Open desired=1 observed=0 outstanding=0
+SKYLYN_MATCH_COMMITMENT frame=1800 id=73 job=Build(CyberneticsCore) state=Open desired=1 observed=0 outstanding=0
+SKYLYN_MATCH_COMMITMENT frame=1800 id=74 job=Train(Zealot) state=Open desired=3 observed=0 outstanding=0
+SKYLYN_MATCH_COMMITMENT frame=1800 id=72 job=Build(Assimilator) state=Covered desired=1 observed=0 outstanding=1
+SKYLYN_MATCH_COMMITMENT frame=1800 id=73 job=Build(CyberneticsCore) state=Covered desired=1 observed=0 outstanding=1
+SKYLYN_MATCH_LINK frame=1800 task=75 commitment=72
+SKYLYN_MATCH_LINK frame=1800 task=76 commitment=73
+SKYLYN_MATCH_RELEASE frame=1800 actor=4350541825 task=67 reason=MacroClaim
+SKYLYN_MATCH_RELEASE frame=1800 actor=4360241153 task=68 reason=MacroClaim
+SKYLYN_MATCH_RELEASE frame=1800 actor=4351066113 task=23 reason=Reassigned
+SKYLYN_MATCH_ASSIGN frame=1800 actor=4351066113 task=77 goal=Scout(Pos { x: 150.5, y: 74.5 })
+SKYLYN_MATCH_CALL frame=1800 intent=Intent { task: 75, actor: 4350541825, frame: 1800, action: Macro(Offer { job: Build(Assimilator), actor: 4350541825, target: Unit(4297326593), site: Some(Pos { x: 157.5, y: 121.5 }), cost: Cost { minerals: 75, gas: 0, supply: 0 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_CALL frame=1800 intent=Intent { task: 76, actor: 4360241153, frame: 1800, action: Macro(Offer { job: Build(CyberneticsCore), actor: 4360241153, target: Point(Pos { x: 151.0, y: 120.5 }), site: Some(Pos { x: 151.0, y: 120.5 }), cost: Cost { minerals: 150, gas: 0, supply: 0 } }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_CALL frame=1800 intent=Intent { task: 77, actor: 4351066113, frame: 1800, action: Move(Pos { x: 150.5, y: 74.5 }) } sdk_returned=true native_acceptance=UNCONFIRMED
+SKYLYN_MATCH_COMMITMENT frame=1808 id=73 job=Build(CyberneticsCore) state=Covered desired=1 observed=1 outstanding=1
+SKYLYN_MATCH_TASK frame=1808 id=76 job=Build(CyberneticsCore) state=ObservedWorld
+SKYLYN_MATCH_COMMITMENT frame=1816 id=72 job=Build(Assimilator) state=Covered desired=1 observed=1 outstanding=1
+SKYLYN_MATCH_ASSIGN frame=1816 actor=4360241153 task=78 goal=Mine(4331143169)
+SKYLYN_MATCH_TASK frame=1816 id=75 job=Build(Assimilator) state=ObservedWorld
+SKYLYN_MATCH_CALL frame=1816 intent=Intent { task: 78, actor: 4360241153, frame: 1816, action: Gather(4331143169) } sdk_returned=true native_acceptance=UNCONFIRMED
+
+thread 'main' (125004) panicked at E:\Projects\skylyn-sc2\vendor\rust-sc2\src\unit.rs:2005:52:
+There's no `AbilityId` with value 4135
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+SKYLYN_MATCH_PROCESS exit_code=101

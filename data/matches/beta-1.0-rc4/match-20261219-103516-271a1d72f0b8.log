@@ -1,0 +1,4 @@
+# standard_match process_start=2026-12-19T10:35:16.599792
+SKYLYN_MATCH_PROVENANCE source_sha256=07b930ba578189135b6b69b16b44e24d424a6dad023c954a5f651555586f6387 exe_sha256=d4c522cfb8b39c6da1e0deb2434373ed8b2fb3592f305d9995e45466c7ffee57
+SKYLYN_MATCH_CONFIG version=beta-1.0-rc4 race=Protoss opponent=Protoss difficulty=Medium map=LadderTest/AutomatonLE
+SKYLYN_MATCH_PROCESS exit_code=3221225786
